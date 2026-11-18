@@ -8,7 +8,7 @@ export function Footer() {
   return (
     <footer className="relative mt-32 overflow-hidden border-t">
       <div className="glow-orb pointer-events-none absolute -bottom-40 left-1/2 h-96 w-[60rem] -translate-x-1/2" />
-      <div className="relative mx-auto grid max-w-6xl gap-12 px-6 py-20 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-4 py-20 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-6">
         <div>
           <Logo />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">We engineer intelligent digital solutions through artificial intelligence, modern software development and innovative product experiences.</p>
@@ -41,7 +41,7 @@ export function Footer() {
           </ul>
         </div>
       </div>
-      <div className="relative mx-auto flex max-w-6xl flex-wrap justify-between gap-4 border-t px-6 py-6 text-xs text-muted-foreground">
+      <div className="relative mx-auto flex w-full max-w-6xl flex-wrap justify-between gap-4 border-t px-4 py-6 text-xs text-muted-foreground md:px-6">
         <p>© {new Date().getFullYear()} KRAFTIC-AI. All Rights Reserved.</p>
         <p className="flex gap-5"><span>Privacy Policy</span><span>Terms & Conditions</span><span>Cookie Policy</span></p>
       </div>

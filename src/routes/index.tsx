@@ -1,8 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Brain, Code2, PenTool, ShoppingBag, Cloud, Workflow } from "lucide-react";
-import hero from "@/assets/hero-monolith.jpg";
+import { HeroBackground } from "@/components/site/HeroBackground";
 import { Button } from "@/components/ui/button";
 import { Reveal, SectionHead } from "@/components/site/Reveal";
+import { ShineWrap } from "@/components/site/ShineButton";
+import { HomeBelowHero } from "@/components/site/HomeBelowHero";
+import { SiteContainer } from "@/components/site/SiteContainer";
 import { capabilities, whatWeDo, projects, process, whyUs, industries } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
@@ -25,50 +28,56 @@ function Home() {
   return (
     <>
       <section className="relative flex min-h-[100svh] items-center overflow-hidden">
-        <img src={hero} alt="Glowing glass monolith rising from a misty mountain lake" width={1920} height={1088} className="hero-zoom absolute inset-0 h-full w-full object-cover opacity-70" />
+        <HeroBackground />
         <div className="absolute inset-0 bg-fade" />
-        <div className="glow-orb pointer-events-none absolute left-1/3 top-1/3 h-96 w-96" />
-        <div className="relative mx-auto max-w-5xl px-6 pt-24 text-center">
+        <div className="glow-orb pointer-events-none absolute left-1/3 top-1/3 h-96 w-96 float-soft" />
+        <div className="glow-orb pointer-events-none absolute right-[12%] top-[18%] h-64 w-64 opacity-50" style={{ animationDelay: "-4s" }} />
+        <SiteContainer className="relative pt-24 text-center">
+          <div className="mx-auto max-w-4xl">
           <p className="rise label-mono inline-flex items-center gap-2 rounded-sm border border-accent/40 bg-background/40 px-3 py-1 text-accent backdrop-blur">
             <span className="h-1.5 w-1.5 rounded-full bg-accent pulse-dot" /> Intelligence. Engineering. Innovation.
           </p>
           <h1 className="rise font-display mt-7 text-5xl leading-[1] md:text-8xl" style={{ animationDelay: "120ms" }}>
-            We Don't Just Build Technology. <em className="text-glow">We Engineer</em> What Comes Next.
+            We Don't Just Build Technology. <em className="text-shimmer not-italic">We Engineer</em> What Comes Next.
           </h1>
           <p className="rise mx-auto mt-7 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg" style={{ animationDelay: "260ms" }}>
             KRAFTIC-AI is an AI and digital engineering company helping businesses transform ambitious ideas into intelligent products, powerful software and scalable digital experiences.
           </p>
           <div className="rise mt-9 flex flex-wrap justify-center gap-3" style={{ animationDelay: "400ms" }}>
-            <Button asChild size="lg" className="label-mono"><Link to="/contact">Start a Project <ArrowRight /></Link></Button>
+            <ShineWrap>
+              <Button asChild size="lg" className="label-mono"><Link to="/contact">Start a Project <ArrowRight /></Link></Button>
+            </ShineWrap>
             <Button asChild size="lg" variant="glass" className="label-mono"><Link to="/portfolio">Explore Our Work</Link></Button>
           </div>
-        </div>
+          </div>
+        </SiteContainer>
       </section>
 
-      <section className="relative border-y bg-surface py-5 overflow-hidden">
-        <div className="marquee flex w-max gap-10">
-          {[...capabilities, ...capabilities].map((c, i) => (
-            <span key={i} className="label-mono flex items-center gap-10 whitespace-nowrap text-muted-foreground">{c}<span className="text-accent">✦</span></span>
-          ))}
-        </div>
+      <section className="border-y bg-surface">
+        <SiteContainer className="relative overflow-hidden py-5">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-surface to-transparent md:w-16" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-surface to-transparent md:w-16" />
+          <div className="marquee flex w-max gap-10">
+            {[...capabilities, ...capabilities].map((c, i) => (
+              <span key={i} className="label-mono flex items-center gap-10 whitespace-nowrap text-muted-foreground">
+                {c}
+                <span className="text-accent">✦</span>
+              </span>
+            ))}
+          </div>
+        </SiteContainer>
       </section>
 
-      <section className="mx-auto max-w-6xl px-6 py-28">
-        <Reveal className="max-w-3xl">
-          <p className="text-xl leading-relaxed text-muted-foreground md:text-2xl">
-            We combine <span className="text-foreground">artificial intelligence</span>, <span className="text-foreground">modern software engineering</span> and <span className="text-foreground">creative product design</span> to develop solutions that solve real-world challenges, simplify operations and accelerate business growth. From concept to production.
-          </p>
-        </Reveal>
-      </section>
+      <HomeBelowHero />
 
-      <section className="mx-auto max-w-6xl px-6">
+      <SiteContainer as="section">
         <SectionHead label="What We Do" italic="Technology" title="Built Around Your Ambition." text="We help businesses identify opportunities, develop digital strategies and build technology that creates measurable value." />
         <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {whatWeDo.map((w, i) => {
             const I = icons[i] ?? Brain;
             return (
               <Reveal key={w.t} delay={i * 80}>
-                <Link to="/services/$slug" params={{ slug: w.slug }} className="panel group flex h-full flex-col p-7">
+                <Link to="/services/$slug" params={{ slug: w.slug }} className="panel panel-tilt group flex h-full flex-col p-7">
                   <div className="flex items-center justify-between">
                     <I className="h-6 w-6 text-accent" />
                     <span className="label-mono text-muted-foreground">0{i + 1}</span>
@@ -81,9 +90,9 @@ function Home() {
             );
           })}
         </div>
-      </section>
+      </SiteContainer>
 
-      <section className="mx-auto max-w-6xl px-6 pt-32">
+      <SiteContainer as="section" className="pt-32">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHead label="Featured Projects" italic="Real" title="Solutions. Real Engineering." />
           <Button asChild variant="glass" size="sm" className="label-mono"><Link to="/portfolio">See all</Link></Button>
@@ -104,9 +113,9 @@ function Home() {
             </Reveal>
           ))}
         </div>
-      </section>
+      </SiteContainer>
 
-      <section className="mx-auto max-w-6xl px-6 pt-32">
+      <SiteContainer as="section" className="pt-32">
         <SectionHead center label="Our Process" italic="From Idea" title="to Intelligent Reality." />
         <ol className="mt-14 grid gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-4 lg:grid-cols-7">
           {process.map(([t, d], i) => (
@@ -117,9 +126,9 @@ function Home() {
             </Reveal>
           ))}
         </ol>
-      </section>
+      </SiteContainer>
 
-      <section className="mx-auto max-w-6xl px-6 pt-32">
+      <SiteContainer as="section" className="pt-32">
         <SectionHead label="Why KRAFTIC-AI" italic="One" title="Technology Partner. Multiple Engineering Capabilities." />
         <div className="mt-14 grid gap-x-10 gap-y-10 md:grid-cols-3">
           {whyUs.map(([t, d], i) => (
@@ -129,23 +138,23 @@ function Home() {
             </Reveal>
           ))}
         </div>
-      </section>
+      </SiteContainer>
 
-      <section className="mx-auto max-w-6xl px-6 pt-32">
+      <SiteContainer as="section" className="pt-32">
         <SectionHead label="Industries" italic="Industries" title="We Can Serve." text="Our capabilities can support digital transformation across multiple industries." />
         <Reveal className="mt-10 flex flex-wrap gap-2">
           {industries.map((x) => <span key={x} className="rounded-sm border px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground">{x}</span>)}
         </Reveal>
-      </section>
+      </SiteContainer>
 
-      <section className="mx-auto max-w-6xl px-6 pt-32">
-        <Reveal className="panel relative overflow-hidden p-10 text-center md:p-20">
+      <SiteContainer as="section" className="pb-8 pt-32">
+        <Reveal className="panel border-beam relative overflow-hidden p-10 text-center md:p-20">
           <div className="glow-orb pointer-events-none absolute -top-20 left-1/2 h-72 w-[40rem] -translate-x-1/2" />
           <h2 className="font-display relative text-4xl md:text-6xl">Have an Idea? <em className="text-glow">Let's Engineer It.</em></h2>
           <p className="relative mx-auto mt-5 max-w-xl text-muted-foreground">Every great digital product starts with an idea. Let's discuss what you want to build and how we can bring it to life.</p>
           <Button asChild size="lg" className="label-mono relative mt-8"><Link to="/contact">Start Your Project <ArrowRight /></Link></Button>
         </Reveal>
-      </section>
+      </SiteContainer>
     </>
   );
 }

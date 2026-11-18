@@ -12,8 +12,10 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { AmbientMesh } from "@/components/site/AmbientMesh";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
+import { ThemeProvider } from "@/lib/theme";
 import { Toaster } from "@/components/ui/sonner";
 
 function NotFoundComponent() {
@@ -109,10 +111,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
+const themeInitScript = `(function(){try{var t=localStorage.getItem('kraftic-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;var x=t==='light'||t==='dark'?t:(d?'dark':'light');document.documentElement.classList.toggle('dark',x==='dark');document.documentElement.dataset.theme=x;}catch(e){document.documentElement.classList.add('dark');}})();`;
+
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <HeadContent />
       </head>
       <body>
@@ -128,13 +133,16 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Header />
-      <main>
-        <Outlet />
-      </main>
-      <Footer />
-      <Toaster />
+      <ThemeProvider>
+        <AmbientMesh />
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Header />
+        <main>
+          <Outlet />
+        </main>
+        <Footer />
+        <Toaster />
+      </ThemeProvider>
     </QueryClientProvider>
   );
 }

@@ -1,6 +1,7 @@
 import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
+import { isBenignRequestAbort } from "./lib/request-abort";
 import { renderErrorPage } from "./lib/error-page";
 
 type ServerEntry = {

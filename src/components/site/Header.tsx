@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { cn } from "@/lib/utils";
 
 const nav = [
@@ -33,7 +34,12 @@ export function Header() {
   }, []);
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
-      <div className={cn("mx-auto flex max-w-6xl items-center justify-between rounded-lg border px-4 py-2.5 backdrop-blur-xl transition-all duration-500", scrolled ? "border-border bg-background/70" : "border-transparent bg-background/20")}>
+      <div
+        className={cn(
+          "mx-auto flex w-full max-w-6xl items-center justify-between rounded-lg border px-4 py-2.5 backdrop-blur-xl transition-all duration-500 md:px-6",
+          scrolled ? "border-border bg-background/80 shadow-[0_8px_32px_-12px_color-mix(in_oklab,var(--glow)_25%,transparent)]" : "border-transparent bg-background/25",
+        )}
+      >
         <Logo />
         <nav className="hidden items-center gap-1 md:flex">
           {nav.map((n) => (
@@ -42,7 +48,8 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
+          <ThemeToggle className="hidden sm:inline-flex" />
           <Button asChild size="sm" className="label-mono hidden md:inline-flex">
             <Link to="/contact">Start a Project <ArrowRight /></Link>
           </Button>
@@ -54,7 +61,10 @@ export function Header() {
           {nav.map((n) => (
             <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="label-mono px-3 py-3 text-muted-foreground hover:text-foreground">{n.label}</Link>
           ))}
-          <Button asChild className="mt-2"><Link to="/contact" onClick={() => setOpen(false)}>Start a Project</Link></Button>
+          <div className="mt-2 flex items-center gap-2">
+            <ThemeToggle />
+            <Button asChild className="flex-1"><Link to="/contact" onClick={() => setOpen(false)}>Start a Project</Link></Button>
+          </div>
         </div>
       )}
     </header>

@@ -9,7 +9,7 @@ export function PageHero({ label, italic, title, text }: { label: string; italic
       <div className="relative mx-auto max-w-5xl px-6 text-center">
         <p className="rise label-mono inline-block rounded-sm border border-accent/40 bg-accent/10 px-3 py-1 text-accent">{label}</p>
         <h1 className="rise font-display mt-6 text-5xl leading-[1.02] md:text-7xl" style={{ animationDelay: "120ms" }}>
-          {italic && <em className="text-glow">{italic} </em>}{title}
+          {italic && <em className="text-shimmer not-italic">{italic} </em>}{title}
         </h1>
         {text && <p className="rise mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted-foreground" style={{ animationDelay: "240ms" }}>{text}</p>}
       </div>
