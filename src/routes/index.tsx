@@ -65,7 +65,7 @@ function Home() {
         <SectionHead label="What We Do" italic="Technology" title="Built Around Your Ambition." text="We help businesses identify opportunities, develop digital strategies and build technology that creates measurable value." />
         <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
           {whatWeDo.map((w, i) => {
-            const I = icons[i];
+            const I = icons[i] ?? Brain;
             return (
               <Reveal key={w.t} delay={i * 80}>
                 <Link to="/services/$slug" params={{ slug: w.slug }} className="panel group flex h-full flex-col p-7">
