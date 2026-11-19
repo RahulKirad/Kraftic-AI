@@ -10,20 +10,24 @@ const featured = projects[0];
 
 export function HomeBelowBannerBento() {
   return (
-    <section className="home-bento-pattern relative z-10 bg-background pt-10 pb-16 md:pt-14 md:pb-24">
-      <SiteContainer>
-        <Reveal className="flex flex-wrap justify-center gap-2 md:justify-start">
-          {capabilities.slice(0, 8).map((c) => (
-            <span
-              key={c}
-              className="bento-pattern-chip label-mono rounded-full border border-[var(--glass-border)] bg-card/60 px-4 py-2 text-[0.65rem] text-muted-foreground backdrop-blur-sm"
-            >
-              {c}
-            </span>
-          ))}
-        </Reveal>
+    <section className="home-bento-pattern relative z-10 bg-background pb-16 md:pb-24">
+      <div className="glass-strip border-b border-[var(--glass-border)]">
+        <SiteContainer className="relative overflow-hidden py-5">
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-background to-transparent md:w-16" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-background to-transparent md:w-16" />
+          <div className="marquee flex w-max gap-10">
+            {[...capabilities, ...capabilities].map((c, i) => (
+              <span key={i} className="label-mono flex items-center gap-10 whitespace-nowrap text-muted-foreground">
+                {c}
+                <span className="text-accent">✦</span>
+              </span>
+            ))}
+          </div>
+        </SiteContainer>
+      </div>
 
-        <div className="relative mt-8">
+      <SiteContainer className="pt-10 md:pt-14">
+        <div className="relative">
           <span className="bento-pattern-badge label-mono">KRAFTIC-AI</span>
 
           <div className="grid gap-4 lg:grid-cols-12">
