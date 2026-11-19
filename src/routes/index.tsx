@@ -5,9 +5,9 @@ import { HeroBannerCurve } from "@/components/site/HeroBannerCurve";
 import { Button } from "@/components/ui/button";
 import { Reveal, SectionHead } from "@/components/site/Reveal";
 import { ShineWrap } from "@/components/site/ShineButton";
-import { HomeBelowHero } from "@/components/site/HomeBelowHero";
+import { HomeBelowBannerBento } from "@/components/site/HomeBelowBannerBento";
 import { SiteContainer } from "@/components/site/SiteContainer";
-import { capabilities, whatWeDo, projects, process, whyUs, industries } from "@/lib/content";
+import { whatWeDo, projects, process, whyUs, industries } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -61,22 +61,7 @@ function Home() {
         <HeroBannerCurve />
       </section>
 
-      <section className="glass-strip relative z-10 -mt-px bg-background">
-        <SiteContainer className="relative overflow-hidden py-5">
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-background to-transparent md:w-16" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-background to-transparent md:w-16" />
-          <div className="marquee flex w-max gap-10">
-            {[...capabilities, ...capabilities].map((c, i) => (
-              <span key={i} className="label-mono flex items-center gap-10 whitespace-nowrap text-muted-foreground">
-                {c}
-                <span className="text-accent">✦</span>
-              </span>
-            ))}
-          </div>
-        </SiteContainer>
-      </section>
-
-      <HomeBelowHero />
+      <HomeBelowBannerBento />
 
       <SiteContainer as="section">
         <SectionHead label="What We Do" italic="Technology" title="Built Around Your Ambition." text="We help businesses identify opportunities, develop digital strategies and build technology that creates measurable value." />
