@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { BentoLiveSitePreview } from "@/components/site/BentoLiveSitePreview";
 import { Reveal } from "@/components/site/Reveal";
 import { SiteContainer } from "@/components/site/SiteContainer";
 import { capabilities, process, projects } from "@/lib/content";
@@ -73,18 +74,11 @@ export function HomeBelowBannerBento() {
               <p className="mt-3 text-sm leading-relaxed text-primary-foreground/75">{deploy[1]}</p>
             </div>
 
-            <div className="bento-pattern-device mx-auto w-full max-w-[15rem] rounded-[1.75rem] border border-white/20 bg-black/35 p-3 shadow-[0_24px_60px_-20px_oklch(0.4_0.2_252_/_55%)] backdrop-blur">
-              <div className="rounded-[1.25rem] border border-white/10 bg-gradient-to-b from-primary/25 to-background/90 p-4">
-                <p className="label-mono text-[0.6rem] text-primary-foreground/70">Live delivery</p>
-                <p className="mt-2 font-display text-xl text-primary-foreground">{featured?.name ?? "Flux Corporation"}</p>
-                <p className="mt-2 text-xs leading-relaxed text-primary-foreground/70">
-                  Production-ready release with monitoring and handover.
-                </p>
-                <span className="label-mono mt-4 inline-flex rounded-full bg-primary px-3 py-1 text-[0.6rem] text-primary-foreground">
-                  Deployed
-                </span>
-              </div>
-            </div>
+            {featured?.url ? (
+              <BentoLiveSitePreview url={featured.url} name={featured.name} />
+            ) : (
+              <BentoLiveSitePreview url="https://www.fluxcorporation.in/" name="Flux Corporation" />
+            )}
 
             <div className="lg:pl-4">
               <p className="text-sm leading-relaxed text-primary-foreground/80 md:text-base">
