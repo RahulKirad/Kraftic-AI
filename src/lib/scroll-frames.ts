@@ -1,4 +1,4 @@
-export const SCROLL_FRAME_COUNT = 50;
+export const SCROLL_FRAME_COUNT = 40;
 
 export function scrollFrameSrc(frameIndex: number) {
   const n = Math.min(SCROLL_FRAME_COUNT, Math.max(1, frameIndex + 1));
