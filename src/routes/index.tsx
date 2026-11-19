@@ -1,13 +1,14 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, ArrowUpRight, Brain, Code2, PenTool, ShoppingBag, Cloud, Workflow } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { HeroBannerVideo } from "@/components/site/HeroBannerVideo";
 import { HeroBannerCurve } from "@/components/site/HeroBannerCurve";
 import { Button } from "@/components/ui/button";
 import { Reveal, SectionHead } from "@/components/site/Reveal";
 import { ShineWrap } from "@/components/site/ShineButton";
 import { HomeBelowBannerBento } from "@/components/site/HomeBelowBannerBento";
+import { HomeWhatWeDoBento } from "@/components/site/HomeWhatWeDoBento";
 import { SiteContainer } from "@/components/site/SiteContainer";
-import { whatWeDo, projects, process, whyUs, industries } from "@/lib/content";
+import { projects, process, whyUs, industries } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -22,8 +23,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
-
-const icons = [Brain, Code2, PenTool, ShoppingBag, Cloud, Workflow];
 
 function Home() {
   return (
@@ -69,29 +68,7 @@ function Home() {
 
       <HomeBelowBannerBento />
 
-      <SiteContainer as="section">
-        <SectionHead label="What We Do" italic="Technology" title="Built Around Your Ambition." text="We help businesses identify opportunities, develop digital strategies and build technology that creates measurable value." />
-        <div className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {whatWeDo.map((w, i) => {
-            const I = icons[i] ?? Brain;
-            return (
-              <Reveal key={w.t} delay={i * 80}>
-                <Link to="/services/$slug" params={{ slug: w.slug }} className="panel panel-tilt group flex h-full flex-col p-7">
-                  <div className="flex items-center justify-between">
-                    <I className="h-6 w-6 text-accent" />
-                    <span className="label-mono text-muted-foreground">0{i + 1}</span>
-                  </div>
-                  <h3 className="font-display mt-10 text-2xl">{w.t}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{w.d}</p>
-                  <span className="label-mono mt-6 inline-flex items-center gap-1 text-accent opacity-0 transition-opacity group-hover:opacity-100">
-                    Learn more <ArrowUpRight className="h-3 w-3" />
-                  </span>
-                </Link>
-              </Reveal>
-            );
-          })}
-        </div>
-      </SiteContainer>
+      <HomeWhatWeDoBento />
 
       <SiteContainer as="section" className="section-navy rounded-[2rem] py-20 pt-32 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
