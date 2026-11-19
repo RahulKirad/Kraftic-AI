@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, Brain, Code2, PenTool, ShoppingBag, Cloud, Workflow } from "lucide-react";
-import { ScrollHeroSequence } from "@/components/site/ScrollHeroSequence";
+import { LandingHeroVideo } from "@/components/site/LandingHeroVideo";
 import { Button } from "@/components/ui/button";
 import { Reveal, SectionHead } from "@/components/site/Reveal";
 import { ShineWrap } from "@/components/site/ShineButton";
@@ -27,7 +27,7 @@ const icons = [Brain, Code2, PenTool, ShoppingBag, Cloud, Workflow];
 function Home() {
   return (
   <div className="home-scroll-page relative">
-      <ScrollHeroSequence />
+      <LandingHeroVideo />
       <div className="relative z-10">
       <section className="relative flex min-h-[100svh] items-center overflow-hidden">
         <div className="absolute inset-0 hero-veil" />

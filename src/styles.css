@@ -462,6 +462,7 @@
   height: 100%;
   object-fit: cover;
   opacity: var(--hero-media-opacity);
+  pointer-events: none;
 }
 .scroll-hero-sequence__veil {
   position: absolute;

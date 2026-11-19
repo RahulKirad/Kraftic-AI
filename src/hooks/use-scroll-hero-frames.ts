@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { preloadScrollFrame, SCROLL_FRAME_COUNT } from "@/lib/scroll-frames";
 
 const FOOTER_ID = "site-footer";
 
@@ -17,7 +16,6 @@ function readProgress() {
 }
 
 export function useScrollHeroFrames(enabled: boolean) {
-  const [frameIndex, setFrameIndex] = useState(0);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -28,16 +26,7 @@ export function useScrollHeroFrames(enabled: boolean) {
 
     const tick = () => {
       raf = 0;
-      const p = reduced ? 0 : readProgress();
-      setProgress(p);
-      const next = reduced ? 0 : Math.min(SCROLL_FRAME_COUNT - 1, Math.floor(p * (SCROLL_FRAME_COUNT - 1) + 0.0001));
-      setFrameIndex((prev) => {
-        if (prev !== next) {
-          preloadScrollFrame(next + 1);
-          preloadScrollFrame(next - 1);
-        }
-        return next;
-      });
+      setProgress(reduced ? 0 : readProgress());
     };
 
     const onScroll = () => {
@@ -56,5 +45,5 @@ export function useScrollHeroFrames(enabled: boolean) {
 
   const objectPositionY = 42 + progress * 58;
 
-  return { frameIndex, progress, objectPosition: `center ${objectPositionY}%` as const };
+  return { progress, objectPosition: `center ${objectPositionY}%` as const };
 }
