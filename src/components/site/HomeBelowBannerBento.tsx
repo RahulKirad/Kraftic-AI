@@ -2,7 +2,6 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { BentoLiveSitePreview } from "@/components/site/BentoLiveSitePreview";
-import { BentoMotionClip } from "@/components/site/BentoMotionClip";
 import { Reveal } from "@/components/site/Reveal";
 import { SiteContainer } from "@/components/site/SiteContainer";
 import { capabilities, process, projects } from "@/lib/content";
@@ -43,11 +42,11 @@ export function HomeBelowBannerBento() {
                   From discovery through deployment, we align strategy, design and engineering in one delivery motion.
                 </p>
               </div>
-              <BentoMotionClip variant="sphere" className="bento-pattern-orb-motion" />
+              <div className="bento-pattern-orb" aria-hidden />
             </Reveal>
 
             <Reveal delay={80} className="bento-pattern-card bento-pattern-card--light relative min-h-[26rem] overflow-hidden p-0 lg:col-span-3">
-              <BentoMotionClip variant="panel" className="bento-pattern-visual-motion bento-pattern-visual-motion--top" />
+              <div className="bento-pattern-visual bento-pattern-visual--b" aria-hidden />
               <div className="absolute inset-x-0 bottom-0 p-5">
                 <div className="bento-pattern-nested rounded-2xl p-5">
                   <p className="font-display text-4xl text-primary">01</p>
@@ -59,7 +58,7 @@ export function HomeBelowBannerBento() {
 
             <Reveal delay={120} className="bento-pattern-card bento-pattern-card--light relative min-h-[26rem] p-6 md:p-7 lg:col-span-3">
               <p className="bento-pattern-vertical label-mono text-muted-foreground/80">{engineer[0]}</p>
-              <BentoMotionClip variant="panel" className="bento-pattern-visual-motion mt-6 min-h-[10rem] rounded-2xl" />
+              <div className="bento-pattern-visual bento-pattern-visual--c mt-6 min-h-[10rem] rounded-2xl" aria-hidden />
               <div className="mt-6">
                 <p className="font-display text-4xl text-primary">02</p>
                 <h3 className="label-mono mt-2 text-foreground">{engineer[0]}</h3>

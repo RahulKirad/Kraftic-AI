@@ -558,72 +558,6 @@ html:not(.dark) .hero-banner-subtext {
   opacity: 0.85;
   filter: blur(0.5px);
 }
-.bento-pattern-orb-motion {
-  position: absolute;
-  right: -10%;
-  bottom: -16%;
-  height: 17rem;
-  width: 17rem;
-}
-.bento-motion-clip {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
-.bento-motion-clip--sphere {
-  border-radius: 50%;
-  border: 1px solid color-mix(in oklab, var(--primary) 35%, white);
-  box-shadow:
-    0 24px 60px -20px color-mix(in oklab, var(--primary) 50%, transparent),
-    inset 0 0 0 1px oklch(1 0 0 / 18%);
-}
-.bento-motion-clip--panel {
-  width: 100%;
-  min-height: 100%;
-  border-radius: inherit;
-  border: 1px solid color-mix(in oklab, var(--primary) 22%, var(--border));
-  background: color-mix(in oklab, var(--muted) 35%, transparent);
-}
-.bento-motion-clip__video {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  object-position: center;
-  opacity: 0.88;
-  pointer-events: none;
-}
-.bento-motion-clip--sphere .bento-motion-clip__video {
-  object-position: center 42%;
-}
-.bento-motion-clip--panel .bento-motion-clip__video {
-  opacity: 0.72;
-  filter: saturate(1.15) blur(0.3px);
-}
-.bento-pattern-visual-motion--top {
-  position: absolute;
-  inset: 0 0 38%;
-  border-radius: 0;
-  border: none;
-}
-.bento-pattern-visual-motion--top .bento-motion-clip__video {
-  filter: saturate(1.1) blur(2px);
-  opacity: 0.65;
-}
-.bento-motion-clip__veil {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    color-mix(in oklab, var(--background) 15%, transparent) 0%,
-    color-mix(in oklab, var(--background) 55%, transparent) 100%
-  );
-}
-.bento-motion-clip--sphere .bento-motion-clip__veil {
-  background: radial-gradient(circle at 35% 30%, transparent 45%, color-mix(in oklab, var(--primary) 18%, transparent) 100%);
-}
 .bento-pattern-visual {
   background:
     radial-gradient(ellipse 80% 70% at 50% 30%, color-mix(in oklab, var(--glow) 35%, transparent), transparent 70%),
@@ -684,7 +618,14 @@ html:not(.dark) .hero-banner-subtext {
   background: linear-gradient(180deg, transparent 72%, oklch(0.1 0.04 268 / 85%) 100%);
   box-shadow: inset 0 0 0 1px oklch(1 0 0 / 6%);
 }
+.what-we-do-bento-wrap {
+  padding: 0 clamp(0.75rem, 2.5vw, 2rem) clamp(2rem, 4vw, 4rem);
+}
+.what-we-do-bento-wrap .what-we-do-bento {
+  max-width: min(88rem, 100%);
+}
 .what-we-do-bento {
+  width: 100%;
   border-radius: 2rem;
   background: linear-gradient(155deg, oklch(0.17 0.065 265) 0%, oklch(0.1 0.05 268) 55%, oklch(0.08 0.045 270) 100%);
   border: 1px solid color-mix(in oklab, var(--primary) 28%, transparent);
@@ -759,54 +700,59 @@ html:not(.dark) .hero-banner-subtext {
   background: color-mix(in oklab, oklch(0.16 0.055 262) 75%, transparent);
   padding: 1.15rem 1.25rem;
 }
-.wwd-avatar-orb {
+.wwd-icon-orb {
   position: relative;
   display: grid;
-  height: 5.5rem;
-  width: 5.5rem;
-  shrink: 0;
+  height: 3.75rem;
+  width: 3.75rem;
   place-items: center;
   border-radius: 50%;
 }
-.wwd-avatar-orb--overlap {
-  margin-right: -0.5rem;
-}
-.wwd-avatar-ring {
+.wwd-icon-ring {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 45%, transparent) 0%, transparent 68%);
-  border: 1px solid color-mix(in oklab, var(--primary) 50%, transparent);
-  box-shadow: 0 0 40px color-mix(in oklab, var(--primary) 40%, transparent);
+  background: radial-gradient(circle, color-mix(in oklab, var(--primary) 40%, transparent) 0%, transparent 70%);
+  border: 1px solid color-mix(in oklab, var(--primary) 45%, transparent);
+  box-shadow: 0 0 32px color-mix(in oklab, var(--primary) 35%, transparent);
 }
 .wwd-contact-card {
+  width: 100%;
   border-radius: 1.75rem;
   background: oklch(0.99 0.005 250);
   border: 1px solid oklch(0.9 0.01 250);
-  padding: 1.5rem 1.65rem;
+  padding: 1.5rem 1.65rem 1.65rem;
   box-shadow: 0 28px 60px -36px oklch(0.2 0.06 265 / 55%);
 }
 .wwd-contact-field {
   display: flex;
+  width: 100%;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   border-radius: 9999px;
   border: 1px solid oklch(0.9 0.015 250);
   background: oklch(0.96 0.008 250);
-  padding: 0.85rem 1rem 0.85rem 1.15rem;
-  font-size: 0.82rem;
-  color: oklch(0.45 0.03 265);
+  padding: 0.9rem 1rem 0.9rem 1.2rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
-.wwd-contact-field::after {
-  content: "→";
+.wwd-contact-field:hover {
+  border-color: color-mix(in oklab, var(--primary) 35%, oklch(0.88 0.02 250));
+  background: oklch(0.98 0.008 250);
+}
+.wwd-social-icon {
   display: grid;
-  height: 2rem;
-  width: 2rem;
+  height: 2.35rem;
+  width: 2.35rem;
   place-items: center;
   border-radius: 50%;
-  background: oklch(0.92 0.01 250);
-  font-size: 0.9rem;
-  color: oklch(0.35 0.05 265);
+  background: var(--primary);
+  color: var(--primary-foreground);
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.wwd-social-icon:hover {
+  transform: translateY(-2px);
+  opacity: 0.92;
 }
 
 .bento-pattern-badge {
@@ -838,15 +784,6 @@ html:not(.dark) .hero-banner-subtext {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bento-motion-clip__video {
-    display: none;
-  }
-  .bento-motion-clip--sphere {
-    background: conic-gradient(from 200deg, oklch(0.55 0.14 240), oklch(0.45 0.16 258), oklch(0.5 0.12 235));
-  }
-  .bento-motion-clip--panel {
-    background: linear-gradient(135deg, color-mix(in oklab, var(--primary) 22%, transparent), color-mix(in oklab, var(--muted) 40%, transparent));
-  }
   .reveal, .rise, .marquee, .glow-orb, .hero-zoom, .scan, .text-shimmer, .float-soft, .ambient-blob, .border-beam::before {
     opacity: 1;
     transform: none;
