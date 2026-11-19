@@ -6,7 +6,7 @@ import { services } from "@/lib/content";
 
 export function Footer() {
   return (
-    <footer className="relative mt-32 overflow-hidden border-t">
+    <footer className="relative mt-32 overflow-hidden border-t border-[var(--glass-border)] bg-gradient-to-b from-card/35 to-background">
       <div className="glow-orb pointer-events-none absolute -bottom-40 left-1/2 h-96 w-[60rem] -translate-x-1/2" />
       <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-4 py-20 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:px-6">
         <div>

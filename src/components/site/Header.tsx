@@ -16,10 +16,10 @@ const nav = [
 export function Logo() {
   return (
     <Link to="/" className="flex items-center gap-2.5">
-      <span className="relative grid h-7 w-7 place-items-center rounded-sm border border-accent/50 bg-accent/10">
-        <span className="h-3 w-1.5 rounded-[1px] bg-accent pulse-dot" />
+      <span className="relative grid h-8 w-8 place-items-center rounded-xl border border-[var(--glass-border)] bg-primary/15 shadow-[var(--shadow-glow)]">
+        <span className="h-3 w-1.5 rounded-[1px] bg-primary pulse-dot" />
       </span>
-      <span className="font-mono text-sm font-semibold tracking-[0.18em]">KRAFTIC<span className="text-accent">-AI</span></span>
+      <span className="font-mono text-sm font-semibold tracking-[0.18em]">KRAFTIC<span className="text-primary">-AI</span></span>
     </Link>
   );
 }
@@ -36,14 +36,16 @@ export function Header() {
     <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4">
       <div
         className={cn(
-          "mx-auto flex w-full max-w-6xl items-center justify-between rounded-lg border px-4 py-2.5 backdrop-blur-xl transition-all duration-500 md:px-6",
-          scrolled ? "border-border bg-background/80 shadow-[0_8px_32px_-12px_color-mix(in_oklab,var(--glow)_25%,transparent)]" : "border-transparent bg-background/25",
+          "mx-auto flex w-full max-w-6xl items-center justify-between rounded-2xl border px-4 py-2.5 backdrop-blur-2xl transition-all duration-500 md:px-6",
+          scrolled
+            ? "border-[var(--glass-border)] bg-card/55 shadow-[var(--shadow-blue)]"
+            : "border-transparent bg-card/25",
         )}
       >
         <Logo />
         <nav className="hidden items-center gap-1 md:flex">
           {nav.map((n) => (
-            <Link key={n.to} to={n.to} className="label-mono rounded-sm px-3 py-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground" activeProps={{ className: "text-foreground bg-secondary" }}>
+            <Link key={n.to} to={n.to} className="label-mono rounded-full px-3.5 py-1.5 text-muted-foreground transition-colors hover:bg-primary/10 hover:text-foreground" activeProps={{ className: "text-foreground bg-primary/15 ring-1 ring-[var(--glass-border)]" }}>
               {n.label}
             </Link>
           ))}
@@ -57,7 +59,7 @@ export function Header() {
         </div>
       </div>
       {open && (
-        <div className="rise mx-auto mt-2 flex max-w-6xl flex-col rounded-lg border bg-background/95 p-3 backdrop-blur-xl md:hidden">
+        <div className="rise mx-auto mt-2 flex max-w-6xl flex-col rounded-2xl border border-[var(--glass-border)] bg-card/75 p-3 backdrop-blur-2xl md:hidden">
           {nav.map((n) => (
             <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="label-mono px-3 py-3 text-muted-foreground hover:text-foreground">{n.label}</Link>
           ))}

@@ -29,13 +29,13 @@ function Home() {
     <>
       <section className="relative flex min-h-[100svh] items-center overflow-hidden">
         <HeroBackground />
-        <div className="absolute inset-0 bg-fade" />
+        <div className="absolute inset-0 hero-veil" />
         <div className="glow-orb pointer-events-none absolute left-1/3 top-1/3 h-96 w-96 float-soft" />
         <div className="glow-orb pointer-events-none absolute right-[12%] top-[18%] h-64 w-64 opacity-50" style={{ animationDelay: "-4s" }} />
         <SiteContainer className="relative pt-24 text-center">
           <div className="mx-auto max-w-4xl">
-          <p className="rise label-mono inline-flex items-center gap-2 rounded-sm border border-accent/40 bg-background/40 px-3 py-1 text-accent backdrop-blur">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent pulse-dot" /> Intelligence. Engineering. Innovation.
+          <p className="rise label-mono glass-pill inline-flex items-center gap-2 px-4 py-1.5 text-accent">
+            <span className="h-1.5 w-1.5 rounded-full bg-primary pulse-dot" /> Intelligence. Engineering. Innovation.
           </p>
           <h1 className="rise font-display mt-7 text-5xl leading-[1] md:text-8xl" style={{ animationDelay: "120ms" }}>
             We Don't Just Build Technology. <em className="text-shimmer not-italic">We Engineer</em> What Comes Next.
@@ -53,7 +53,7 @@ function Home() {
         </SiteContainer>
       </section>
 
-      <section className="border-y bg-surface">
+      <section className="glass-strip">
         <SiteContainer className="relative overflow-hidden py-5">
           <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-surface to-transparent md:w-16" />
           <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-surface to-transparent md:w-16" />
@@ -92,7 +92,7 @@ function Home() {
         </div>
       </SiteContainer>
 
-      <SiteContainer as="section" className="pt-32">
+      <SiteContainer as="section" className="section-navy rounded-[2rem] py-20 pt-32 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHead label="Featured Projects" italic="Real" title="Solutions. Real Engineering." />
           <Button asChild variant="glass" size="sm" className="label-mono"><Link to="/portfolio">See all</Link></Button>
