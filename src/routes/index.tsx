@@ -38,10 +38,16 @@ function Home() {
             <p className="rise label-mono glass-pill inline-flex items-center gap-2 px-4 py-1.5 text-accent">
               <span className="h-1.5 w-1.5 rounded-full bg-primary pulse-dot" /> Intelligence. Engineering. Innovation.
             </p>
-            <h1 className="rise font-display mt-7 text-5xl leading-[1] md:text-8xl" style={{ animationDelay: "120ms" }}>
-              We Don't Just Build Technology. <em className="text-shimmer not-italic">We Engineer</em> What Comes Next.
+            <h1
+              className="hero-banner-headline rise font-display mt-7 text-5xl leading-[1] md:text-8xl"
+              style={{ animationDelay: "120ms" }}
+            >
+              We Don't Just Build Technology. <em className="hero-banner-headline-accent text-shimmer not-italic">We Engineer</em> What Comes Next.
             </h1>
-            <p className="rise mx-auto mt-7 max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg" style={{ animationDelay: "260ms" }}>
+            <p
+              className="hero-banner-subtext rise mx-auto mt-7 max-w-2xl text-base leading-relaxed md:text-lg"
+              style={{ animationDelay: "260ms" }}
+            >
               KRAFTIC-AI is an AI and digital engineering company helping businesses transform ambitious ideas into intelligent products, powerful software and scalable digital experiences.
             </p>
             <div className="rise mt-9 flex flex-wrap justify-center gap-3" style={{ animationDelay: "400ms" }}>

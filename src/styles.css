@@ -471,6 +471,36 @@
     radial-gradient(ellipse 80% 55% at 50% 22%, oklch(0.08 0.04 265 / 50%), transparent 62%),
     linear-gradient(180deg, oklch(0.06 0.03 268 / 55%) 0%, oklch(0.1 0.035 265 / 35%) 50%, oklch(0.12 0.03 265 / 72%) 100%);
 }
+html:not(.dark) .hero-banner__veil {
+  background:
+    radial-gradient(ellipse 95% 58% at 50% 38%, oklch(0.14 0.06 265 / 62%), transparent 72%),
+    linear-gradient(180deg, oklch(0.1 0.04 265 / 58%) 0%, oklch(0.12 0.045 262 / 42%) 55%, oklch(0.14 0.04 260 / 75%) 100%);
+}
+html:not(.dark) .hero-banner-headline {
+  color: oklch(0.99 0.01 250);
+  text-shadow:
+    0 1px 2px oklch(0.22 0.07 265 / 45%),
+    0 10px 36px oklch(0.12 0.06 268 / 55%),
+    0 0 48px color-mix(in oklab, var(--primary) 42%, transparent);
+}
+html:not(.dark) .hero-banner-headline-accent.text-shimmer {
+  background: linear-gradient(
+    110deg,
+    oklch(1 0 0) 0%,
+    oklch(0.92 0.1 242) 42%,
+    oklch(1 0 0) 52%,
+    oklch(0.88 0.12 238) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 12px oklch(0.55 0.16 252 / 55%));
+}
+html:not(.dark) .hero-banner-subtext {
+  color: oklch(0.96 0.02 250);
+  text-shadow: 0 2px 20px oklch(0.14 0.06 265 / 65%);
+}
 .hero-banner-curve {
   position: absolute;
   bottom: -1px;
