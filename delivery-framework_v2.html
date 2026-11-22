@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Delivery Framework — Kraftic AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f8fe; --ink:#0b1530; --ink-2:#4a5676; --line:#d6e3f7;
+    --blue:#0a5bd8; --blue-2:#4f93f0; --navy:#040b24; --navy-2:#0a1840;
+    --card:linear-gradient(160deg,#ffffff 0%,#eef5ff 100%);
+    --shadow:0 1px 0 #fff inset,0 30px 60px -30px rgba(20,70,160,.25);
+    --r:36px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);font-family:Inter,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+  .section{max-width:1600px;margin:0 auto;padding:120px 48px}
+  .mono{font-family:"JetBrains Mono",monospace;text-transform:uppercase;letter-spacing:.22em;font-size:14px}
+  .serif{font-family:Fraunces,serif;font-weight:300;letter-spacing:-.02em}
+
+  .grid{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:28px}
+  .card{position:relative;border-radius:var(--r);background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);overflow:hidden;padding:56px}
+
+  /* Intro */
+  .intro{min-height:680px;display:flex;flex-direction:column}
+  .intro .eyebrow{color:var(--blue);display:flex;align-items:center;gap:10px}
+  .intro .eyebrow::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 4px rgba(10,91,216,.12)}
+  .intro h2{font-size:clamp(40px,3.8vw,62px);line-height:1.05;margin:24px 0 20px;max-width:14ch}
+  .intro h2 em{font-style:italic;color:var(--blue)}
+  .intro p{color:var(--ink-2);font-size:20px;line-height:1.65;max-width:30ch;position:relative;z-index:1}
+  .orb{position:absolute;width:300px;height:300px;right:-100px;bottom:-130px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#bcd8ff 0%,#6aa6f5 35%,#1f63d1 75%,#0d3f9e 100%);
+    box-shadow:inset -20px -30px 60px rgba(4,20,70,.35),0 40px 80px -20px rgba(31,99,209,.45)}
+  .orb::after{content:"";position:absolute;inset:-40px;border-radius:50%;border:1px dashed rgba(10,91,216,.25)}
+  .steps-mini{margin-top:auto;display:flex;gap:8px;position:relative;z-index:1}
+  .steps-mini span{padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.7);backdrop-filter:blur(6px);font-size:12px;letter-spacing:.14em;white-space:nowrap;color:var(--ink-2)}
+
+  /* Step cards */
+  .step{display:flex;flex-direction:column;min-height:680px}
+  .visual{flex:1;border-radius:20px;margin-bottom:32px;position:relative;overflow:hidden;border:1px solid var(--line);
+    background:radial-gradient(120% 80% at 70% 20%,#cfe2ff 0%,transparent 60%),linear-gradient(160deg,#eaf2ff,#f8fbff)}
+  .visual.discover::before{content:"";position:absolute;inset:0;
+    background-image:radial-gradient(circle,rgba(10,91,216,.25) 1px,transparent 1.5px);background-size:18px 18px;
+    mask:radial-gradient(circle at 50% 50%,#000 30%,transparent 75%)}
+  .visual.discover::after{content:"";position:absolute;width:90px;height:90px;left:50%;top:50%;transform:translate(-50%,-50%);
+    border-radius:50%;border:1.5px solid var(--blue);box-shadow:0 0 0 18px rgba(10,91,216,.08),0 0 0 40px rgba(10,91,216,.05)}
+  .visual.engineer{padding:18px;display:flex;flex-direction:column;gap:8px;justify-content:center}
+  .visual.engineer i{display:block;height:10px;border-radius:6px;background:linear-gradient(90deg,var(--blue-2),rgba(79,147,240,.15))}
+  .visual.engineer i:nth-child(2){width:70%;margin-left:18px}
+  .visual.engineer i:nth-child(3){width:55%;margin-left:18px;opacity:.7}
+  .visual.engineer i:nth-child(4){width:80%}
+  .visual.engineer i:nth-child(5){width:40%;margin-left:18px;opacity:.6}
+  .tag{position:absolute;top:16px;right:16px;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:10px;color:var(--ink)}
+  .num{font-size:84px;line-height:1;color:var(--blue)}
+  .step h3{margin:16px 0 12px;color:var(--ink);font-weight:500}
+  .step p{color:var(--ink-2);font-size:18px;line-height:1.65}
+
+  /* Deploy */
+  .deploy{grid-column:1/-1;margin-top:0;background:radial-gradient(60% 120% at 50% 110%,#123a9a 0%,transparent 60%),linear-gradient(135deg,var(--navy-2),var(--navy));
+    border-color:#1a2b5c;color:#e6eeff;display:grid;grid-template-columns:1fr 1.1fr 1.2fr;gap:64px;align-items:center;padding:80px;min-height:520px}
+  .deploy .num{color:#fff}
+  .deploy h3{margin:16px 0 14px;font-weight:500}
+  .deploy .lead p{color:#a9b8dc;font-size:19px;line-height:1.7;max-width:32ch}
+  .device{border-radius:24px;padding:12px;background:#0b142f;border:1px solid #22356b;box-shadow:0 30px 80px -20px rgba(40,110,255,.45)}
+  .screen{aspect-ratio:16/10;border-radius:14px;overflow:hidden;position:relative;
+    background:radial-gradient(80% 70% at 50% 40%,#0f4a6e 0%,#061326 70%);border:1px solid #1d2c55}
+  .screen .bar{height:22px;display:flex;gap:5px;align-items:center;padding:0 10px;background:rgba(255,255,255,.04)}
+  .screen .bar b{width:7px;height:7px;border-radius:50%;background:#33466f}
+  .screen .title{position:absolute;left:0;right:0;top:45%;text-align:center;font-size:18px;color:#d8e7ff}
+  .screen .stats{position:absolute;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);padding:10px 14px;border-top:1px solid #1d2c55;font-size:15px;color:#fff;font-weight:500}
+  .screen .stats small{display:block;color:#6d80ad;font-weight:400;font-size:8px;letter-spacing:.1em}
+  .device .caption{text-align:center;color:#8ea2d4;margin-top:12px;font-size:11px;display:flex;justify-content:center;align-items:center;gap:10px}
+  .device .caption::before{content:"";width:7px;height:7px;border-radius:50%;background:#35e08a;box-shadow:0 0 10px #35e08a}
+  .cta p{font-size:26px;line-height:1.6;color:#dfe7fb;margin-bottom:28px}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:22px 38px;border-radius:999px;background:linear-gradient(135deg,#1d74ff,var(--blue));color:#fff;text-decoration:none;
+    box-shadow:0 10px 30px -8px rgba(29,116,255,.7);transition:transform .2s,box-shadow .2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 16px 40px -8px rgba(29,116,255,.85)}
+  .btn svg{transition:transform .2s}.btn:hover svg{transform:translateX(4px)}
+
+  .card{transition:transform .3s,box-shadow .3s}
+  .step:hover{transform:translateY(-4px);box-shadow:0 1px 0 #fff inset,0 40px 70px -30px rgba(20,70,160,.35)}
+
+  @media (max-width:1024px){.grid{grid-template-columns:1fr 1fr}.intro{grid-column:1/-1;min-height:380px}.deploy{grid-template-columns:1fr;gap:32px}}
+  @media (max-width:640px){.grid{grid-template-columns:1fr}.card{padding:28px}.deploy{padding:32px}.step{min-height:auto}.visual{min-height:180px}}
+</style>
+</head>
+<body>
+<section class="section">
+  <div class="grid">
+    <article class="card intro">
+      <span class="mono eyebrow">Delivery framework</span>
+      <h2 class="serif">How we engineer products, <em>step by step</em></h2>
+      <p>From discovery through deployment, we align strategy, design and engineering in one delivery motion.</p>
+      <div class="steps-mini mono"><span>01 Discover</span><span>02 Engineer</span><span>03 Deploy</span></div>
+      <div class="orb" aria-hidden="true"></div>
+    </article>
+
+    <article class="card step">
+      <div class="visual discover"><span class="tag mono">Research</span></div>
+      <span class="num serif">01</span>
+      <h3 class="mono">Discover</h3>
+      <p>We understand your business, goals, target audience, requirements and challenges.</p>
+    </article>
+
+    <article class="card step">
+      <div class="visual engineer"><span class="tag mono">Kraftic-AI</span><i></i><i></i><i></i><i></i><i></i></div>
+      <span class="num serif">02</span>
+      <h3 class="mono">Engineer</h3>
+      <p>We develop frontend interfaces, backend services, databases, integrations and AI capabilities.</p>
+    </article>
+
+    <article class="card deploy">
+      <div class="lead">
+        <span class="num serif">03</span>
+        <h3 class="mono">Deploy</h3>
+        <p>We configure production infrastructure, deploy the application and prepare it for real-world use.</p>
+      </div>
+      <div class="device">
+        <div class="screen">
+          <div class="bar"><b></b><b></b><b></b></div>
+          <div class="title">Lightweight Composite Bus Bodies</div>
+          <div class="stats"><div>500+<small>PROJECTS</small></div><div>150+<small>CLIENTS</small></div><div>15+<small>YEARS</small></div><div>200+<small>EXPERTS</small></div></div>
+        </div>
+        <div class="caption mono">Live · Flux Corporation</div>
+      </div>
+      <div class="cta">
+        <p>Receive clear milestones, staging previews and launch confirmation once your platform is live — with documentation and support for your team.</p>
+        <a href="#contact" class="btn mono">Start a project
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg></a>
+      </div>
+    </article>
+  </div>
+</section>
+</body>
+</html>
