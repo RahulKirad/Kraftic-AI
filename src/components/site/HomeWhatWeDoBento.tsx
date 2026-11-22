@@ -46,8 +46,8 @@ function InsightIcon({ Icon, label }: { Icon: LucideIcon; label: string }) {
 
 export function HomeWhatWeDoBento() {
   return (
-    <section className="what-we-do-bento-wrap w-full">
-      <SiteContainer as="div" className="what-we-do-bento w-full py-16 md:py-24">
+    <section className="what-we-do-bento-wrap home-landing-section w-full">
+      <SiteContainer as="div" className="what-we-do-bento w-full max-w-[min(100rem,100%)] py-12 sm:py-16 md:py-24">
         <SectionHead
           label="What We Do"
           italic="Technology"

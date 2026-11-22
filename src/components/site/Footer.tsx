@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { Logo } from "./Header";
+import { Logo } from "./Logo";
 import { services } from "@/lib/content";
 
 export function Footer() {

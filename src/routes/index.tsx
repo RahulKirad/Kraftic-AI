@@ -1,7 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { HeroBannerVideo } from "@/components/site/HeroBannerVideo";
-import { HeroBannerCurve } from "@/components/site/HeroBannerCurve";
+import { HomeArtVerseHero } from "@/components/site/HomeArtVerseHero";
 import { Button } from "@/components/ui/button";
 import { Reveal, SectionHead } from "@/components/site/Reveal";
 import { ShineWrap } from "@/components/site/ShineButton";
@@ -19,6 +18,8 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: "We engineer ideas into intelligent reality — AI, software and digital products." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
+      { property: "og:image", content: "/kraftic-ai-logo.png" },
+      { name: "twitter:image", content: "/kraftic-ai-logo.png" },
     ],
   }),
   component: Home,
@@ -27,50 +28,13 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="hero-banner relative flex min-h-[92svh] items-center overflow-hidden pb-[4.5rem] md:pb-[7rem]">
-        <HeroBannerVideo />
-        <div className="absolute inset-0 hero-veil" />
-        <div className="glow-orb pointer-events-none absolute left-1/3 top-1/3 h-96 w-96 float-soft" />
-        <div className="glow-orb pointer-events-none absolute right-[12%] top-[18%] h-64 w-64 opacity-50" style={{ animationDelay: "-4s" }} />
-        <SiteContainer className="relative z-10 pt-24 text-center">
-          <div className="mx-auto max-w-4xl">
-            <p className="rise label-mono glass-pill inline-flex items-center gap-2 px-4 py-1.5 text-accent">
-              <span className="h-1.5 w-1.5 rounded-full bg-primary pulse-dot" /> Intelligence. Engineering. Innovation.
-            </p>
-            <h1
-              className="hero-banner-headline rise font-display mt-7 text-5xl leading-[1] md:text-8xl"
-              style={{ animationDelay: "120ms" }}
-            >
-              We Don't Just Build Technology. <em className="hero-banner-headline-accent text-shimmer not-italic">We Engineer</em> What Comes Next.
-            </h1>
-            <p
-              className="hero-banner-subtext rise mx-auto mt-7 max-w-2xl text-base leading-relaxed md:text-lg"
-              style={{ animationDelay: "260ms" }}
-            >
-              KRAFTIC-AI is an AI and digital engineering company helping businesses transform ambitious ideas into intelligent products, powerful software and scalable digital experiences.
-            </p>
-            <div className="rise mt-9 flex flex-wrap justify-center gap-3" style={{ animationDelay: "400ms" }}>
-              <ShineWrap>
-                <Button asChild size="lg" className="label-mono">
-                  <Link to="/contact">
-                    Start a Project <ArrowRight />
-                  </Link>
-                </Button>
-              </ShineWrap>
-              <Button asChild size="lg" variant="glass" className="label-mono">
-                <Link to="/portfolio">Explore Our Work</Link>
-              </Button>
-            </div>
-          </div>
-        </SiteContainer>
-        <HeroBannerCurve />
-      </section>
+      <HomeArtVerseHero />
 
       <HomeBelowBannerBento />
 
       <HomeWhatWeDoBento />
 
-      <SiteContainer as="section" className="section-navy rounded-[2rem] py-20 pt-32 md:px-10">
+      <SiteContainer as="section" className="home-landing-section section-navy rounded-[2rem] py-16 pt-24 sm:py-20 sm:pt-28 md:px-10">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHead label="Featured Projects" italic="Real" title="Solutions. Real Engineering." />
           <Button asChild variant="glass" size="sm" className="label-mono">
@@ -95,55 +59,52 @@ function Home() {
         </div>
       </SiteContainer>
 
-      <SiteContainer as="section" className="pt-32">
-        <SectionHead center label="Our Process" italic="From Idea" title="to Intelligent Reality." />
-        <ol className="mt-14 grid gap-px overflow-hidden rounded-lg border bg-border md:grid-cols-4 lg:grid-cols-7">
-          {process.map(([t, d], i) => (
-            <Reveal as="li" key={t} delay={i * 70} className="bg-background p-5 transition-colors hover:bg-surface">
-              <p className="label-mono text-accent">0{i + 1}</p>
-              <p className="font-display mt-6 text-2xl">{t}</p>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{d}</p>
-            </Reveal>
+      <SiteContainer as="section" className="home-landing-section pt-20 sm:pt-28 md:pt-32">
+        <SectionHead center label="Industries" italic="Where" title="We Engineer Solutions." />
+        <div className="mt-12 flex flex-wrap justify-center gap-2">
+          {industries.map((ind) => (
+            <span key={ind} className="label-mono glass-pill px-4 py-2 text-sm text-muted-foreground">
+              {ind}
+            </span>
           ))}
-        </ol>
+        </div>
       </SiteContainer>
 
-      <SiteContainer as="section" className="pt-32">
+      <SiteContainer as="section" className="home-landing-section pt-20 sm:pt-28 md:pt-32">
         <SectionHead label="Why KRAFTIC-AI" italic="One" title="Technology Partner. Multiple Engineering Capabilities." />
-        <div className="mt-14 grid gap-x-10 gap-y-10 md:grid-cols-3">
-          {whyUs.map(([t, d], i) => (
+        <div className="mt-14 grid gap-px md:grid-cols-2">
+          {whyUs.map((t, i) => (
             <Reveal key={t} delay={i * 60} className="border-t pt-6">
-              <h3 className="text-lg font-medium">{t}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{d}</p>
+              <p className="label-mono text-accent">0{i + 1}</p>
+              <p className="mt-3 text-lg leading-relaxed text-muted-foreground">{t}</p>
             </Reveal>
           ))}
         </div>
       </SiteContainer>
 
-      <SiteContainer as="section" className="pt-32">
-        <SectionHead label="Industries" italic="Industries" title="We Can Serve." text="Our capabilities can support digital transformation across multiple industries." />
-        <Reveal className="mt-10 flex flex-wrap gap-2">
-          {industries.map((x) => (
-            <span key={x} className="rounded-sm border px-4 py-2 text-sm text-muted-foreground transition-colors hover:border-accent/50 hover:text-foreground">
-              {x}
-            </span>
+      <SiteContainer as="section" className="home-landing-section pt-20 sm:pt-28 md:pt-32">
+        <SectionHead center label="Process" italic="How" title="We Deliver." />
+        <ol className="mx-auto mt-14 max-w-2xl space-y-4">
+          {process.map((step, i) => (
+            <Reveal key={step} delay={i * 50} className="flex gap-4 text-left">
+              <span className="label-mono shrink-0 text-accent">{String(i + 1).padStart(2, "0")}</span>
+              <span className="text-muted-foreground">{step}</span>
+            </Reveal>
           ))}
-        </Reveal>
+        </ol>
       </SiteContainer>
 
-      <SiteContainer as="section" className="pb-8 pt-32">
-        <Reveal className="panel border-beam relative overflow-hidden p-10 text-center md:p-20">
-          <div className="glow-orb pointer-events-none absolute -top-20 left-1/2 h-72 w-[40rem] -translate-x-1/2" />
-          <h2 className="font-display relative text-4xl md:text-6xl">
-            Have an Idea? <em className="text-glow">Let's Engineer It.</em>
-          </h2>
-          <p className="relative mx-auto mt-5 max-w-xl text-muted-foreground">Every great digital product starts with an idea. Let's discuss what you want to build and how we can bring it to life.</p>
-          <Button asChild size="lg" className="label-mono relative mt-8">
+      <SiteContainer as="section" className="home-landing-section pb-8 pt-20 sm:pt-28 md:pt-32">
+        <div className="panel mx-auto max-w-3xl p-12 text-center">
+          <p className="font-display text-4xl md:text-5xl">
+            Ready to <em className="text-glow">engineer</em> what&apos;s next?
+          </p>
+          <Button asChild size="lg" className="label-mono mt-8">
             <Link to="/contact">
-              Start Your Project <ArrowRight />
+              Start a Project <ArrowRight />
             </Link>
           </Button>
-        </Reveal>
+        </div>
       </SiteContainer>
     </>
   );
