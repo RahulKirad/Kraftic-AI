@@ -3,6 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/Reveal";
 import { SiteContainer } from "@/components/site/SiteContainer";
+import { HeroNeuronBackground } from "@/components/site/HeroNeuronBackground";
 import { FEATURE_ICONS, HERO_FIGURE_SRC, HERO_FLOAT_AVATAR_SRC } from "@/lib/brand";
 
 const featureCards = [
@@ -42,27 +43,26 @@ export function HomeArtVerseHero() {
   return (
     <section className="av-hero av-hero--merged relative overflow-x-clip pt-[calc(5.25rem+env(safe-area-inset-top,0px))] pb-4 sm:pb-5 md:pt-[6.75rem] lg:pt-28 md:pb-6 lg:pb-8">
       <div className="av-hero__mesh av-hero__mesh--merged" aria-hidden />
+      <HeroNeuronBackground />
       <div className="av-hero__backlight" aria-hidden />
 
       <SiteContainer className="av-hero__container relative z-10 max-w-[min(100rem,100%)]">
         <div className="av-hero__merged">
-          <div className="av-hero__copy">
-            <h1 className="av-hero__title">
-              <span className="av-hero__title-line av-hero__title-light">Engineering Beyond</span>
-              <span className="av-hero__title-line av-hero__title-light">Imagination with</span>
-              <span className="av-hero__title-line av-hero__title-bold">KRAFTIC-AI</span>
-            </h1>
-            <p className="av-hero__lead">
-              Experience an engineering revolution where imagination meets the incredible power of artificial
-              intelligence.
-            </p>
-            <Button asChild size="lg" className="av-hero__cta rounded-full">
-              <Link to="/contact">Let&apos;s Start Your Project</Link>
-            </Button>
-          </div>
-
-          <div className="av-hero__figure">
-            <div className="av-hero__figure-glow" />
+          <div className="av-hero__intro">
+            <div className="av-hero__copy">
+              <h1 className="av-hero__title">
+                <span className="av-hero__title-line av-hero__title-light">Engineering Beyond</span>
+                <span className="av-hero__title-line av-hero__title-light">Imagination with</span>
+                <span className="av-hero__title-line av-hero__title-bold">KRAFTIC-AI</span>
+              </h1>
+              <p className="av-hero__lead">
+                Experience an engineering revolution where imagination meets the incredible power of artificial
+                intelligence.
+              </p>
+              <Button asChild size="lg" className="av-hero__cta rounded-full">
+                <Link to="/contact">Let&apos;s Start Your Project</Link>
+              </Button>
+            </div>
             <img
               className="av-hero__figure-img"
               src={HERO_FIGURE_SRC}
@@ -73,6 +73,8 @@ export function HomeArtVerseHero() {
               fetchPriority="high"
             />
           </div>
+
+          <div className="av-hero__figure-glow" aria-hidden />
 
           <aside className="av-hero__aside">
             <div className="av-hero__stats">
@@ -90,7 +92,6 @@ export function HomeArtVerseHero() {
                 </div>
                 <span className="av-hero__stat-bar" aria-hidden />
               </div>
-            </div>
 
             <Link to="/portfolio" className="av-hero__float-card" aria-label="Our recent work with clients">
               <span className="av-hero__float-avatar-wrap">
@@ -110,6 +111,7 @@ export function HomeArtVerseHero() {
                 <ArrowUpRight className="h-[1.05rem] w-[1.05rem]" strokeWidth={2.25} />
               </span>
             </Link>
+            </div>
           </aside>
 
           <div className="av-hero__features">
