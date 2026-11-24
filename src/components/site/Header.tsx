@@ -1,8 +1,10 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/site/Logo";
+import { LogoIntroOverlay } from "@/components/site/LogoIntroOverlay";
+import { LOGO_NAV_REVEAL_KEY } from "@/lib/brand";
 import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { services } from "@/lib/content";
 import { cn } from "@/lib/utils";
@@ -22,9 +24,29 @@ const mobileNavLinks = [
 const navLinkClass =
   "site-nav-link inline-flex items-center justify-center px-3 py-2 transition-colors sm:px-4";
 
+function shouldSkipLogoIntro() {
+  if (typeof window === "undefined") return true;
+  try {
+    if (sessionStorage.getItem(LOGO_NAV_REVEAL_KEY)) return true;
+  } catch {
+    return true;
+  }
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [introComplete, setIntroComplete] = useState(true);
+  const [showIntro, setShowIntro] = useState(false);
+  const [navLogoReveal, setNavLogoReveal] = useState(false);
+
+  useLayoutEffect(() => {
+    if (shouldSkipLogoIntro()) return;
+    setIntroComplete(false);
+    setShowIntro(true);
+  }, []);
+
   useEffect(() => {
     const f = () => setScrolled(window.scrollY > 12);
     f();
@@ -32,11 +54,19 @@ export function Header() {
     return () => window.removeEventListener("scroll", f);
   }, []);
 
+  const handleIntroComplete = () => {
+    setShowIntro(false);
+    setIntroComplete(true);
+    setNavLogoReveal(true);
+    window.setTimeout(() => setNavLogoReveal(false), 600);
+  };
+
   return (
     <header className="site-header site-header--artverse fixed inset-x-0 top-0 z-50">
+      {showIntro && <LogoIntroOverlay onComplete={handleIntroComplete} />}
       <div className={cn("site-header__bar", scrolled && "site-header__bar--scrolled")}>
         <div className="site-header__inner">
-          <Logo variant="nav" />
+          <Logo variant="nav" introPending={!introComplete} introReveal={navLogoReveal} />
 
           <nav className="site-header__nav hidden lg:flex" aria-label="Primary">
             {primaryNavLinks.map((n) => (

@@ -1,0 +1,64 @@
+import { BRAND_GRADIENT_STOPS } from "@/lib/brand";
+
+/** particles.js config for the home hero banner (based on particles.js-master demo). */
+export function getHeroParticlesConfig() {
+  const isNarrow = typeof window !== "undefined" && window.innerWidth < 768;
+  const isDark =
+    typeof document !== "undefined" && document.documentElement.classList.contains("dark");
+  const linkColor = isDark ? BRAND_GRADIENT_STOPS.teal : BRAND_GRADIENT_STOPS.blue;
+
+  return {
+    particles: {
+      number: {
+        value: isNarrow ? 42 : 64,
+        density: { enable: true, value_area: 900 },
+      },
+      color: { value: linkColor },
+      shape: { type: "circle" as const, stroke: { width: 0, color: "#000000" } },
+      opacity: {
+        value: isDark ? 0.52 : 0.48,
+        random: true,
+        anim: { enable: false, speed: 1, opacity_min: 0.15, sync: false },
+      },
+      size: {
+        value: 2.8,
+        random: true,
+        anim: { enable: false, speed: 40, size_min: 0.1, sync: false },
+      },
+      line_linked: {
+        enable: true,
+        distance: 148,
+        color: linkColor,
+        opacity: isDark ? 0.38 : 0.34,
+        width: 1.05,
+      },
+      move: {
+        enable: true,
+        speed: 1.35,
+        direction: "none" as const,
+        random: true,
+        straight: false,
+        out_mode: "out" as const,
+        attract: { enable: false, rotateX: 600, rotateY: 1200 },
+      },
+    },
+    interactivity: {
+      detect_on: "window" as const,
+      events: {
+        onhover: { enable: true, mode: "grab" as const },
+        onclick: { enable: false, mode: "push" as const },
+        resize: true,
+      },
+      modes: {
+        grab: {
+          distance: 168,
+          line_linked: { opacity: 0.62 },
+        },
+        repulse: { distance: 140 },
+        push: { particles_nb: 3 },
+        remove: { particles_nb: 2 },
+      },
+    },
+    retina_detect: true,
+  };
+}

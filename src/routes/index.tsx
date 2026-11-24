@@ -6,8 +6,9 @@ import { Reveal, SectionHead } from "@/components/site/Reveal";
 import { ShineWrap } from "@/components/site/ShineButton";
 import { HomeBelowBannerBento } from "@/components/site/HomeBelowBannerBento";
 import { HomeWhatWeDoBento } from "@/components/site/HomeWhatWeDoBento";
+import { HomeFeaturedProjectsStack } from "@/components/site/HomeFeaturedProjectsStack";
 import { SiteContainer } from "@/components/site/SiteContainer";
-import { projects, process, whyUs, industries } from "@/lib/content";
+import { process, whyUs, industries } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -34,30 +35,7 @@ function Home() {
 
       <HomeWhatWeDoBento />
 
-      <SiteContainer as="section" className="home-landing-section section-navy rounded-[2rem] py-16 pt-24 sm:py-20 sm:pt-28 md:px-10">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHead label="Featured Projects" italic="Real" title="Solutions. Real Engineering." />
-          <Button asChild variant="glass" size="sm" className="label-mono">
-            <Link to="/portfolio">See all</Link>
-          </Button>
-        </div>
-        <div className="mt-14 grid gap-4 md:grid-cols-3">
-          {projects.map((p, i) => (
-            <Reveal key={p.slug} delay={i * 100}>
-              <Link to="/portfolio/$slug" params={{ slug: p.slug }} className="panel group block h-full overflow-hidden">
-                <div className="relative h-44 overflow-hidden border-b grid-bg">
-                  <div className="absolute inset-x-0 top-1/2 h-px scan" />
-                  <p className="font-display absolute inset-0 grid place-items-center text-3xl transition-transform duration-700 group-hover:scale-110">{p.name}</p>
-                </div>
-                <div className="p-6">
-                  <p className="label-mono text-accent">{p.kind}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
-                </div>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </SiteContainer>
+      <HomeFeaturedProjectsStack />
 
       <SiteContainer as="section" className="home-landing-section pt-20 sm:pt-28 md:pt-32">
         <SectionHead center label="Industries" italic="Where" title="We Engineer Solutions." />

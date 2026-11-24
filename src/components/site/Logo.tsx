@@ -1,87 +1,41 @@
 import { Link } from "@tanstack/react-router";
-import { useLayoutEffect, useRef, useState } from "react";
-import {
-  LOGO_ALT,
-  LOGO_NAV_REVEAL_KEY,
-  LOGO_NAV_SRC,
-  LOGO_REVEAL_SRC,
-  LOGO_SRC,
-} from "@/lib/brand";
+import { LOGO_ALT, LOGO_NAV_SRC, LOGO_SRC } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 type LogoProps = {
   className?: string;
   variant?: "nav" | "footer";
+  /** Hidden until first-visit intro overlay completes */
+  introPending?: boolean;
+  introReveal?: boolean;
 };
 
-export function Logo({ className, variant = "nav" }: LogoProps) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [settled, setSettled] = useState(variant !== "nav");
-  const [showVideo, setShowVideo] = useState(false);
-
-  useLayoutEffect(() => {
-    if (variant !== "nav") return;
-
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const alreadySeen = sessionStorage.getItem(LOGO_NAV_REVEAL_KEY) === "1";
-
-    if (mq.matches || alreadySeen) {
-      setSettled(true);
-      setShowVideo(false);
-      return;
-    }
-
-    setShowVideo(true);
-    setSettled(false);
-  }, [variant]);
-
-  const finishReveal = () => {
-    setSettled(true);
-    setShowVideo(false);
-    try {
-      sessionStorage.setItem(LOGO_NAV_REVEAL_KEY, "1");
-    } catch {
-      /* private mode */
-    }
-  };
+export function Logo({ className, variant = "nav", introPending, introReveal }: LogoProps) {
+  const isNav = variant === "nav";
 
   return (
     <Link
       to="/"
       className={cn(
         "site-logo",
-        variant === "nav" && "site-logo--nav",
+        isNav && "site-logo--nav active",
         variant === "footer" && "site-logo--footer",
-        variant === "nav" && showVideo && !settled && "site-logo--reveal",
         className,
       )}
     >
-      {variant === "nav" && showVideo && !settled && (
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          playsInline
-          preload="auto"
-          className="site-logo__video"
-          src={LOGO_REVEAL_SRC}
-          onEnded={finishReveal}
-          onError={finishReveal}
-        />
-      )}
-
       <img
-        src={variant === "nav" ? LOGO_NAV_SRC : LOGO_SRC}
+        src={isNav ? LOGO_NAV_SRC : LOGO_SRC}
         alt={LOGO_ALT}
         className={cn(
           "site-logo__img",
-          variant === "nav" && !settled && showVideo && "site-logo__img--standby",
-          variant === "nav" && settled && "site-logo__img--settled",
+          isNav && "site-logo__img--settled",
+          isNav && introPending && "site-logo__img--intro-pending",
+          isNav && introReveal && "site-logo__img--intro-reveal",
         )}
-        width={variant === "nav" ? 544 : 334}
-        height={variant === "nav" ? 181 : 188}
+        width={isNav ? 544 : 334}
+        height={isNav ? 181 : 188}
         decoding="async"
-        fetchPriority={variant === "nav" ? "high" : "auto"}
+        fetchPriority={isNav ? "high" : "auto"}
       />
     </Link>
   );

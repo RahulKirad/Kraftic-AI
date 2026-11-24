@@ -1,183 +1,126 @@
 import { Link } from "@tanstack/react-router";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Brain,
-  Code2,
-  Cpu,
-  Github,
-  Layers,
-  Linkedin,
-  Mail,
-  PenTool,
-  ShoppingBag,
-  Sparkles,
-} from "lucide-react";
+import { Brain, Code2, PenTool, ShoppingBag } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Reveal, SectionHead } from "@/components/site/Reveal";
+import { Reveal } from "@/components/site/Reveal";
 import { SiteContainer } from "@/components/site/SiteContainer";
-import { whatWeDo, whyUs } from "@/lib/content";
+import { FEATURE_ICONS, HERO_FIGURE_SRC } from "@/lib/brand";
+import { whatWeDo } from "@/lib/content";
 
 const serviceIcons: LucideIcon[] = [Brain, Code2, PenTool, ShoppingBag];
-const insightIcons: LucideIcon[] = [Layers, Sparkles, Cpu];
 const topServices = whatWeDo.slice(0, 4);
-const [whyA, whyB, whyC, whyD] = whyUs;
 
-const socialLinks = [
-  { href: "https://www.linkedin.com", label: "LinkedIn", Icon: Linkedin },
-  { href: "https://github.com", label: "GitHub", Icon: Github },
-  { href: "mailto:hello@kraftic-ai.com", label: "Email", Icon: Mail },
-] as const;
+type WwdBentoCell =
+  | { kind: "image"; imageSrc: string; imageFit?: "cover" | "contain"; imageBg?: "dark" | "light" }
+  | {
+      kind: "service";
+      slug: string;
+      title: string;
+      text: string;
+      Icon: LucideIcon;
+      spotlight?: boolean;
+    };
 
-function ServiceIsometric({ index }: { index: number }) {
-  return <div className={`wwd-iso wwd-iso-${index % 4}`} aria-hidden />;
-}
-
-function InsightIcon({ Icon, label }: { Icon: LucideIcon; label: string }) {
-  return (
-    <div className="wwd-icon-orb shrink-0" aria-hidden>
-      <div className="wwd-icon-ring" />
-      <Icon className="relative z-[1] h-5 w-5 text-primary-foreground" strokeWidth={1.75} />
-      <span className="sr-only">{label}</span>
-    </div>
-  );
-}
+const wwdBentoCells: WwdBentoCell[] = [
+  { kind: "image", imageSrc: HERO_FIGURE_SRC, imageFit: "cover" },
+  {
+    kind: "service",
+    slug: topServices[0].slug,
+    title: topServices[0].t,
+    text: topServices[0].d,
+    Icon: serviceIcons[0],
+    spotlight: true,
+  },
+  {
+    kind: "service",
+    slug: topServices[1].slug,
+    title: topServices[1].t,
+    text: topServices[1].d,
+    Icon: serviceIcons[1],
+  },
+  {
+    kind: "service",
+    slug: topServices[2].slug,
+    title: topServices[2].t,
+    text: topServices[2].d,
+    Icon: serviceIcons[2],
+  },
+  {
+    kind: "service",
+    slug: topServices[3].slug,
+    title: topServices[3].t,
+    text: topServices[3].d,
+    Icon: serviceIcons[3],
+  },
+  {
+    kind: "image",
+    imageSrc: FEATURE_ICONS.scalable,
+    imageFit: "contain",
+    imageBg: "light",
+  },
+];
 
 export function HomeWhatWeDoBento() {
   return (
     <section className="what-we-do-bento-wrap home-landing-section w-full">
-      <SiteContainer as="div" className="what-we-do-bento w-full max-w-[min(100rem,100%)] py-12 sm:py-16 md:py-24">
-        <SectionHead
-          label="What We Do"
-          italic="Technology"
-          title="Built Around Your Ambition."
-          text="We help businesses identify opportunities, develop digital strategies and build technology that creates measurable value."
-        />
+      <SiteContainer as="div" className="what-we-do-bento py-12 sm:py-16 md:py-24">
+        <header className="wwd-bento-head">
+          <p className="wwd-bento-label">What We Do</p>
+          <h2 className="wwd-bento-title">
+            Technology Built Around <span className="wwd-bento-title-accent">Your Ambition.</span>
+          </h2>
+          <p className="wwd-bento-sub">
+            We help businesses identify opportunities, develop digital strategies and build technology that creates
+            measurable value.
+          </p>
+        </header>
 
-        <div className="mt-12 grid w-full gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {topServices.map((w, i) => {
-            const Icon = serviceIcons[i] ?? Brain;
+        <div className="wwd-bento-grid">
+          {wwdBentoCells.map((cell, i) => {
+            if (cell.kind === "image") {
+              return (
+                <Reveal key={`wwd-img-${i}`} delay={i * 55} className="wwd-bento-cell">
+                  <div
+                    className={`wwd-bento-card wwd-bento-card--image ${cell.imageBg === "light" ? "wwd-bento-card--image-light" : ""}`}
+                  >
+                    <img
+                      className={`wwd-bento-card__photo ${cell.imageFit === "contain" ? "wwd-bento-card__photo--contain" : ""}`}
+                      src={cell.imageSrc}
+                      alt=""
+                      width={512}
+                      height={512}
+                      decoding="async"
+                      loading="lazy"
+                    />
+                  </div>
+                </Reveal>
+              );
+            }
+
+            const { Icon } = cell;
             return (
-              <Reveal key={w.t} delay={i * 70} className="h-full">
+              <Reveal key={cell.slug} delay={i * 55} className="wwd-bento-cell">
                 <Link
                   to="/services/$slug"
-                  params={{ slug: w.slug }}
-                  className={`wwd-service-card group flex h-full min-h-[16.5rem] flex-col justify-between p-5 md:p-6 ${i === 1 ? "wwd-service-card--active" : ""}`}
+                  params={{ slug: cell.slug }}
+                  className={`wwd-bento-card wwd-bento-card--service ${cell.spotlight ? "wwd-bento-card--spotlight" : ""}`}
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <ServiceIsometric index={i} />
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-white/15 bg-white/5 text-primary-foreground/90 transition-colors group-hover:border-primary/50 group-hover:bg-primary group-hover:text-primary-foreground">
-                      <ArrowUpRight className="h-4 w-4" />
-                    </span>
-                  </div>
-                  <div className="mt-6">
-                    <Icon className="h-5 w-5 text-primary-foreground/80" />
-                    <h3 className="mt-3 text-base font-semibold leading-snug text-primary-foreground md:text-lg">{w.t}</h3>
-                    <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-primary-foreground/65">{w.d}</p>
-                    <span className="label-mono mt-4 inline-flex rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-[0.58rem] text-primary-foreground/80">
-                      Explore service
-                    </span>
-                  </div>
+                  <span className="wwd-bento-card__icon" aria-hidden>
+                    <Icon className="wwd-bento-card__icon-svg" strokeWidth={1.75} />
+                  </span>
+                  <h3 className="wwd-bento-card__title">{cell.title}</h3>
+                  <p className="wwd-bento-card__text">{cell.text}</p>
+                  <span className="wwd-bento-card__details">View details</span>
                 </Link>
               </Reveal>
             );
           })}
         </div>
 
-        <div className="mt-4 grid w-full gap-4 lg:grid-cols-12 lg:items-stretch">
-          <Reveal className="wwd-glass-panel flex h-full min-h-[15rem] lg:col-span-5" delay={80}>
-            <div className="flex w-full flex-col gap-6 md:flex-row md:items-center md:justify-between">
-              <div className="wwd-speech-bubble w-full flex-1">
-                <p className="label-mono text-primary-foreground/60">Partner insight</p>
-                <h3 className="mt-3 text-xl font-semibold text-primary-foreground">{whyA[0]}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-primary-foreground/75">{whyA[1]}</p>
-              </div>
-              <InsightIcon Icon={insightIcons[0]} label={whyA[0]} />
-            </div>
-          </Reveal>
-
-          {[whyB, whyC].map(([title, text], i) => (
-            <Reveal
-              key={title}
-              className="wwd-glass-panel flex h-full min-h-[15rem] lg:col-span-3"
-              delay={120 + i * 40}
-            >
-              <div className="flex w-full flex-col gap-4 sm:flex-row sm:items-center">
-                <InsightIcon Icon={insightIcons[i + 1] ?? Sparkles} label={title} />
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-base font-semibold leading-snug text-primary-foreground">{title}</h3>
-                  <p className="mt-2 text-xs leading-relaxed text-primary-foreground/72">{text}</p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-
-        <div className="mt-4 grid w-full gap-4 lg:grid-cols-2">
-          <Reveal className="wwd-glass-panel flex h-full min-h-[16rem]" delay={160}>
-            <div className="flex w-full flex-col justify-center">
-              <div className="flex items-start gap-4">
-                <InsightIcon Icon={Cpu} label={whyD[0]} />
-                <div className="min-w-0 flex-1">
-                  <h3 className="text-2xl font-semibold text-primary-foreground">{whyD[0]}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-primary-foreground/75">{whyD[1]}</p>
-                  <Button
-                    asChild
-                    variant="glass"
-                    size="sm"
-                    className="label-mono mt-6 rounded-full border-white/20 bg-white/5 text-primary-foreground hover:bg-white/10"
-                  >
-                    <Link to="/services">
-                      View services <ArrowRight />
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            </div>
-          </Reveal>
-
-          <Reveal className="wwd-contact-card flex h-full min-h-[16rem] flex-col" delay={200}>
-            <div>
-              <h3 className="text-lg font-semibold text-foreground">Contact form</h3>
-              <p className="mt-1.5 text-sm text-muted-foreground">
-                Tell us what you want to build — we&apos;ll respond with a clear next step.
-              </p>
-            </div>
-
-            <div className="mt-6 flex w-full flex-col gap-3">
-              <Link to="/contact" className="wwd-contact-field w-full">
-                <span className="text-sm text-foreground/80">Project brief</span>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground" />
-              </Link>
-              <Link to="/contact" className="wwd-contact-field w-full">
-                <span className="text-sm text-foreground/80">Your email</span>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-muted-foreground" />
-              </Link>
-            </div>
-
-            <div className="mt-auto flex w-full flex-col gap-5 pt-8 sm:flex-row sm:items-center sm:justify-between">
-              <Button asChild className="label-mono w-full rounded-full sm:w-auto">
-                <Link to="/contact">
-                  Get in touch <ArrowRight />
-                </Link>
-              </Button>
-              <div className="flex items-center justify-end gap-2 sm:justify-start">
-                {socialLinks.map(({ href, label, Icon }) => (
-                  <a
-                    key={label}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="wwd-social-icon"
-                    aria-label={label}
-                  >
-                    <Icon className="h-4 w-4" />
-                  </a>
-                ))}
-              </div>
-            </div>
-          </Reveal>
+        <div className="wwd-bento-cta-wrap">
+          <Button asChild size="lg" className="wwd-bento-explore">
+            <Link to="/services">Explore all</Link>
+          </Button>
         </div>
       </SiteContainer>
     </section>

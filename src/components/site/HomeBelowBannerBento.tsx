@@ -1,100 +1,69 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { Brain, Cog, Globe, Plus } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Reveal } from "@/components/site/Reveal";
 import { SiteContainer } from "@/components/site/SiteContainer";
-import { FEATURE_ICONS, HERO_FIGURE_SRC } from "@/lib/brand";
 
-type BentoCell = {
+type AdvantageCard = {
   title: string;
   to: string;
-  variant: "primary" | "default";
-  area: "tall" | "top-a" | "top-b" | "wide";
-  imageSrc: string;
-  mediaTint?: "sky" | "ice" | "mint";
-  imageFit?: "cover" | "contain";
+  icon: LucideIcon;
+  bullets: string[];
 };
 
-const cells: BentoCell[] = [
+const advantages: AdvantageCard[] = [
   {
-    area: "tall",
     title: "AI Engineering Solutions",
     to: "/services",
-    variant: "primary",
-    imageSrc: HERO_FIGURE_SRC,
-    imageFit: "contain",
+    icon: Cog,
+    bullets: [
+      "Production-ready AI models and automation pipelines.",
+      "Scalable APIs, data flows, and cloud-native deployment.",
+      "Outcomes tied to speed, accuracy, and business KPIs.",
+    ],
   },
   {
-    area: "top-a",
     title: "Mobile & Social Experiences",
     to: "/services",
-    variant: "default",
-    imageSrc: FEATURE_ICONS.scalable,
-    mediaTint: "sky",
-    imageFit: "contain",
+    icon: Brain,
+    bullets: [
+      "Cross-platform apps with native feel and social-ready UX.",
+      "Real-time features, auth, and growth analytics built in.",
+      "Launch support from prototype through store release.",
+    ],
   },
   {
-    area: "top-b",
-    title: "Logo & Brand Systems",
+    title: "Brand & Web Systems",
     to: "/portfolio",
-    variant: "default",
-    imageSrc: FEATURE_ICONS.customization,
-    mediaTint: "ice",
-    imageFit: "contain",
-  },
-  {
-    area: "wide",
-    title: "Eye-catching Web Experiences",
-    to: "/portfolio",
-    variant: "default",
-    imageSrc: FEATURE_ICONS.engineering,
-    mediaTint: "mint",
-    imageFit: "contain",
+    icon: Globe,
+    bullets: [
+      "Logo, identity, and design systems that stay consistent.",
+      "High-impact marketing and product sites that convert.",
+      "Eye-catching experiences optimized for every screen size.",
+    ],
   },
 ];
 
-function BentoArrow({ variant }: { variant: "primary" | "default" }) {
-  return (
-    <span
-      className={
-        variant === "primary" ? "av-bento-card__arrow av-bento-card__arrow--primary" : "av-bento-card__arrow"
-      }
-      aria-hidden
-    >
-      <ArrowRight className="h-4 w-4" strokeWidth={2.25} />
-    </span>
-  );
-}
-
-function BentoCard({ cell, delay }: { cell: BentoCell; delay: number }) {
-  const areaClass =
-    cell.area === "tall"
-      ? "av-bento-card--tall"
-      : cell.area === "wide"
-        ? "av-bento-card--wide"
-        : cell.area === "top-a"
-          ? "av-bento-card--top-a"
-          : "av-bento-card--top-b";
+function AdvantageGlassCard({ card, delay }: { card: AdvantageCard; delay: number }) {
+  const Icon = card.icon;
 
   return (
-    <Reveal delay={delay} className={`av-bento-card ${areaClass}`}>
-      <Link to={cell.to} className="av-bento-card__link">
-        <div
-          className={`av-bento-card__media ${cell.mediaTint ? `av-bento-card__media--${cell.mediaTint}` : ""} ${cell.imageFit === "contain" ? "av-bento-card__media--contain" : ""}`}
-        >
-          <img
-            className={`av-bento-card__img ${cell.area === "tall" ? "av-bento-card__img--hero" : ""}`}
-            src={cell.imageSrc}
-            alt=""
-            width={512}
-            height={512}
-            decoding="async"
-            loading="lazy"
-          />
-        </div>
-        <div className="av-bento-card__foot">
-          <span className="av-bento-card__title">{cell.title}</span>
-          <BentoArrow variant={cell.variant} />
-        </div>
+    <Reveal delay={delay} className="home-delivery-adv">
+      <Link to={card.to} className="home-delivery-adv__card">
+        <span className="home-delivery-adv__icon" aria-hidden>
+          <Icon className="home-delivery-adv__icon-svg" strokeWidth={1.85} />
+        </span>
+        <h3 className="home-delivery-adv__title">{card.title}</h3>
+        <ul className="home-delivery-adv__list">
+          {card.bullets.map((line) => (
+            <li key={line} className="home-delivery-adv__item">
+              <span className="home-delivery-adv__plus" aria-hidden>
+                <Plus className="h-3 w-3" strokeWidth={2.5} />
+              </span>
+              <span>{line}</span>
+            </li>
+          ))}
+        </ul>
       </Link>
     </Reveal>
   );
@@ -104,20 +73,26 @@ export function HomeBelowBannerBento() {
   return (
     <section className="home-delivery-bento home-landing-section relative z-10 pb-5 sm:pb-7 md:pb-9">
       <SiteContainer className="av-bento-container max-w-[min(100rem,100%)]">
-        <header className="av-bento-section-head">
-          <h2 className="av-below__title">
-            <span className="av-below__title-light">Explore </span>
-            <span className="av-below__title-bold">What We</span>
-            <span className="av-below__title-light"> Deliver</span>
-          </h2>
-          <p className="av-below__tagline">
-            Product engineering, brand systems, and launch-ready experiences from one team.
-          </p>
-        </header>
-        <div className="av-bento-grid">
-          {cells.map((cell, i) => (
-            <BentoCard key={cell.area} cell={cell} delay={i * 70} />
-          ))}
+        <div className="home-delivery-panel">
+          <div className="home-delivery-panel__bg" aria-hidden />
+          <div className="home-delivery-panel__veil" aria-hidden />
+          <div className="home-delivery-panel__scallop" aria-hidden />
+
+          <header className="home-delivery-panel__head">
+            <h2 className="home-delivery-panel__title">
+              <span className="home-delivery-panel__title-main">Explore What We</span>
+              <span className="home-delivery-panel__title-accent"> Deliver</span>
+            </h2>
+            <p className="home-delivery-panel__tagline">
+              Product engineering, brand systems, and launch-ready experiences from one team.
+            </p>
+          </header>
+
+          <div className="home-delivery-adv-grid">
+            {advantages.map((card, i) => (
+              <AdvantageGlassCard key={card.title} card={card} delay={i * 90} />
+            ))}
+          </div>
         </div>
       </SiteContainer>
     </section>

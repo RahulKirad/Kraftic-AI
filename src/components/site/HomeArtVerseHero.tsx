@@ -3,7 +3,7 @@ import { ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/site/Reveal";
 import { SiteContainer } from "@/components/site/SiteContainer";
-import { HeroNeuronBackground } from "@/components/site/HeroNeuronBackground";
+import { HeroParticlesBackground } from "@/components/site/HeroParticlesBackground";
 import { FEATURE_ICONS, HERO_FIGURE_SRC, HERO_FLOAT_AVATAR_SRC } from "@/lib/brand";
 
 const featureCards = [
@@ -43,7 +43,7 @@ export function HomeArtVerseHero() {
   return (
     <section className="av-hero av-hero--merged relative overflow-x-clip pt-[calc(5.25rem+env(safe-area-inset-top,0px))] pb-4 sm:pb-5 md:pt-[6.75rem] lg:pt-28 md:pb-6 lg:pb-8">
       <div className="av-hero__mesh av-hero__mesh--merged" aria-hidden />
-      <HeroNeuronBackground />
+      <HeroParticlesBackground />
       <div className="av-hero__backlight" aria-hidden />
 
       <SiteContainer className="av-hero__container relative z-10 max-w-[min(100rem,100%)]">
