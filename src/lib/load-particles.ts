@@ -16,6 +16,12 @@ declare global {
 
 let loadPromise: Promise<void> | null = null;
 
+function ensureParticlesRegistry() {
+  if (!Array.isArray(window.pJSDom)) {
+    window.pJSDom = [];
+  }
+}
+
 export function loadParticlesScript(): Promise<void> {
   if (typeof window === "undefined") return Promise.resolve();
   if (window.particlesJS) return Promise.resolve();
@@ -33,23 +39,21 @@ export function loadParticlesScript(): Promise<void> {
   return loadPromise;
 }
 
+/** Avoid particles.js destroypJS — it nulls the global pJSDom registry and breaks later inits. */
 export function destroyParticlesInstance(containerId: string) {
-  const instances = window.pJSDom;
-  if (!instances?.length) return;
+  if (typeof window === "undefined") return;
 
-  const index = instances.findIndex((p) => p.canvas.el.parentElement?.id === containerId);
-  if (index < 0) return;
+  const root = document.getElementById(containerId);
+  root?.querySelector(".particles-js-canvas-el")?.remove();
 
-  try {
-    instances[index].fn.vendors.destroypJS();
-  } catch {
-    const root = document.getElementById(containerId);
-    root?.querySelector(".particles-js-canvas-el")?.remove();
+  ensureParticlesRegistry();
+  const index = window.pJSDom!.findIndex((p) => p.canvas.el.parentElement?.id === containerId);
+  if (index >= 0) {
+    window.pJSDom!.splice(index, 1);
   }
-
-  instances.splice(index, 1);
 }
 
 export function initHeroParticles(containerId: string, config: ParticlesConfig) {
+  ensureParticlesRegistry();
   window.particlesJS?.(containerId, config);
 }

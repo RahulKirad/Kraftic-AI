@@ -61,12 +61,27 @@ export function Header() {
     window.setTimeout(() => setNavLogoReveal(false), 600);
   };
 
+  const dismissIntroForNavigation = () => {
+    if (!showIntro) return;
+    handleIntroComplete();
+    try {
+      sessionStorage.setItem(LOGO_NAV_REVEAL_KEY, "1");
+    } catch {
+      /* ignore */
+    }
+  };
+
   return (
     <header className="site-header site-header--artverse fixed inset-x-0 top-0 z-50">
       {showIntro && <LogoIntroOverlay onComplete={handleIntroComplete} />}
       <div className={cn("site-header__bar", scrolled && "site-header__bar--scrolled")}>
         <div className="site-header__inner">
-          <Logo variant="nav" introPending={!introComplete} introReveal={navLogoReveal} />
+          <Logo
+            variant="nav"
+            introPending={!introComplete}
+            introReveal={navLogoReveal}
+            onNavigate={dismissIntroForNavigation}
+          />
 
           <nav className="site-header__nav hidden lg:flex" aria-label="Primary">
             {primaryNavLinks.map((n) => (
@@ -75,6 +90,7 @@ export function Header() {
                 to={n.to}
                 className={navLinkClass}
                 activeProps={{ className: cn(navLinkClass, "site-nav-link--active") }}
+                onClick={dismissIntroForNavigation}
               >
                 {n.label}
               </Link>
@@ -84,7 +100,9 @@ export function Header() {
           <div className="site-header__actions">
             <ThemeToggle className="site-nav-theme hidden sm:inline-flex" />
             <Button asChild variant="outline" size="sm" className="site-nav-cta hidden md:inline-flex">
-              <Link to="/contact">Contact</Link>
+              <Link to="/contact" onClick={dismissIntroForNavigation}>
+                Contact
+              </Link>
             </Button>
             <button
               type="button"
@@ -104,7 +122,10 @@ export function Header() {
             <Link
               key={n.label}
               to={n.to}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                dismissIntroForNavigation();
+                setOpen(false);
+              }}
               className="site-nav-mobile-link"
               activeOptions={"exact" in n && n.exact ? { exact: true } : undefined}
               activeProps={{ className: "site-nav-mobile-link site-nav-mobile-link--active" }}
@@ -118,7 +139,10 @@ export function Header() {
               key={s.slug}
               to="/services/$slug"
               params={{ slug: s.slug }}
-              onClick={() => setOpen(false)}
+              onClick={() => {
+                dismissIntroForNavigation();
+                setOpen(false);
+              }}
               className="site-nav-mobile-link text-sm"
             >
               {s.short}
@@ -127,7 +151,13 @@ export function Header() {
           <div className="mt-4 flex items-center gap-2 border-t border-border/40 pt-4">
             <ThemeToggle className="site-nav-theme" />
             <Button asChild variant="outline" className="site-nav-cta flex-1">
-              <Link to="/contact" onClick={() => setOpen(false)}>
+              <Link
+                to="/contact"
+                onClick={() => {
+                  dismissIntroForNavigation();
+                  setOpen(false);
+                }}
+              >
                 Contact
               </Link>
             </Button>

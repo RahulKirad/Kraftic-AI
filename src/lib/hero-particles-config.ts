@@ -4,7 +4,9 @@ import { BRAND_GRADIENT_STOPS } from "@/lib/brand";
 export function getHeroParticlesConfig() {
   const isNarrow = typeof window !== "undefined" && window.innerWidth < 768;
   const isDark =
-    typeof document !== "undefined" && document.documentElement.classList.contains("dark");
+    typeof document !== "undefined" &&
+    typeof document.documentElement !== "undefined" &&
+    document.documentElement.classList.contains("dark");
   const linkColor = isDark ? BRAND_GRADIENT_STOPS.teal : BRAND_GRADIENT_STOPS.blue;
 
   return {

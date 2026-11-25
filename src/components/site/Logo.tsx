@@ -8,14 +8,16 @@ type LogoProps = {
   /** Hidden until first-visit intro overlay completes */
   introPending?: boolean;
   introReveal?: boolean;
+  onNavigate?: () => void;
 };
 
-export function Logo({ className, variant = "nav", introPending, introReveal }: LogoProps) {
+export function Logo({ className, variant = "nav", introPending, introReveal, onNavigate }: LogoProps) {
   const isNav = variant === "nav";
 
   return (
     <Link
       to="/"
+      onClick={onNavigate}
       className={cn(
         "site-logo",
         isNav && "site-logo--nav active",

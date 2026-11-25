@@ -23,6 +23,7 @@ export function LogoIntroOverlay({ onComplete }: LogoIntroOverlayProps) {
   }, []);
 
   useEffect(() => {
+    if (typeof document === "undefined") return;
     document.documentElement.classList.add("logo-intro-active");
     return () => document.documentElement.classList.remove("logo-intro-active");
   }, []);
