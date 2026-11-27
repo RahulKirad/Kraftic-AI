@@ -1,10 +1,25 @@
 import { useEffect, useId } from "react";
-import { getHeroParticlesConfig } from "@/lib/hero-particles-config";
+import { getCapabilitiesSectionParticlesConfig, getHeroParticlesConfig } from "@/lib/hero-particles-config";
 import { destroyParticlesInstance, initHeroParticles, loadParticlesScript } from "@/lib/load-particles";
+import { cn } from "@/lib/utils";
 
-export function HeroParticlesBackground() {
+type ParticlesConfigFactory =
+  | typeof getHeroParticlesConfig
+  | typeof getCapabilitiesSectionParticlesConfig;
+
+type HeroParticlesBackgroundProps = {
+  className?: string;
+  idPrefix?: string;
+  getConfig?: ParticlesConfigFactory;
+};
+
+export function HeroParticlesBackground({
+  className,
+  idPrefix = "av-hero-particles",
+  getConfig = getHeroParticlesConfig,
+}: HeroParticlesBackgroundProps = {}) {
   const reactId = useId();
-  const containerId = `av-hero-particles-${reactId.replace(/:/g, "")}`;
+  const containerId = `${idPrefix}-${reactId.replace(/:/g, "")}`;
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -14,8 +29,12 @@ export function HeroParticlesBackground() {
 
     const boot = () => {
       if (cancelled || !document.getElementById(containerId)) return;
-      destroyParticlesInstance(containerId);
-      initHeroParticles(containerId, getHeroParticlesConfig());
+      try {
+        destroyParticlesInstance(containerId);
+        initHeroParticles(containerId, getConfig());
+      } catch {
+        /* decorative */
+      }
     };
 
     void loadParticlesScript()
@@ -51,5 +70,5 @@ export function HeroParticlesBackground() {
     };
   }, [containerId]);
 
-  return <div id={containerId} className="av-hero__particles" aria-hidden />;
+  return <div id={containerId} className={cn("av-hero__particles", className)} aria-hidden />;
 }

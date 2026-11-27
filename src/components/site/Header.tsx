@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { BrandEmblem } from "@/components/site/SideRail";
+import { KMarkHomeLink } from "@/components/site/KMarkHomeLink";
+import { ThemeToggle } from "@/components/site/ThemeToggle";
 import { services } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
@@ -26,21 +27,19 @@ export function Header() {
   return (
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-40 transition-all duration-300 lg:left-[74px]",
+        "site-header fixed inset-x-0 top-0 z-40 transition-all duration-300 lg:left-[74px]",
         scrolled
           ? "border-b border-border/70 bg-background/85 backdrop-blur-xl"
           : "border-b border-transparent bg-transparent",
       )}
     >
-      <div className="flex h-20 items-center justify-between px-5 sm:px-8 lg:px-14">
-        <Link to="/" className="flex items-center gap-3 lg:hidden" aria-label="KRAFTIC-AI Home">
-          <BrandEmblem className="h-9 w-9" />
-          <span className="font-display text-sm font-extrabold tracking-[0.14em] text-foreground uppercase">
-            KRAFTIC-AI
-          </span>
-        </Link>
-
-        <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
+      <div className="flex h-14 items-center justify-between gap-4 px-4 sm:h-[3.75rem] sm:gap-5 sm:px-6 lg:px-14">
+        <div className="flex min-w-0 flex-1 items-center gap-5 sm:gap-7 lg:gap-10">
+          <KMarkHomeLink
+            className="shrink-0 lg:hidden"
+            markClassName="k-mark-home__img--header"
+          />
+          <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
           {topNavLinks.map((item) => (
             <Link
               key={item.to}
@@ -51,9 +50,11 @@ export function Header() {
               {item.label}
             </Link>
           ))}
-        </nav>
+          </nav>
+        </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-3">
+          <ThemeToggle className="hidden sm:inline-flex" />
           <Link to="/contact" className="frost-pill-cta hidden sm:inline-flex">
             Start a Project
           </Link>
@@ -107,8 +108,9 @@ export function Header() {
               </Link>
             ))}
           </div>
-          <div className="mt-4 border-t border-border/60 pt-4">
-            <Link to="/contact" onClick={() => setOpen(false)} className="frost-pill-cta w-full justify-center">
+          <div className="mt-4 flex items-center justify-between gap-3 border-t border-border/60 pt-4">
+            <ThemeToggle />
+            <Link to="/contact" onClick={() => setOpen(false)} className="frost-pill-cta flex-1 justify-center">
               Start a Project
             </Link>
           </div>

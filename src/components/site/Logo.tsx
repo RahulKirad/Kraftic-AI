@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { LOGO_ALT, LOGO_NAV_SRC, LOGO_SRC } from "@/lib/brand";
+import { KRAFTIC_ORBIT_LOGO_SRC, LOGO_ALT, LOGO_NAV_SRC, LOGO_SRC } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 type LogoProps = {
@@ -26,7 +26,7 @@ export function Logo({ className, variant = "nav", introPending, introReveal, on
       )}
     >
       <img
-        src={isNav ? LOGO_NAV_SRC : LOGO_SRC}
+        src={isNav ? LOGO_NAV_SRC : KRAFTIC_ORBIT_LOGO_SRC}
         alt={LOGO_ALT}
         className={cn(
           "site-logo__img",
@@ -34,8 +34,8 @@ export function Logo({ className, variant = "nav", introPending, introReveal, on
           isNav && introPending && "site-logo__img--intro-pending",
           isNav && introReveal && "site-logo__img--intro-reveal",
         )}
-        width={isNav ? 544 : 334}
-        height={isNav ? 181 : 188}
+        width={isNav ? 640 : 720}
+        height={isNav ? 188 : 200}
         decoding="async"
         fetchPriority={isNav ? "high" : "auto"}
       />

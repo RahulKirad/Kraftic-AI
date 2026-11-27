@@ -1,17 +1,19 @@
-import frostHero from "@/assets/frost-hero.jpg";
+import { PAGE_HERO_BG_SRC } from "@/lib/brand";
 
 export function PageHero({ label, italic, title, text }: { label: string; italic?: string; title: string; text?: string }) {
   return (
-    <section className="relative overflow-hidden border-b border-border/60 pt-36 pb-20 sm:pt-40 sm:pb-24">
+    <section className="page-hero relative overflow-hidden border-b border-border/60 pt-36 pb-20 sm:pt-40 sm:pb-24">
       <img
-        src={frostHero}
+        src={PAGE_HERO_BG_SRC}
         alt=""
-        width={1672}
-        height={941}
-        className="hero-zoom absolute inset-0 h-full w-full object-cover object-right opacity-45"
+        width={1920}
+        height={1080}
+        decoding="async"
+        fetchPriority="high"
+        className="page-hero__art hero-zoom"
       />
-      <div className="frost-hero__veil" aria-hidden="true" />
-      <div className="grid-bg pointer-events-none absolute inset-0 opacity-40" aria-hidden="true" />
+      <div className="page-hero__scrim" aria-hidden="true" />
+
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         <p className="rise label-mono inline-block rounded-full border border-accent/40 bg-accent/10 px-4 py-1.5 text-accent">
           {label}

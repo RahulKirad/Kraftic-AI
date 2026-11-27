@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Briefcase, Cpu, Layers, SlidersHorizontal, Terminal } from "lucide-react";
+import { KMarkHomeLink } from "@/components/site/KMarkHomeLink";
 import { cn } from "@/lib/utils";
 
 const railItems = [
@@ -13,7 +14,7 @@ export function BrandEmblem({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex h-10 w-10 items-center justify-center rounded-full bg-foreground text-background shadow-[0_0_24px_color-mix(in_oklab,var(--glow)_40%,transparent)] transition-transform duration-300 hover:scale-105",
+        "inline-flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-[0_0_24px_color-mix(in_oklab,var(--glow)_40%,transparent)] transition-transform duration-300 hover:scale-105",
         className,
       )}
     >
@@ -34,9 +35,7 @@ export function SideRail() {
       aria-label="Workspace navigation"
       className="fixed inset-y-0 left-0 z-50 hidden w-[74px] flex-col items-center justify-between border-r border-border/70 bg-background/85 py-6 backdrop-blur-xl lg:flex"
     >
-      <Link to="/" aria-label="KRAFTIC-AI Home" className="focus-visible:outline-none">
-        <BrandEmblem />
-      </Link>
+      <KMarkHomeLink className="side-rail__home" markClassName="side-rail__mark k-mark-home__img--rail" />
 
       <nav className="flex flex-col items-center gap-4" aria-label="Quick sections">
         {railItems.map((item) => {

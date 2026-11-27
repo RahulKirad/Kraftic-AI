@@ -64,3 +64,133 @@ export function getHeroParticlesConfig() {
     retina_detect: true,
   };
 }
+
+/** Capabilities / What We Do section — visible network + grab on hover. */
+export function getCapabilitiesSectionParticlesConfig() {
+  const isNarrow = typeof window !== "undefined" && window.innerWidth < 768;
+  const isDark =
+    typeof document !== "undefined" &&
+    typeof document.documentElement !== "undefined" &&
+    document.documentElement.classList.contains("dark");
+  const linkColor = isDark ? BRAND_GRADIENT_STOPS.teal : BRAND_GRADIENT_STOPS.blue;
+
+  return {
+    particles: {
+      number: {
+        value: isNarrow ? 54 : 92,
+        density: { enable: true, value_area: 820 },
+      },
+      color: { value: linkColor },
+      shape: { type: "circle" as const, stroke: { width: 0, color: "#000000" } },
+      opacity: {
+        value: isDark ? 0.68 : 0.62,
+        random: true,
+        anim: { enable: true, speed: 0.85, opacity_min: 0.22, sync: false },
+      },
+      size: {
+        value: 3.1,
+        random: true,
+        anim: { enable: true, speed: 22, size_min: 0.55, sync: false },
+      },
+      line_linked: {
+        enable: true,
+        distance: 158,
+        color: linkColor,
+        opacity: isDark ? 0.5 : 0.46,
+        width: 1.15,
+      },
+      move: {
+        enable: true,
+        speed: 1.55,
+        direction: "none" as const,
+        random: true,
+        straight: false,
+        out_mode: "bounce" as const,
+        attract: { enable: false, rotateX: 600, rotateY: 1200 },
+      },
+    },
+    interactivity: {
+      detect_on: "window" as const,
+      events: {
+        onhover: { enable: true, mode: "grab" as const },
+        onclick: { enable: true, mode: "repulse" as const },
+        resize: true,
+      },
+      modes: {
+        grab: {
+          distance: 255,
+          line_linked: { opacity: 0.88 },
+        },
+        repulse: { distance: 145, duration: 0.45 },
+        push: { particles_nb: 3 },
+        remove: { particles_nb: 2 },
+      },
+    },
+    retina_detect: true,
+  };
+}
+
+/** Frost home hero — full banner, continuous drift + grab on hover. */
+export function getFrostHeroParticlesConfig() {
+  const isNarrow = typeof window !== "undefined" && window.innerWidth < 768;
+  const isDark =
+    typeof document !== "undefined" &&
+    typeof document.documentElement !== "undefined" &&
+    document.documentElement.classList.contains("dark");
+  const linkColor = isDark ? BRAND_GRADIENT_STOPS.teal : BRAND_GRADIENT_STOPS.blue;
+
+  return {
+    particles: {
+      number: {
+        value: isNarrow ? 56 : 78,
+        density: { enable: true, value_area: 750 },
+      },
+      color: { value: linkColor },
+      shape: { type: "circle" as const, stroke: { width: 0, color: "#000000" } },
+      opacity: {
+        value: isDark ? 0.5 : 0.46,
+        random: true,
+        anim: { enable: true, speed: 0.7, opacity_min: 0.14, sync: false },
+      },
+      size: {
+        value: 2.6,
+        random: true,
+        anim: { enable: true, speed: 18, size_min: 0.4, sync: false },
+      },
+      line_linked: {
+        enable: true,
+        distance: 142,
+        color: linkColor,
+        opacity: isDark ? 0.36 : 0.32,
+        width: 1,
+      },
+      move: {
+        enable: true,
+        speed: 1.75,
+        direction: "none" as const,
+        random: true,
+        straight: false,
+        out_mode: "bounce" as const,
+        attract: { enable: false, rotateX: 600, rotateY: 1200 },
+      },
+    },
+    interactivity: {
+      detect_on: "window" as const,
+      events: {
+        onhover: { enable: true, mode: "grab" as const },
+        onclick: { enable: false, mode: "push" as const },
+        resize: true,
+      },
+      modes: {
+        grab: {
+          distance: 190,
+          line_linked: { opacity: 0.72 },
+        },
+        repulse: { distance: 140 },
+        push: { particles_nb: 3 },
+        remove: { particles_nb: 2 },
+      },
+    },
+    retina_detect: true,
+  };
+}

@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { HomeFrostHero } from "@/components/site/HomeFrostHero";
+import { InteractiveParticlesSection } from "@/components/site/InteractiveParticlesSection";
 import { Reveal, SectionHead } from "@/components/site/Reveal";
 import { HomeFeaturedProjectsStack } from "@/components/site/HomeFeaturedProjectsStack";
 import { SiteContainer } from "@/components/site/SiteContainer";
@@ -25,7 +26,8 @@ function Home() {
     <>
       <HomeFrostHero />
 
-      <SiteContainer as="section" className="scroll-mt-24 py-20 sm:py-28">
+      <InteractiveParticlesSection className="scroll-mt-24">
+        <SiteContainer as="div" className="py-20 sm:py-28">
         <div id="capabilities" className="flex flex-wrap items-end justify-between gap-6">
           <SectionHead
             label="What We Do"
@@ -58,7 +60,8 @@ function Home() {
             </Reveal>
           ))}
         </div>
-      </SiteContainer>
+        </SiteContainer>
+      </InteractiveParticlesSection>
 
       <HomeFeaturedProjectsStack />
 

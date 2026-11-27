@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight } from "lucide-react";
-import { BrandEmblem } from "@/components/site/SideRail";
+import { Logo } from "@/components/site/Logo";
 import { services } from "@/lib/content";
 
 const exploreLinks = [
@@ -21,12 +21,7 @@ export function Footer() {
       <div className="glow-orb pointer-events-none absolute -bottom-44 left-1/2 h-80 w-[52rem] -translate-x-1/2" />
       <div className="relative mx-auto grid w-full max-w-6xl gap-12 px-6 py-20 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
         <div>
-          <Link to="/" className="inline-flex items-center gap-3">
-            <BrandEmblem />
-            <span className="font-display text-lg font-extrabold tracking-[0.14em] text-foreground uppercase">
-              KRAFTIC-AI
-            </span>
-          </Link>
+          <Logo variant="footer" />
           <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
             We engineer intelligent digital solutions through artificial intelligence, modern software development and innovative product experiences.
           </p>

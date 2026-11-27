@@ -1,10 +1,16 @@
+export const KRAFTIC_K_MARK_SRC = "/kraftic-k-mark.png";
+export const KRAFTIC_ORBIT_LOGO_SRC = "/kraftic-orbit-logo.png";
 export const LOGO_SRC = "/kraftic-ai-logo.png";
-export const LOGO_NAV_SRC = "/kraftic-ai-nav-logo.png";
+export const LOGO_NAV_SRC = "/kraftic-ai-logo.png";
 export const LOGO_REVEAL_SRC = "/hero-logo-reveal.mp4";
 /** Sphere loop behind the hero figure — add `hero-figure.png` (transparent) on top in /public */
 export const HERO_SPHERE_SRC = "/hero-sphere.mp4";
+export const HERO_BANNER_VIDEO_SRC = "/hero-holographic-banner.mp4";
+export const HERO_BRAIN_VIDEO_SRC = "/hero-brain-banner.mp4";
 export const HERO_FIGURE_SRC = "/hero-figure.png";
 export const HERO_FLOAT_AVATAR_SRC = "/hero-float-avatar.png";
+export const PAGE_HERO_BG_SRC = "/page-hero-neon-city.png";
+export const INTERACTIVE_PARTICLES_PROFILE_SRC = "/interactive-particles/holographic-profile.png";
 
 export const FEATURE_ICONS = {
   ai: "/feature-icons/ai-chip.png",
@@ -14,7 +20,7 @@ export const FEATURE_ICONS = {
   design: "/feature-icons/design-assistant.png",
   scalable: "/feature-icons/responsive-cloud.png",
 } as const;
-export const LOGO_ALT = "KRAFTIC-AI";
+export const LOGO_ALT = "Kraftic AI";
 
 export const LOGO_NAV_REVEAL_KEY = "kraftic-logo-nav-reveal-done";
 
