@@ -20,8 +20,9 @@ export function SectionHead({ label, title, italic, text, center }: { label?: st
   return (
     <Reveal className={cn("max-w-3xl", center && "mx-auto text-center")}>
       {label && <p className="label-mono text-accent">{label}</p>}
-      <h2 className="font-display mt-4 text-4xl leading-[1.05] md:text-6xl">
-        {italic && <em className="text-shimmer not-italic">{italic} </em>}{title}
+      <h2 className="font-display mt-4 text-3xl leading-[1.02] tracking-tight text-foreground uppercase sm:text-4xl md:text-5xl">
+        {italic && <span className="text-accent">{italic} </span>}
+        {title}
       </h2>
       {text && <p className="mt-5 text-base leading-relaxed text-muted-foreground md:text-lg">{text}</p>}
     </Reveal>

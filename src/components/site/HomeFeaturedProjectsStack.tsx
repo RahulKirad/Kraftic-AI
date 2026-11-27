@@ -1,239 +1,115 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { SiteContainer } from "@/components/site/SiteContainer";
-import { projects, type Project } from "@/lib/content";
+import { projects } from "@/lib/content";
 import { cn } from "@/lib/utils";
-
-const SLIDE_INTERVAL_MS = 60_000;
-
-const projectTags: Record<string, [string, string]> = {
-  "flux-corporation": ["#CorporateWeb", "#DigitalExperience"],
-  cottonunique: ["#Ecommerce", "#SustainableRetail"],
-  "kalkata-jewels": ["#B2BPlatform", "#JewelleryTech"],
-};
-
-function ProjectMark({ name }: { name: string }) {
-  const initial = name.replace(/[^a-zA-Z]/g, "").charAt(0) || "K";
-  return (
-    <span className="proj-stack-mark" aria-hidden>
-      {initial}
-    </span>
-  );
-}
-
-function ProjectStackCardBody({ project }: { project: Project }) {
-  const tags = projectTags[project.slug] ?? ["#Engineering", "#DigitalProduct"];
-
-  return (
-    <div className="proj-stack-card__frame">
-      <div className="proj-stack-card__copy">
-        <ProjectMark name={project.name} />
-        <h3 className="proj-stack-card__title">{project.name}</h3>
-        <p className="proj-stack-card__desc">{project.description}</p>
-        <ul className="proj-stack-card__tags">
-          {tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="proj-stack-card__explore"
-        >
-          Explore project
-        </a>
-        <Link to="/portfolio/$slug" params={{ slug: project.slug }} className="proj-stack-card__case">
-          Case study <ArrowUpRight className="h-3.5 w-3.5" />
-        </Link>
-      </div>
-
-      <div className="proj-stack-card__tv" aria-label={`${project.name} live site preview`}>
-        <div className="proj-stack-tv">
-          <div className="proj-stack-tv__bezel">
-            <iframe
-              key={project.slug}
-              src={project.url}
-              title={`${project.name} website`}
-              className="proj-stack-tv__iframe"
-              loading="lazy"
-              tabIndex={-1}
-            />
-            <div className="proj-stack-tv__scan" aria-hidden />
-            <div className="proj-stack-tv__glow" aria-hidden />
-          </div>
-          <p className="proj-stack-tv__label">Live preview · {project.name}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function ProjectStackCard({
-  project,
-  stackOffset,
-  isActive,
-  onFocus,
-}: {
-  project: Project;
-  stackOffset: number;
-  isActive: boolean;
-  onFocus: () => void;
-}) {
-  if (!isActive) {
-    return (
-      <article
-        className="proj-stack-card proj-stack-card--tab"
-        style={
-          {
-            "--proj-stack-offset": stackOffset,
-            zIndex: 24 - stackOffset,
-          } as CSSProperties
-        }
-        onClick={onFocus}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            onFocus();
-          }
-        }}
-        role="button"
-        tabIndex={0}
-        aria-label={`Show ${project.name} project`}
-      >
-        <span className="proj-stack-card__tab-label">{project.name}</span>
-      </article>
-    );
-  }
-
-  return (
-    <article
-      key={project.slug}
-      className="proj-stack-card proj-stack-card--active proj-stack-card--enter"
-      style={{ zIndex: 30 } as CSSProperties}
-    >
-      <ProjectStackCardBody project={project} />
-    </article>
-  );
-}
 
 export function HomeFeaturedProjectsStack() {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [timerEpoch, setTimerEpoch] = useState(0);
-  const pausedRef = useRef(false);
   const count = projects.length;
+  const active = projects[activeIndex] ?? projects[0];
 
-  const stackOffset = useCallback(
-    (index: number) => (index - activeIndex + count) % count,
-    [activeIndex, count],
-  );
+  const goNext = useCallback(() => setActiveIndex((prev) => (prev + 1) % count), [count]);
+  const goPrev = useCallback(() => setActiveIndex((prev) => (prev - 1 + count) % count), [count]);
 
-  const goTo = useCallback(
-    (index: number) => {
-      setActiveIndex((index + count) % count);
-      setTimerEpoch((e) => e + 1);
-    },
-    [count],
-  );
-
-  const goNext = useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % count);
-    setTimerEpoch((e) => e + 1);
-  }, [count]);
-
-  const goPrev = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + count) % count);
-    setTimerEpoch((e) => e + 1);
-  }, [count]);
-
-  useEffect(() => {
-    if (count <= 1) return;
-    if (typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      return;
-    }
-
-    const id = window.setInterval(() => {
-      if (pausedRef.current) return;
-      setActiveIndex((prev) => (prev + 1) % count);
-    }, SLIDE_INTERVAL_MS);
-
-    return () => window.clearInterval(id);
-  }, [count, timerEpoch]);
+  if (!active) return null;
 
   return (
-    <section className="home-projects-stack home-projects-stack--light home-landing-section w-full">
-      <SiteContainer as="div" className="home-projects-stack__inner py-16 pt-20 sm:py-20 sm:pt-24 md:px-8 lg:py-24">
-        <div className="home-projects-stack__head">
-          <div className="home-projects-stack__head-copy">
-            <p className="home-projects-stack__label">Featured Projects</p>
-            <h2 className="home-projects-stack__title">
-              Projects That <span className="home-projects-stack__title-accent">Drive Impact</span>
+    <section className="relative border-y border-border/60 bg-surface/35 py-20 sm:py-28">
+      <SiteContainer className="max-w-6xl">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="label-mono text-accent">Featured Work</p>
+            <h2 className="font-display mt-3 text-3xl text-foreground uppercase sm:text-4xl md:text-5xl">
+              Projects That <span className="text-accent">Drive Impact</span>
             </h2>
           </div>
-          <div className="home-projects-stack__head-aside">
-            <p className="home-projects-stack__lede">
-              We believe innovation happens best through collaboration — combining advanced AI, software engineering,
-              and human-centered design for measurable outcomes.
-            </p>
-            <Button asChild size="sm" className="home-projects-stack__explore-all label-mono">
-              <Link to="/portfolio">Explore all</Link>
-            </Button>
-          </div>
+          <Link to="/portfolio" className="frost-pill-cta text-xs uppercase tracking-[0.14em]">
+            View All Work <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
         </div>
 
-        <div
-          className="proj-stack-stage"
-          aria-roledescription="carousel"
-          aria-label="Featured project carousel"
-          onMouseEnter={() => {
-            pausedRef.current = true;
-          }}
-          onMouseLeave={() => {
-            pausedRef.current = false;
-          }}
-        >
-          {projects.map((project, index) => (
-            <ProjectStackCard
-              key={project.slug}
-              project={project}
-              stackOffset={stackOffset(index)}
-              isActive={index === activeIndex}
-              onFocus={() => goTo(index)}
-            />
+        <div className="mt-10 flex flex-wrap gap-2" role="tablist" aria-label="Featured projects">
+          {projects.map((p, i) => (
+            <button
+              key={p.slug}
+              type="button"
+              role="tab"
+              aria-selected={i === activeIndex}
+              onClick={() => setActiveIndex(i)}
+              className={cn(
+                "rounded-full border px-4 py-2 text-xs font-medium tracking-wider uppercase transition-all",
+                i === activeIndex
+                  ? "border-accent bg-accent/15 text-foreground shadow-[0_0_24px_-6px_color-mix(in_oklab,var(--glow)_60%,transparent)]"
+                  : "border-border bg-card/40 text-muted-foreground hover:border-accent/40 hover:text-foreground",
+              )}
+            >
+              0{i + 1} · {p.name}
+            </button>
           ))}
-
-          <div className="proj-stack-controls">
-            <button type="button" className="proj-stack-nav" onClick={goPrev} aria-label="Previous project">
-              <ChevronLeft className="h-4 w-4" />
-              <span>Previous</span>
-            </button>
-
-            <div className="proj-stack-dots" role="tablist" aria-label="Select project">
-              {projects.map((project, index) => (
-                <button
-                  key={project.slug}
-                  type="button"
-                  role="tab"
-                  aria-selected={index === activeIndex}
-                  aria-label={project.name}
-                  className={cn("proj-stack-dot", index === activeIndex && "proj-stack-dot--active")}
-                  onClick={() => goTo(index)}
-                />
-              ))}
-            </div>
-
-            <button type="button" className="proj-stack-nav proj-stack-nav--next" onClick={goNext} aria-label="Next project">
-              <span>Next</span>
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </div>
         </div>
 
-        <p className="proj-stack-hint label-mono" aria-live="polite">
-          Showing {activeIndex + 1} of {count} · Advances automatically every minute
-        </p>
+        <div className="frost-card mt-6 grid items-center gap-8 p-6 sm:p-8 lg:grid-cols-[1fr_1.15fr] lg:p-10">
+          <div>
+            <p className="label-mono text-accent">{active.kind}</p>
+            <h3 className="font-display mt-3 text-3xl text-foreground uppercase sm:text-4xl">
+              {active.name}
+            </h3>
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {active.description}
+            </p>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {active.focus.slice(0, 4).map((item) => (
+                <li
+                  key={item}
+                  className="rounded-full border border-border bg-background/55 px-3 py-1 text-xs text-muted-foreground"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <Link to="/portfolio/$slug" params={{ slug: active.slug }} className="frost-pill-cta text-xs">
+                Case Study <ArrowUpRight className="h-3.5 w-3.5" />
+              </Link>
+              <a
+                href={active.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="label-mono inline-flex items-center gap-1.5 text-muted-foreground transition-colors hover:text-accent"
+              >
+                Visit live site <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+
+          <div>
+            <div className="frost-preview-bezel">
+              <iframe
+                key={active.slug}
+                src={active.url}
+                title={`${active.name} live preview`}
+                className="frost-preview-iframe"
+                loading="lazy"
+                tabIndex={-1}
+              />
+            </div>
+            <div className="mt-4 flex items-center justify-between">
+              <span className="label-mono text-muted-foreground">
+                0{activeIndex + 1} / 0{count} · {active.name}
+              </span>
+              <div className="flex items-center gap-2">
+                <button type="button" onClick={goPrev} aria-label="Previous project" className="frost-rail-btn border border-border">
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button type="button" onClick={goNext} aria-label="Next project" className="frost-rail-btn border border-border">
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
       </SiteContainer>
     </section>
   );

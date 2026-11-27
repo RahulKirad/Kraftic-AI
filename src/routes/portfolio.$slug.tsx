@@ -58,18 +58,15 @@ function ProjectPage() {
             <p className="label-mono text-accent">Live website</p>
             <p className="mt-3 break-all font-mono text-sm text-muted-foreground">{p.url}</p>
           </div>
-          <div className="portfolio-live-card__preview mt-5" aria-label={`Live preview of ${p.name}`}>
-            <div className="portfolio-live-card__bezel">
-              <iframe
-                key={p.slug}
-                src={p.url}
-                title={`${p.name} live website`}
-                className="portfolio-live-card__iframe"
-                loading="lazy"
-                tabIndex={-1}
-              />
-              <div className="portfolio-live-card__veil" aria-hidden />
-            </div>
+          <div className="frost-preview-bezel mt-5" aria-label={`Live preview of ${p.name}`}>
+            <iframe
+              key={p.slug}
+              src={p.url}
+              title={`${p.name} live website`}
+              className="frost-preview-iframe"
+              loading="lazy"
+              tabIndex={-1}
+            />
           </div>
           <Button asChild className="label-mono mt-6 w-full rounded-full">
             <a href={p.url} target="_blank" rel="noopener noreferrer">

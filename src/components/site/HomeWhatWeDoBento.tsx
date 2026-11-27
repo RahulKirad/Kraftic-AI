@@ -23,35 +23,20 @@ type WwdBentoCell =
 
 const wwdBentoCells: WwdBentoCell[] = [
   { kind: "image", imageSrc: HERO_FIGURE_SRC, imageFit: "cover" },
-  {
-    kind: "service",
-    slug: topServices[0].slug,
-    title: topServices[0].t,
-    text: topServices[0].d,
-    Icon: serviceIcons[0],
-    spotlight: true,
-  },
-  {
-    kind: "service",
-    slug: topServices[1].slug,
-    title: topServices[1].t,
-    text: topServices[1].d,
-    Icon: serviceIcons[1],
-  },
-  {
-    kind: "service",
-    slug: topServices[2].slug,
-    title: topServices[2].t,
-    text: topServices[2].d,
-    Icon: serviceIcons[2],
-  },
-  {
-    kind: "service",
-    slug: topServices[3].slug,
-    title: topServices[3].t,
-    text: topServices[3].d,
-    Icon: serviceIcons[3],
-  },
+  ...topServices.flatMap((svc, idx): WwdBentoCell[] => {
+    const Icon = serviceIcons[idx];
+    if (!Icon) return [];
+    return [
+      {
+        kind: "service",
+        slug: svc.slug,
+        title: svc.t,
+        text: svc.d,
+        Icon,
+        ...(idx === 0 ? { spotlight: true } : {}),
+      },
+    ];
+  }),
   {
     kind: "image",
     imageSrc: FEATURE_ICONS.scalable,

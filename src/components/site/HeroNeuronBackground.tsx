@@ -49,6 +49,7 @@ export function HeroNeuronBackground() {
           {EDGES.map(([a, b], i) => {
             const n0 = NODES[a];
             const n1 = NODES[b];
+            if (!n0 || !n1) return null;
             return (
               <line
                 key={`${a}-${b}-${i}`}

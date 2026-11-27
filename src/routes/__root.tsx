@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AmbientMesh } from "@/components/site/AmbientMesh";
 import { Header } from "@/components/site/Header";
+import { SideRail } from "@/components/site/SideRail";
 import { Footer } from "@/components/site/Footer";
 import { ThemeProvider } from "@/lib/theme";
 import { Toaster } from "@/components/ui/sonner";
@@ -103,7 +104,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", href: "/kraftic-ai-logo.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@700;800;900&family=Syncopate:wght@700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -112,16 +116,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-const themeInitScript = `(function(){try{var t=localStorage.getItem('kraftic-theme');var d=window.matchMedia('(prefers-color-scheme: dark)').matches;var x=t==='light'||t==='dark'?t:(d?'dark':'light');document.documentElement.classList.toggle('dark',x==='dark');document.documentElement.dataset.theme=x;}catch(e){document.documentElement.classList.add('dark');}})();`;
+const themeInitScript = `(function(){document.documentElement.classList.add('dark');document.documentElement.dataset.theme='dark';})();`;
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <HeadContent />
       </head>
-      <body>
+      <body className="min-h-screen overflow-x-clip bg-background text-foreground">
         {children}
         <Scripts />
       </body>
@@ -136,12 +140,14 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <AmbientMesh />
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <SideRail />
         <Header />
-        <main>
-          <Outlet />
-        </main>
-        <Footer />
+        <div className="relative flex min-h-screen flex-col lg:pl-[74px]">
+          <main className="flex-1">
+            <Outlet />
+          </main>
+          <Footer />
+        </div>
         <Toaster />
       </ThemeProvider>
     </QueryClientProvider>

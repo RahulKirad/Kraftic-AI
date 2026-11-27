@@ -1,166 +1,116 @@
 import { Link } from "@tanstack/react-router";
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Logo } from "@/components/site/Logo";
-import { LogoIntroOverlay } from "@/components/site/LogoIntroOverlay";
-import { LOGO_NAV_REVEAL_KEY } from "@/lib/brand";
-import { ThemeToggle } from "@/components/site/ThemeToggle";
+import { BrandEmblem } from "@/components/site/SideRail";
 import { services } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
-const primaryNavLinks = [
-  { to: "/about", label: "About" },
-  { to: "/services", label: "Features" },
+const topNavLinks = [
+  { to: "/services", label: "Services" },
   { to: "/portfolio", label: "Projects" },
-] as const;
-
-const mobileNavLinks = [
-  { to: "/", label: "Home", exact: true },
-  ...primaryNavLinks,
   { to: "/technology", label: "Technology" },
+  { to: "/about", label: "About" },
 ] as const;
-
-const navLinkClass =
-  "site-nav-link inline-flex items-center justify-center px-3 py-2 transition-colors sm:px-4";
-
-function shouldSkipLogoIntro() {
-  if (typeof window === "undefined") return true;
-  try {
-    if (sessionStorage.getItem(LOGO_NAV_REVEAL_KEY)) return true;
-  } catch {
-    return true;
-  }
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
 
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [introComplete, setIntroComplete] = useState(true);
-  const [showIntro, setShowIntro] = useState(false);
-  const [navLogoReveal, setNavLogoReveal] = useState(false);
-
-  useLayoutEffect(() => {
-    if (shouldSkipLogoIntro()) return;
-    setIntroComplete(false);
-    setShowIntro(true);
-  }, []);
 
   useEffect(() => {
-    const f = () => setScrolled(window.scrollY > 12);
-    f();
-    window.addEventListener("scroll", f, { passive: true });
-    return () => window.removeEventListener("scroll", f);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleIntroComplete = () => {
-    setShowIntro(false);
-    setIntroComplete(true);
-    setNavLogoReveal(true);
-    window.setTimeout(() => setNavLogoReveal(false), 600);
-  };
-
-  const dismissIntroForNavigation = () => {
-    if (!showIntro) return;
-    handleIntroComplete();
-    try {
-      sessionStorage.setItem(LOGO_NAV_REVEAL_KEY, "1");
-    } catch {
-      /* ignore */
-    }
-  };
-
   return (
-    <header className="site-header site-header--artverse fixed inset-x-0 top-0 z-50">
-      {showIntro && <LogoIntroOverlay onComplete={handleIntroComplete} />}
-      <div className={cn("site-header__bar", scrolled && "site-header__bar--scrolled")}>
-        <div className="site-header__inner">
-          <Logo
-            variant="nav"
-            introPending={!introComplete}
-            introReveal={navLogoReveal}
-            onNavigate={dismissIntroForNavigation}
-          />
+    <header
+      className={cn(
+        "fixed inset-x-0 top-0 z-40 transition-all duration-300 lg:left-[74px]",
+        scrolled
+          ? "border-b border-border/70 bg-background/85 backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent",
+      )}
+    >
+      <div className="flex h-20 items-center justify-between px-5 sm:px-8 lg:px-14">
+        <Link to="/" className="flex items-center gap-3 lg:hidden" aria-label="KRAFTIC-AI Home">
+          <BrandEmblem className="h-9 w-9" />
+          <span className="font-display text-sm font-extrabold tracking-[0.14em] text-foreground uppercase">
+            KRAFTIC-AI
+          </span>
+        </Link>
 
-          <nav className="site-header__nav hidden lg:flex" aria-label="Primary">
-            {primaryNavLinks.map((n) => (
-              <Link
-                key={n.to}
-                to={n.to}
-                className={navLinkClass}
-                activeProps={{ className: cn(navLinkClass, "site-nav-link--active") }}
-                onClick={dismissIntroForNavigation}
-              >
-                {n.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="site-header__actions">
-            <ThemeToggle className="site-nav-theme hidden sm:inline-flex" />
-            <Button asChild variant="outline" size="sm" className="site-nav-cta hidden md:inline-flex">
-              <Link to="/contact" onClick={dismissIntroForNavigation}>
-                Contact
-              </Link>
-            </Button>
-            <button
-              type="button"
-              className="site-nav-menu-btn lg:hidden"
-              onClick={() => setOpen(!open)}
-              aria-label="Toggle menu"
+        <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
+          {topNavLinks.map((item) => (
+            <Link
+              key={item.to}
+              to={item.to}
+              className="frost-nav-link"
+              activeProps={{ className: "frost-nav-link frost-nav-link--active" }}
             >
-              {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
-          </div>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="flex items-center gap-3">
+          <Link to="/contact" className="frost-pill-cta hidden sm:inline-flex">
+            Start a Project
+          </Link>
+          <button
+            type="button"
+            onClick={() => setOpen((v) => !v)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={open}
+            className="frost-rail-btn lg:hidden"
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
       </div>
 
       {open && (
-        <div className="site-header__mobile rise mx-4 mt-0 p-4 lg:hidden">
-          {mobileNavLinks.map((n) => (
+        <div className="mx-4 mb-4 rounded-2xl border border-border bg-card/95 p-5 shadow-2xl backdrop-blur-2xl lg:hidden">
+          <div className="flex flex-col gap-1">
             <Link
-              key={n.label}
-              to={n.to}
-              onClick={() => {
-                dismissIntroForNavigation();
-                setOpen(false);
-              }}
-              className="site-nav-mobile-link"
-              activeOptions={"exact" in n && n.exact ? { exact: true } : undefined}
-              activeProps={{ className: "site-nav-mobile-link site-nav-mobile-link--active" }}
+              to="/"
+              onClick={() => setOpen(false)}
+              activeOptions={{ exact: true }}
+              className="rounded-lg px-3 py-2.5 text-xs font-semibold tracking-[0.2em] text-muted-foreground uppercase transition-colors hover:bg-foreground/5 hover:text-foreground"
+              activeProps={{ className: "rounded-lg bg-foreground/10 px-3 py-2.5 text-xs font-semibold tracking-[0.2em] text-foreground uppercase" }}
             >
-              {n.label}
+              Home
             </Link>
-          ))}
-          <p className="site-nav-mobile-eyebrow mt-3 px-3">Services</p>
-          {services.map((s) => (
-            <Link
-              key={s.slug}
-              to="/services/$slug"
-              params={{ slug: s.slug }}
-              onClick={() => {
-                dismissIntroForNavigation();
-                setOpen(false);
-              }}
-              className="site-nav-mobile-link text-sm"
-            >
-              {s.short}
-            </Link>
-          ))}
-          <div className="mt-4 flex items-center gap-2 border-t border-border/40 pt-4">
-            <ThemeToggle className="site-nav-theme" />
-            <Button asChild variant="outline" className="site-nav-cta flex-1">
+            {topNavLinks.map((item) => (
               <Link
-                to="/contact"
-                onClick={() => {
-                  dismissIntroForNavigation();
-                  setOpen(false);
-                }}
+                key={item.to}
+                to={item.to}
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-3 py-2.5 text-xs font-semibold tracking-[0.2em] text-muted-foreground uppercase transition-colors hover:bg-foreground/5 hover:text-foreground"
+                activeProps={{ className: "rounded-lg bg-foreground/10 px-3 py-2.5 text-xs font-semibold tracking-[0.2em] text-foreground uppercase" }}
               >
-                Contact
+                {item.label}
               </Link>
-            </Button>
+            ))}
+          </div>
+          <p className="label-mono mt-4 mb-2 px-3 text-accent">Capabilities</p>
+          <div className="grid grid-cols-2 gap-1">
+            {services.map((s) => (
+              <Link
+                key={s.slug}
+                to="/services/$slug"
+                params={{ slug: s.slug }}
+                onClick={() => setOpen(false)}
+                className="rounded-lg px-3 py-2 text-xs text-muted-foreground transition-colors hover:bg-foreground/5 hover:text-foreground"
+              >
+                {s.short}
+              </Link>
+            ))}
+          </div>
+          <div className="mt-4 border-t border-border/60 pt-4">
+            <Link to="/contact" onClick={() => setOpen(false)} className="frost-pill-cta w-full justify-center">
+              Start a Project
+            </Link>
           </div>
         </div>
       )}
