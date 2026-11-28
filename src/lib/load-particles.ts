@@ -1,6 +1,13 @@
-import type { getCapabilitiesSectionParticlesConfig, getHeroParticlesConfig } from "@/lib/hero-particles-config";
+import type {
+  getCapabilitiesSectionParticlesConfig,
+  getFooterParticlesConfig,
+  getHeroParticlesConfig,
+} from "@/lib/hero-particles-config";
 
-type ParticlesConfig = ReturnType<typeof getHeroParticlesConfig> | ReturnType<typeof getCapabilitiesSectionParticlesConfig>;
+type ParticlesConfig =
+  | ReturnType<typeof getHeroParticlesConfig>
+  | ReturnType<typeof getCapabilitiesSectionParticlesConfig>
+  | ReturnType<typeof getFooterParticlesConfig>;
 
 export type ParticlesInstance = {
   pJS: {

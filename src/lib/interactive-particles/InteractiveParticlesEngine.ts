@@ -4,21 +4,42 @@ import { InteractiveControls } from "@/lib/interactive-particles/InteractiveCont
 import { particleFragmentShader, particleVertexShader } from "@/lib/interactive-particles/shaders";
 import { TouchTexture } from "@/lib/interactive-particles/TouchTexture";
 
+type BitmapSource = HTMLImageElement | HTMLCanvasElement;
+
 type EngineOptions = {
-  imageSrc: string;
+  imageSrc?: string;
+  /** Drawn bitmap used instead of `imageSrc`, for text and generated marks. */
+  sourceImage?: BitmapSource;
   threshold?: number;
+  /** Drop empty margins so the subject fills the particle field. */
+  cropSubject?: boolean;
+  /** Longest side of the sampled texture, in pixels. */
+  sampleMax?: number;
+  pointSize?: number;
+  /** Peak positional jitter, in sample pixels. */
+  scatter?: number;
+  /** Wander a touch point on its own. Pointer interaction still scatters the field. */
+  idleTouch?: boolean;
+  /** Keep only the bright strokes, so the portrait stays an open outline of dots. */
+  hollow?: boolean;
+  /** Keep one particle per block of this many sample pixels, so a stroke reads as dots. */
+  dotSpacing?: number;
+  /** Center the shape vertically when the viewport is narrower than this width. */
+  centerBelowPx?: number;
 };
 
 const MAX_SAMPLE_PX = 560;
 
-function isBrightPixel(data: Float32Array, index: number, lumThreshold: number) {
+function isBrightPixel(data: Float32Array, index: number, lumThreshold: number, luminanceOnly = false) {
   const r = data[index * 4] ?? 0;
   const g = data[index * 4 + 1] ?? 0;
   const b = data[index * 4 + 2] ?? 0;
   const a = data[index * 4 + 3] ?? 0;
+  if (a <= 16) return false;
   const lum = r * 0.21 + g * 0.71 + b * 0.07;
+  if (luminanceOnly) return lum > lumThreshold;
   const max = Math.max(r, g, b);
-  return a > 16 && (lum > lumThreshold || max > lumThreshold + 8);
+  return lum > lumThreshold || max > lumThreshold + 8;
 }
 
 export class InteractiveParticlesEngine {
@@ -61,7 +82,8 @@ export class InteractiveParticlesEngine {
       this.touch.addTouch(intersectionData.uv);
     };
     this.resize();
-    this.loadTexture(this.options.imageSrc);
+    if (this.options.sourceImage) this.adoptImage(this.options.sourceImage);
+    else if (this.options.imageSrc) this.loadTexture(this.options.imageSrc);
     window.addEventListener("resize", this.onResize);
   }
 
@@ -91,21 +113,8 @@ export class InteractiveParticlesEngine {
       texture.minFilter = THREE.LinearFilter;
       texture.magFilter = THREE.LinearFilter;
       const img = texture.image as HTMLImageElement;
-      this.texture = this.buildSampleTexture(img);
       texture.dispose();
-      this.width = (this.texture.image as HTMLCanvasElement).width;
-      this.height = (this.texture.image as HTMLCanvasElement).height;
-      this.initPoints();
-      this.initHitArea();
-      this.initTouch();
-      this.resize();
-      this.show();
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        this.renderer.render(this.scene, this.camera);
-        return;
-      }
-      this.running = true;
-      this.tick();
+      this.adoptImage(img);
     },
       undefined,
       (err) => {
@@ -114,14 +123,95 @@ export class InteractiveParticlesEngine {
     );
   }
 
-  private particleTint(): THREE.Color {
-    return new THREE.Color(getComputedStyle(this.container ?? document.documentElement).getPropertyValue("--particle-tint").trim());
+  private adoptImage(img: BitmapSource) {
+    if (!this.container) return;
+    this.texture?.dispose();
+    this.texture = this.buildSampleTexture(img);
+    this.width = (this.texture.image as HTMLCanvasElement).width;
+    this.height = (this.texture.image as HTMLCanvasElement).height;
+    this.initPoints();
+    this.initHitArea();
+    this.initTouch();
+    this.resize();
+    this.show();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      this.renderer.render(this.scene, this.camera);
+      return;
+    }
+    this.running = true;
+    this.tick();
   }
 
-  private buildSampleTexture(img: HTMLImageElement) {
-    const scale = Math.min(1, MAX_SAMPLE_PX / Math.max(img.width, img.height));
-    const width = Math.max(64, Math.floor(img.width * scale));
-    const height = Math.max(64, Math.floor(img.height * scale));
+  private lightTheme() {
+    return !document.documentElement.classList.contains("dark");
+  }
+
+  private particleTint(): THREE.Color {
+    const raw = getComputedStyle(this.container ?? document.documentElement).getPropertyValue("--particle-tint").trim();
+    return new THREE.Color(raw || "#62e8ff");
+  }
+
+  private subjectSourceRect(img: BitmapSource) {
+    const maxScan = 480;
+    const scale = Math.min(1, maxScan / Math.max(img.width, img.height));
+    const w = Math.max(1, Math.floor(img.width * scale));
+    const h = Math.max(1, Math.floor(img.height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = w;
+    canvas.height = h;
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    if (!ctx) return null;
+    ctx.drawImage(img, 0, 0, w, h);
+    const data = ctx.getImageData(0, 0, w, h).data;
+    const threshold = this.options.threshold ?? 22;
+    let minX = w;
+    let minY = h;
+    let maxX = 0;
+    let maxY = 0;
+    let found = false;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4;
+        const r = data[i] ?? 0;
+        const g = data[i + 1] ?? 0;
+        const b = data[i + 2] ?? 0;
+        const a = data[i + 3] ?? 0;
+        const lum = r * 0.21 + g * 0.71 + b * 0.07;
+        const max = Math.max(r, g, b);
+        if (a > 16 && (lum > threshold || max > threshold + 8)) {
+          found = true;
+          if (x < minX) minX = x;
+          if (y < minY) minY = y;
+          if (x > maxX) maxX = x;
+          if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (!found) return null;
+    const padX = Math.round((maxX - minX) * 0.03);
+    const padY = Math.round((maxY - minY) * 0.03);
+    minX = Math.max(0, minX - padX);
+    minY = Math.max(0, minY - padY);
+    maxX = Math.min(w - 1, maxX + padX);
+    maxY = Math.min(h - 1, maxY + padY);
+    return {
+      x: (minX / w) * img.width,
+      y: (minY / h) * img.height,
+      w: ((maxX - minX + 1) / w) * img.width,
+      h: ((maxY - minY + 1) / h) * img.height,
+    };
+  }
+
+  private buildSampleTexture(img: BitmapSource) {
+    const source = this.options.cropSubject ? this.subjectSourceRect(img) : null;
+    const sx = source?.x ?? 0;
+    const sy = source?.y ?? 0;
+    const sw = source?.w ?? img.width;
+    const sh = source?.h ?? img.height;
+    const sampleMax = this.options.sampleMax ?? MAX_SAMPLE_PX;
+    const scale = Math.min(1, sampleMax / Math.max(sw, sh));
+    const width = Math.max(64, Math.floor(sw * scale));
+    const height = Math.max(64, Math.floor(sh * scale));
 
     const canvas = document.createElement("canvas");
     canvas.width = width;
@@ -132,7 +222,7 @@ export class InteractiveParticlesEngine {
     ctx.clearRect(0, 0, width, height);
     ctx.translate(0, height);
     ctx.scale(1, -1);
-    ctx.drawImage(img, 0, 0, width, height);
+    ctx.drawImage(img, sx, sy, sw, sh, 0, 0, width, height);
 
     const tex = new THREE.CanvasTexture(canvas);
     tex.colorSpace = THREE.SRGBColorSpace;
@@ -146,7 +236,8 @@ export class InteractiveParticlesEngine {
     if (!this.texture) return;
     this.disposePoints();
 
-    const threshold = this.options.threshold ?? 22;
+    const threshold = this.options.threshold ?? (this.options.hollow ? 165 : 22);
+    const hollow = this.options.hollow === true;
     const numPoints = this.width * this.height;
 
     const canvas = this.texture.image as HTMLCanvasElement;
@@ -155,10 +246,21 @@ export class InteractiveParticlesEngine {
     const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
     const originalColors = Float32Array.from(imgData.data);
 
-    let numVisible = 0;
+    const spacing = Math.max(1, this.options.dotSpacing ?? 1);
+    const cells = new Set<number>();
+    const kept: number[] = [];
     for (let i = 0; i < numPoints; i++) {
-      if (isBrightPixel(originalColors, i, threshold)) numVisible++;
+      if (!isBrightPixel(originalColors, i, threshold, hollow)) continue;
+      if (spacing > 1) {
+        const x = i % this.width;
+        const y = Math.floor(i / this.width);
+        const cell = Math.floor(y / spacing) * this.width + Math.floor(x / spacing);
+        if (cells.has(cell)) continue;
+        cells.add(cell);
+      }
+      kept.push(i);
     }
+    const numVisible = kept.length;
 
     if (numVisible < 1) {
       console.warn("[InteractiveParticles] no visible particles for image");
@@ -168,12 +270,13 @@ export class InteractiveParticlesEngine {
     const uniforms = {
       uTime: { value: 0 },
       uRandom: { value: 1.35 },
-      uDepth: { value: 3.5 },
-      uSize: { value: 2.1 },
+      uDepth: { value: hollow ? 0 : 3.5 },
+      uSize: { value: this.options.pointSize ?? 2.1 },
       uTextureSize: { value: new THREE.Vector2(this.width, this.height) },
       uTexture: { value: this.texture },
       uTouch: { value: null as THREE.Texture | null },
       uTint: { value: this.particleTint() },
+      uLight: { value: this.lightTheme() ? 1 : 0 },
     };
 
     const material = new THREE.RawShaderMaterial({
@@ -183,7 +286,7 @@ export class InteractiveParticlesEngine {
       fragmentShader: particleFragmentShader,
       depthTest: false,
       transparent: true,
-      blending: THREE.AdditiveBlending,
+      blending: THREE.NormalBlending,
     });
 
     const geometry = new THREE.InstancedBufferGeometry();
@@ -198,13 +301,12 @@ export class InteractiveParticlesEngine {
     const offsets = new Float32Array(numVisible * 3);
     const angles = new Float32Array(numVisible);
 
-    for (let i = 0, j = 0; i < numPoints; i++) {
-      if (!isBrightPixel(originalColors, i, threshold)) continue;
+    for (let j = 0; j < kept.length; j++) {
+      const i = kept[j] ?? 0;
       offsets[j * 3] = i % this.width;
       offsets[j * 3 + 1] = Math.floor(i / this.width);
       indices[j] = i;
       angles[j] = Math.random() * Math.PI;
-      j++;
     }
 
     geometry.setAttribute("pindex", new THREE.InstancedBufferAttribute(indices, 1));
@@ -213,6 +315,7 @@ export class InteractiveParticlesEngine {
     geometry.instanceCount = numVisible;
 
     this.mesh = new THREE.Mesh(geometry, material);
+    this.mesh.renderOrder = 2;
     this.particlesRoot.add(this.mesh);
   }
 
@@ -245,24 +348,27 @@ export class InteractiveParticlesEngine {
     const random = uniforms['uRandom'];
     const depth = uniforms['uDepth'];
     if (!size || !random || !depth) return;
-    size.value = 2.15;
-    random.value = 1.35;
-    depth.value = 3.5;
+    const scatter = this.options.scatter ?? 1.05;
+    size.value = this.options.pointSize ?? 2.15;
+    random.value = scatter * 0.3;
+    depth.value = this.options.hollow ? 0 : 1.2;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.to(random, {
-      value: 2.25,
+      value: scatter,
       duration: 2.8,
       repeat: -1,
       yoyo: true,
       ease: "sine.inOut",
     });
-    gsap.to(depth, {
-      value: 5.5,
-      duration: 3.6,
-      repeat: -1,
-      yoyo: true,
-      ease: "sine.inOut",
-    });
+    if (!this.options.hollow) {
+      gsap.to(depth, {
+        value: 3.2,
+        duration: 3.6,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut",
+      });
+    }
     this.controls?.enable();
   }
 
@@ -272,7 +378,7 @@ export class InteractiveParticlesEngine {
     this.frame += 1;
     if (this.touch) {
       this.touch.update();
-      if (this.frame % 16 === 0) {
+      if (this.options.idleTouch !== false && this.frame % 16 === 0) {
         const phase = (this.mesh?.material as THREE.RawShaderMaterial | undefined)?.uniforms['uTime']?.value ?? 0;
         this.touch.addTouch({
           x: 0.48 + Math.sin(phase * 0.65) * 0.32,
@@ -284,6 +390,8 @@ export class InteractiveParticlesEngine {
       const uniforms = (this.mesh.material as THREE.RawShaderMaterial).uniforms;
       const time = uniforms['uTime'];
       if (time) time.value += delta;
+      const light = uniforms['uLight'];
+      if (light && this.frame % 20 === 0) light.value = this.lightTheme() ? 1 : 0;
     }
     this.renderer.render(this.scene, this.camera);
     this.raf = requestAnimationFrame(this.tick);
@@ -303,12 +411,17 @@ export class InteractiveParticlesEngine {
 
     this.controls?.resize(this.container.getBoundingClientRect());
 
+    const fovWidth = this.fovHeight * (w / h);
+
     if (!this.mesh || !this.hitArea || !this.height) return;
-    const viewW = this.container?.clientWidth ?? w;
-    const fovWidth = this.fovHeight * (viewW / h);
-    const containScale = Math.min(fovWidth / this.width, this.fovHeight / this.height) * 1.08;
-    this.particlesRoot.position.x = viewW >= 768 ? fovWidth * 0.2 : 0;
-    this.particlesRoot.position.y = -this.fovHeight * 0.04;
+    const containScale = Math.min(fovWidth / this.width, this.fovHeight / this.height) * 0.98;
+    const faceH = this.height * containScale;
+    const centerShape =
+      this.options.centerBelowPx != null && window.innerWidth < this.options.centerBelowPx;
+    this.particlesRoot.position.x = 0;
+    this.particlesRoot.position.y = centerShape
+      ? 0
+      : Math.max(0, (this.fovHeight - faceH) * 0.5 - this.fovHeight * 0.015);
     this.mesh.scale.set(containScale, containScale, 1);
     this.hitArea.scale.set(containScale, containScale, 1);
   }

@@ -1,4 +1,5 @@
 import { useEffect, useRef, type ReactNode } from "react";
+import { INTERACTIVE_PARTICLES_PROFILE_SRC } from "@/lib/brand";
 import { cn } from "@/lib/utils";
 
 type InteractiveParticlesSectionProps = {
@@ -9,22 +10,44 @@ type InteractiveParticlesSectionProps = {
 
 export function InteractiveParticlesSection({ children, className, id }: InteractiveParticlesSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const galaxyRef = useRef<HTMLDivElement>(null);
   const backgroundRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let cancelled = false;
     let dispose: (() => void) | undefined;
-    void import("@/lib/interactive-particles/InteractiveParticlesEngine").then(({ InteractiveParticlesEngine }) => {
+    void Promise.all([
+      import("@/lib/interactive-particles/InteractiveParticlesEngine"),
+      import("@/lib/interactive-particles/GalaxyField"),
+    ]).then(([{ InteractiveParticlesEngine }, { GalaxyField }]) => {
       const background = backgroundRef.current;
+      const galaxyHost = galaxyRef.current;
       const section = sectionRef.current;
-      if (cancelled || !background || !section) return;
-      const engine = new InteractiveParticlesEngine({ imageSrc: "/interactive-particles/sample-03.png" });
-      engine.mount(background, section);
-      const observer = new ResizeObserver(() => engine.resize());
+      if (cancelled || !background || !galaxyHost || !section) return;
+      const engine = new InteractiveParticlesEngine({
+        imageSrc: INTERACTIVE_PARTICLES_PROFILE_SRC,
+        cropSubject: true,
+        hollow: true,
+        threshold: 168,
+        sampleMax: 520,
+        pointSize: 1.25,
+        scatter: 0.12,
+        idleTouch: false,
+        centerBelowPx: 768,
+      });
+      const galaxy = new GalaxyField();
+      engine.mount(background, background);
+      galaxy.mount(galaxyHost);
+      const observer = new ResizeObserver(() => {
+        engine.resize();
+        galaxy.resize();
+      });
       observer.observe(background);
+      observer.observe(section);
       dispose = () => {
         observer.disconnect();
         engine.unmount();
+        galaxy.unmount();
       };
     });
     return () => {
@@ -37,11 +60,13 @@ export function InteractiveParticlesSection({ children, className, id }: Interac
     <section
       ref={sectionRef}
       id={id}
-      className={cn("interactive-particles-section relative overflow-hidden", className)}
+      className={cn("interactive-particles-section relative", className)}
     >
-      <div ref={backgroundRef} className="interactive-particles-section__bg" aria-hidden="true" />
-      <div className="interactive-particles-section__veil" aria-hidden />
-      <div className="interactive-particles-section__content relative z-10">{children}</div>
+      <div ref={galaxyRef} className="interactive-particles-section__galaxy" aria-hidden="true" />
+      <div className="interactive-particles-section__layout">
+        <div ref={backgroundRef} className="interactive-particles-section__stage" aria-hidden="true" />
+        <div className="interactive-particles-section__content">{children}</div>
+      </div>
     </section>
   );
 }

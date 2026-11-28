@@ -116,7 +116,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   errorComponent: ErrorComponent,
 });
 
-const themeInitScript = `(function(){var k='kraftic-theme',t;try{t=localStorage.getItem(k);}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.classList.toggle('dark',t==='dark');document.documentElement.dataset.theme=t;})();`;
+// Always start in dark mode on every launch (ignore OS preference and any previously saved choice).
+const themeInitScript = `(function(){try{localStorage.removeItem('kraftic-theme');}catch(e){}document.documentElement.classList.add('dark');document.documentElement.dataset.theme='dark';})();`;
 
 function RootShell({ children }: { children: ReactNode }) {
   return (

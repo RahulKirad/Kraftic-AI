@@ -65,6 +65,71 @@ export function getHeroParticlesConfig() {
   };
 }
 
+/** Footer link grid — drifting network that grabs toward the cursor. */
+export function getFooterParticlesConfig() {
+  const isNarrow = typeof window !== "undefined" && window.innerWidth < 768;
+  const isDark =
+    typeof document !== "undefined" &&
+    typeof document.documentElement !== "undefined" &&
+    document.documentElement.classList.contains("dark");
+  const linkColor = isDark ? BRAND_GRADIENT_STOPS.teal : BRAND_GRADIENT_STOPS.blue;
+
+  return {
+    particles: {
+      number: {
+        value: isNarrow ? 36 : 58,
+        density: { enable: true, value_area: 820 },
+      },
+      color: { value: linkColor },
+      shape: { type: "circle" as const, stroke: { width: 0, color: "#000000" } },
+      opacity: {
+        value: isDark ? 0.55 : 0.5,
+        random: true,
+        anim: { enable: true, speed: 0.6, opacity_min: 0.16, sync: false },
+      },
+      size: {
+        value: 2.4,
+        random: true,
+        anim: { enable: false, speed: 40, size_min: 0.1, sync: false },
+      },
+      line_linked: {
+        enable: true,
+        distance: 140,
+        color: linkColor,
+        opacity: isDark ? 0.4 : 0.36,
+        width: 1,
+      },
+      move: {
+        enable: true,
+        speed: 1.2,
+        direction: "none" as const,
+        random: true,
+        straight: false,
+        out_mode: "bounce" as const,
+        attract: { enable: false, rotateX: 600, rotateY: 1200 },
+      },
+    },
+    interactivity: {
+      detect_on: "window" as const,
+      events: {
+        onhover: { enable: true, mode: "grab" as const },
+        onclick: { enable: false, mode: "push" as const },
+        resize: true,
+      },
+      modes: {
+        grab: {
+          distance: 160,
+          line_linked: { opacity: 0.7 },
+        },
+        repulse: { distance: 140 },
+        push: { particles_nb: 3 },
+        remove: { particles_nb: 2 },
+      },
+    },
+    retina_detect: true,
+  };
+}
+
 /** Capabilities / What We Do section — visible network + grab on hover. */
 export function getCapabilitiesSectionParticlesConfig() {
   const isNarrow = typeof window !== "undefined" && window.innerWidth < 768;

@@ -41,7 +41,7 @@ function ProjectPage() {
   return (
     <>
       <PageHero label={p.kind} title={p.name} text={p.description} />
-      <section className="portfolio-detail-grid mx-auto grid max-w-6xl gap-4 px-6 md:grid-cols-[1.4fr_1fr]">
+      <section className="portfolio-detail-grid mx-auto grid max-w-6xl gap-4 px-6 pt-10 sm:pt-14 md:grid-cols-[1.4fr_1fr] lg:pt-20">
         <Reveal className="panel p-8">
           <p className="label-mono text-accent">Project focus</p>
           <ul className="mt-6 divide-y">

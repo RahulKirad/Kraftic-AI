@@ -65,6 +65,7 @@ precision highp float;
 
 uniform sampler2D uTexture;
 uniform vec3 uTint;
+uniform float uLight;
 
 in vec2 vPUv;
 in vec2 vUv;
@@ -76,13 +77,60 @@ void main() {
 
   vec4 colA = texture(uTexture, puv);
   float grey = colA.r * 0.21 + colA.g * 0.71 + colA.b * 0.07;
-  float lum = clamp(max(grey, 0.28), 0.0, 1.0);
+  float lum = clamp(grey, 0.0, 1.0);
+  float spark = smoothstep(0.45, 0.95, lum);
+  vec3 src = mix(colA.rgb, uTint, 0.28);
+  vec3 lightColor = mix(vec3(0.0, 0.46, 0.86), vec3(0.35, 0.9, 1.0), spark);
+  vec3 darkColor = mix(src, vec3(0.72, 1.0, 1.0), spark * 0.45);
+  vec3 color = mix(darkColor, lightColor, uLight);
 
-  float border = 0.32;
+  float border = 0.22;
   float radius = 0.5;
   float dist = radius - distance(vUv, vec2(0.5));
   float alpha = smoothstep(0.0, border, dist);
 
-  fragColor = vec4(uTint * (lum * 1.45), alpha * 0.98);
+  fragColor = vec4(color, alpha * 0.94);
+}
+`;
+
+export const galaxyVertexShader = /* glsl */ `
+precision highp float;
+
+in vec3 position;
+in float aSeed;
+
+uniform mat4 modelViewMatrix;
+uniform mat4 projectionMatrix;
+uniform float uTime;
+
+out float vSeed;
+out float vTwinkle;
+
+void main() {
+  vSeed = aSeed;
+  vTwinkle = 0.4 + 0.6 * abs(sin(uTime * (0.55 + aSeed * 1.7) + aSeed * 6.28318));
+  vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+  gl_Position = projectionMatrix * mvPosition;
+  gl_PointSize = (1.7 + aSeed * 3.4) * (0.75 + vTwinkle * 0.45);
+}
+`;
+
+export const galaxyFragmentShader = /* glsl */ `
+precision highp float;
+
+uniform float uLight;
+uniform vec3 uTint;
+
+in float vSeed;
+in float vTwinkle;
+
+out vec4 fragColor;
+
+void main() {
+  float dist = length(gl_PointCoord - vec2(0.5));
+  float alpha = smoothstep(0.5, 0.08, dist) * (0.28 + 0.72 * vTwinkle);
+  vec3 lightColor = mix(vec3(0.04, 0.26, 0.52), uTint, 0.2 + vSeed * 0.5);
+  vec3 darkColor = mix(vec3(0.28, 0.62, 1.0), vec3(0.86, 0.97, 1.0), vSeed);
+  fragColor = vec4(mix(darkColor, lightColor, uLight), alpha * 0.8);
 }
 `;

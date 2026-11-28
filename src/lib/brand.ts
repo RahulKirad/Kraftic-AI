@@ -1,5 +1,6 @@
 export const KRAFTIC_K_MARK_SRC = "/kraftic-k-mark.png";
 export const KRAFTIC_ORBIT_LOGO_SRC = "/kraftic-orbit-logo.png";
+export const KRAFTIC_GRADIENT_LOGO_SRC = "/kraftic-ai-nav-logo.png";
 export const LOGO_SRC = "/kraftic-ai-logo.png";
 export const LOGO_NAV_SRC = "/kraftic-ai-logo.png";
 export const LOGO_REVEAL_SRC = "/hero-logo-reveal.mp4";
@@ -11,6 +12,7 @@ export const HERO_FIGURE_SRC = "/hero-figure.png";
 export const HERO_FLOAT_AVATAR_SRC = "/hero-float-avatar.png";
 export const PAGE_HERO_BG_SRC = "/page-hero-neon-city.png";
 export const INTERACTIVE_PARTICLES_PROFILE_SRC = "/interactive-particles/holographic-profile.png";
+export const INTERACTIVE_PARTICLES_PORTRAIT_SRC = "/interactive-particles/cyborg-portrait.png";
 
 export const FEATURE_ICONS = {
   ai: "/feature-icons/ai-chip.png",

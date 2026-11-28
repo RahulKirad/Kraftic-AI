@@ -18,16 +18,8 @@ function applyTheme(theme: Theme) {
   root.dataset["theme"] = theme;
 }
 
-function readStoredTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
-  try {
-    const stored = localStorage.getItem(THEME_STORAGE_KEY);
-    if (stored === "light" || stored === "dark") return stored;
-  } catch {
-    /* ignore */
-  }
-  return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
-}
+/** The app always opens in dark mode; light mode is only available via the toggle for the current visit. */
+const DEFAULT_THEME: Theme = "dark";
 
 const ThemeContext = createContext<{
   theme: Theme;
@@ -36,16 +28,11 @@ const ThemeContext = createContext<{
 } | null>(null);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>(() => readStoredTheme());
+  const [theme, setThemeState] = useState<Theme>(DEFAULT_THEME);
 
   const setTheme = useCallback((next: Theme) => {
     setThemeState(next);
     applyTheme(next);
-    try {
-      localStorage.setItem(THEME_STORAGE_KEY, next);
-    } catch {
-      /* ignore */
-    }
   }, []);
 
   const toggleTheme = useCallback(() => {

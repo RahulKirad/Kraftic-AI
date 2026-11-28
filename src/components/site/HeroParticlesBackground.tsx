@@ -1,20 +1,28 @@
 import { useEffect, useId } from "react";
-import { getCapabilitiesSectionParticlesConfig, getHeroParticlesConfig } from "@/lib/hero-particles-config";
+import {
+  getCapabilitiesSectionParticlesConfig,
+  getFooterParticlesConfig,
+  getHeroParticlesConfig,
+} from "@/lib/hero-particles-config";
 import { destroyParticlesInstance, initHeroParticles, loadParticlesScript } from "@/lib/load-particles";
 import { cn } from "@/lib/utils";
 
 type ParticlesConfigFactory =
   | typeof getHeroParticlesConfig
-  | typeof getCapabilitiesSectionParticlesConfig;
+  | typeof getCapabilitiesSectionParticlesConfig
+  | typeof getFooterParticlesConfig;
 
 type HeroParticlesBackgroundProps = {
   className?: string;
+  /** Replaces the hero particle frame styles when this layer is used elsewhere. */
+  frameClassName?: string;
   idPrefix?: string;
   getConfig?: ParticlesConfigFactory;
 };
 
 export function HeroParticlesBackground({
   className,
+  frameClassName = "av-hero__particles",
   idPrefix = "av-hero-particles",
   getConfig = getHeroParticlesConfig,
 }: HeroParticlesBackgroundProps = {}) {
@@ -70,5 +78,5 @@ export function HeroParticlesBackground({
     };
   }, [containerId, getConfig]);
 
-  return <div id={containerId} className={cn("av-hero__particles", className)} aria-hidden />;
+  return <div id={containerId} className={cn(frameClassName, className)} aria-hidden />;
 }

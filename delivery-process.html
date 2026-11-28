@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seven steps from idea to production</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=JetBrains+Mono:wght@400&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060d15; --panel:#0a161f; --line:#173040; --cyan:#4cc9ec; --cyan-d:#2a8ba8;
+  --text:#e8eefb; --muted:#8a9bab;
+  --head:'Montserrat','Segoe UI',Arial,sans-serif;
+  --body:'DM Sans','Segoe UI',Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{
+  background:
+    radial-gradient(900px 520px at 85% -5%, rgba(34,120,150,.38), transparent 70%),
+    radial-gradient(700px 500px at 0% 100%, rgba(20,70,90,.35), transparent 70%),
+    var(--bg);
+  color:var(--text); font-family:var(--body); line-height:1.6;
+  padding:clamp(24px,6vw,72px) clamp(20px,6vw,96px);
+}
+.wrap{max-width:1100px;margin:0 auto}
+.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+h1{font-family:var(--head);font-weight:800;font-size:clamp(30px,5.2vw,58px);line-height:1.08;text-transform:uppercase;margin:14px 0 clamp(32px,5vw,56px);max-width:16ch}
+h1 span{color:var(--cyan)}
+
+/* rail */
+.rail{position:relative;display:grid;grid-template-columns:repeat(7,1fr);margin-bottom:28px}
+.rail::before,.rail .fill{content:"";position:absolute;top:19px;left:calc(100%/14);height:2px;border-radius:2px}
+.rail::before{right:calc(100%/14);background:var(--line)}
+.rail .fill{background:var(--cyan);width:0;transition:width .5s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 12px rgba(76,201,236,.6)}
+.node{position:relative;background:none;border:0;color:var(--muted);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 2px;font:inherit}
+.dot{width:40px;height:40px;border-radius:50%;background:var(--bg);border:2px solid var(--line);display:grid;place-items:center;font-family:var(--mono);font-size:13px;transition:.3s;z-index:1}
+.node .lbl{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;transition:color .3s}
+.node.done .dot{border-color:var(--cyan-d);color:var(--cyan)}
+.node.done .lbl{color:#b6c6d4}
+.node.active .dot{background:var(--cyan);border-color:var(--cyan);color:#04141c;box-shadow:0 0 0 6px rgba(76,201,236,.16),0 0 24px rgba(76,201,236,.5)}
+.node.active .lbl{color:var(--text)}
+.node:hover .dot{border-color:var(--cyan)}
+.node:focus-visible{outline:2px solid var(--cyan);outline-offset:6px;border-radius:12px}
+
+/* panel */
+.panel{display:grid;grid-template-columns:minmax(120px,.7fr) 2fr;gap:clamp(20px,4vw,56px);align-items:start;
+  background:linear-gradient(160deg,rgba(14,32,44,.9),rgba(8,18,26,.9));border:1px solid var(--cyan-d);border-radius:28px;
+  padding:clamp(24px,4vw,52px);box-shadow:0 0 60px rgba(30,110,140,.18);min-height:340px}
+.big{font-family:var(--head);font-weight:800;font-size:clamp(72px,12vw,150px);line-height:.9;color:transparent;-webkit-text-stroke:2px var(--cyan);opacity:.9}
+.step-of{font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:14px}
+.content h2{font-family:var(--head);font-weight:800;font-size:clamp(26px,3.6vw,42px);text-transform:uppercase;margin-bottom:14px}
+.content p{font-size:clamp(16px,1.6vw,19px);color:#b3c0cc;max-width:52ch}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
+.chips li{font-size:14px;color:var(--text);border:1px solid var(--line);background:rgba(76,201,236,.06);padding:6px 14px;border-radius:999px}
+.swap{animation:swap .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes swap{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* controls */
+.controls{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:24px}
+.bar{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--cyan);width:0;transition:width .5s}
+.btn{font-family:var(--head);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--text);background:transparent;border:1px solid var(--line);
+  padding:12px 22px;border-radius:999px;cursor:pointer;transition:.2s}
+.btn:hover:not(:disabled){border-color:var(--cyan);color:var(--cyan)}
+.btn.primary{background:var(--cyan);border-color:var(--cyan);color:#04141c}
+.btn.primary:hover:not(:disabled){background:#7ad9f3;color:#04141c}
+.btn:disabled{opacity:.3;cursor:not-allowed}
+.btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.hint{font-size:13px;color:var(--muted);text-align:center;margin-top:18px}
+
+@media (max-width:760px){
+  .rail{grid-template-columns:repeat(7,40px);justify-content:space-between}
+  .node .lbl{display:none}
+  .panel{grid-template-columns:1fr;min-height:0}
+  .big{font-size:84px}
+  .rail::before,.rail .fill{left:20px}
+  .rail::before{right:20px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="eyebrow">Delivery process</p>
+  <h1><span>Seven steps</span> from idea to production.</h1>
+
+  <nav class="rail" id="rail" aria-label="Delivery steps"><div class="fill" id="fill"></div></nav>
+
+  <section class="panel" aria-live="polite">
+    <div>
+      <div class="big" id="big">01</div>
+      <p class="step-of" id="stepOf">Step 1 of 7</p>
+    </div>
+    <div class="content" id="content"></div>
+  </section>
+
+  <div class="controls">
+    <button class="btn" id="prev">Back</button>
+    <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <button class="btn primary" id="next">Next step</button>
+  </div>
+  <p class="hint">Use the arrow keys or tap a step to move through the process.</p>
+</main>
+
+<script>
+const steps=[
+ {t:'Discover',d:'We understand your business, goals, target audience, requirements and challenges.',c:['Business goals','Target audience','Requirements','Challenges']},
+ {t:'Strategise',d:'We define the solution, technology stack, architecture, project scope and delivery roadmap.',c:['Solution','Tech stack','Architecture','Scope','Roadmap']},
+ {t:'Design',d:'We create user journeys, wireframes, visual designs and prototypes to establish the product experience.',c:['User journeys','Wireframes','Visual design','Prototypes']},
+ {t:'Engineer',d:'We develop frontend interfaces, backend services, databases, integrations and AI capabilities.',c:['Frontend','Backend','Databases','Integrations','AI']},
+ {t:'Validate',d:'We test functionality, responsiveness, performance, integrations and important user workflows.',c:['Functionality','Responsiveness','Performance','Integrations','User workflows']},
+ {t:'Deploy',d:'We configure production infrastructure, deploy the application and prepare it for real-world use.',c:['Infrastructure','Deployment','Go-live']},
+ {t:'Evolve',d:'Improvements, maintenance, feature development and ongoing optimisation.',c:['Improvements','Maintenance','New features','Optimisation']}
+];
+const rail=document.getElementById('rail'),fill=document.getElementById('fill'),
+ content=document.getElementById('content'),big=document.getElementById('big'),
+ stepOf=document.getElementById('stepOf'),prog=document.getElementById('prog'),
+ prev=document.getElementById('prev'),next=document.getElementById('next');
+let cur=0;
+const pad=n=>String(n+1).padStart(2,'0');
+
+steps.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.className='node';b.type='button';
+  b.setAttribute('aria-label','Step '+(i+1)+': '+s.t);
+  b.innerHTML='<span class="dot">'+pad(i)+'</span><span class="lbl">'+s.t+'</span>';
+  b.addEventListener('click',()=>go(i));
+  rail.appendChild(b);
+});
+const nodes=[...rail.querySelectorAll('.node')];
+
+function go(i,animate=true){
+  cur=Math.max(0,Math.min(steps.length-1,i));
+  const s=steps[cur];
+  nodes.forEach((n,k)=>{
+    n.classList.toggle('active',k===cur);
+    n.classList.toggle('done',k<cur);
+    n.setAttribute('aria-current',k===cur?'step':'false');
+  });
+  const w=(cur/(steps.length-1))*(100-100/7);
+  fill.style.width=w+'%';
+  prog.style.width=((cur+1)/steps.length*100)+'%';
+  big.textContent=pad(cur);
+  stepOf.textContent='Step '+(cur+1)+' of '+steps.length;
+  content.innerHTML='<h2>'+s.t+'</h2><p>'+s.d+'</p><ul class="chips">'+s.c.map(x=>'<li>'+x+'</li>').join('')+'</ul>';
+  if(animate){content.classList.remove('swap');void content.offsetWidth;content.classList.add('swap');}
+  prev.disabled=cur===0;
+  next.textContent=cur===steps.length-1?'Start over':'Next step';
+}
+prev.addEventListener('click',()=>go(cur-1));
+next.addEventListener('click',()=>go(cur===steps.length-1?0:cur+1));
+document.addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')go(cur+1);
+  if(e.key==='ArrowLeft')go(cur-1);
+});
+go(0,false);
+</script>
+</body>
+</html>
