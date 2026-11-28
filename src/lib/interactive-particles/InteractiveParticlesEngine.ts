@@ -221,24 +221,29 @@ export class InteractiveParticlesEngine {
     if (!this.touch) this.touch = new TouchTexture();
     if (this.mesh) {
       const uniforms = (this.mesh.material as THREE.RawShaderMaterial).uniforms;
-      uniforms.uTouch!.value = this.touch.texture;
+      const touchUniform = uniforms['uTouch'];
+      if (touchUniform) touchUniform.value = this.touch.texture;
     }
   }
 
   private show() {
     if (!this.mesh) return;
     const uniforms = (this.mesh.material as THREE.RawShaderMaterial).uniforms;
-    uniforms.uSize!.value = 2.15;
-    uniforms.uRandom!.value = 1.35;
-    uniforms.uDepth!.value = 3.5;
-    gsap.to(uniforms.uRandom, {
+    const size = uniforms['uSize'];
+    const random = uniforms['uRandom'];
+    const depth = uniforms['uDepth'];
+    if (!size || !random || !depth) return;
+    size.value = 2.15;
+    random.value = 1.35;
+    depth.value = 3.5;
+    gsap.to(random, {
       value: 2.25,
       duration: 2.8,
       repeat: -1,
       yoyo: true,
       ease: "sine.inOut",
     });
-    gsap.to(uniforms.uDepth, {
+    gsap.to(depth, {
       value: 5.5,
       duration: 3.6,
       repeat: -1,
@@ -255,7 +260,7 @@ export class InteractiveParticlesEngine {
     if (this.touch) {
       this.touch.update();
       if (this.frame % 16 === 0) {
-        const phase = (this.mesh?.material as THREE.RawShaderMaterial | undefined)?.uniforms.uTime?.value ?? 0;
+        const phase = (this.mesh?.material as THREE.RawShaderMaterial | undefined)?.uniforms['uTime']?.value ?? 0;
         this.touch.addTouch({
           x: 0.48 + Math.sin(phase * 0.65) * 0.32,
           y: 0.5 + Math.cos(phase * 0.52) * 0.26,
@@ -264,7 +269,8 @@ export class InteractiveParticlesEngine {
     }
     if (this.mesh) {
       const uniforms = (this.mesh.material as THREE.RawShaderMaterial).uniforms;
-      uniforms.uTime!.value += delta;
+      const time = uniforms['uTime'];
+      if (time) time.value += delta;
     }
     this.renderer.render(this.scene, this.camera);
     this.raf = requestAnimationFrame(this.tick);
