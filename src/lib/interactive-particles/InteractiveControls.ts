@@ -41,6 +41,7 @@ export class InteractiveControls {
   }
 
   private handleMove = (e: PointerEvent) => {
+    this.rect = this.el.getBoundingClientRect();
     const x = e.clientX - this.rect.left;
     const y = e.clientY - this.rect.top;
     this.mouse.x = (x / this.rect.width) * 2 - 1;
@@ -48,7 +49,7 @@ export class InteractiveControls {
 
     this.raycaster.setFromCamera(this.mouse, this.camera);
     const intersects = this.raycaster.intersectObjects(this.objects);
-    const intersectionData = intersects.length > 0 ? intersects[0]! : null;
+    const intersectionData = intersects[0] ?? null;
     if (intersectionData?.uv) {
       this.onMoveCallback?.({ intersectionData });
       return;

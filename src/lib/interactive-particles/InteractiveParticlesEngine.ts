@@ -12,10 +12,10 @@ type EngineOptions = {
 const MAX_SAMPLE_PX = 560;
 
 function isBrightPixel(data: Float32Array, index: number, lumThreshold: number) {
-  const r = data[index * 4]!;
-  const g = data[index * 4 + 1]!;
-  const b = data[index * 4 + 2]!;
-  const a = data[index * 4 + 3]!;
+  const r = data[index * 4] ?? 0;
+  const g = data[index * 4 + 1] ?? 0;
+  const b = data[index * 4 + 2] ?? 0;
+  const a = data[index * 4 + 3] ?? 0;
   const lum = r * 0.21 + g * 0.71 + b * 0.07;
   const max = Math.max(r, g, b);
   return a > 16 && (lum > lumThreshold || max > lumThreshold + 8);
@@ -71,6 +71,8 @@ export class InteractiveParticlesEngine {
     window.removeEventListener("resize", this.onResize);
     this.controls?.disable();
     this.disposePoints();
+    this.texture?.dispose();
+    this.touch?.texture.dispose();
     this.renderer.dispose();
     this.container?.replaceChildren();
     this.container = null;
@@ -81,11 +83,16 @@ export class InteractiveParticlesEngine {
     loader.load(
       src,
       (texture) => {
+      if (!this.container) {
+        texture.dispose();
+        return;
+      }
       texture.colorSpace = THREE.SRGBColorSpace;
       texture.minFilter = THREE.LinearFilter;
       texture.magFilter = THREE.LinearFilter;
       const img = texture.image as HTMLImageElement;
       this.texture = this.buildSampleTexture(img);
+      texture.dispose();
       this.width = (this.texture.image as HTMLCanvasElement).width;
       this.height = (this.texture.image as HTMLCanvasElement).height;
       this.initPoints();
@@ -93,6 +100,10 @@ export class InteractiveParticlesEngine {
       this.initTouch();
       this.resize();
       this.show();
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        this.renderer.render(this.scene, this.camera);
+        return;
+      }
       this.running = true;
       this.tick();
     },
@@ -104,8 +115,7 @@ export class InteractiveParticlesEngine {
   }
 
   private particleTint(): THREE.Color {
-    const dark = document.documentElement.classList.contains("dark");
-    return new THREE.Color(dark ? 0x62e8ff : 0x1b9fd8);
+    return new THREE.Color(getComputedStyle(this.container ?? document.documentElement).getPropertyValue("--particle-tint").trim());
   }
 
   private buildSampleTexture(img: HTMLImageElement) {
@@ -120,6 +130,8 @@ export class InteractiveParticlesEngine {
     if (!ctx) throw new Error("2d context unavailable");
 
     ctx.clearRect(0, 0, width, height);
+    ctx.translate(0, height);
+    ctx.scale(1, -1);
     ctx.drawImage(img, 0, 0, width, height);
 
     const tex = new THREE.CanvasTexture(canvas);
@@ -236,6 +248,7 @@ export class InteractiveParticlesEngine {
     size.value = 2.15;
     random.value = 1.35;
     depth.value = 3.5;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.to(random, {
       value: 2.25,
       duration: 2.8,
@@ -294,7 +307,7 @@ export class InteractiveParticlesEngine {
     const viewW = this.container?.clientWidth ?? w;
     const fovWidth = this.fovHeight * (viewW / h);
     const containScale = Math.min(fovWidth / this.width, this.fovHeight / this.height) * 1.08;
-    this.particlesRoot.position.x = viewW * 0.18;
+    this.particlesRoot.position.x = viewW >= 768 ? fovWidth * 0.2 : 0;
     this.particlesRoot.position.y = -this.fovHeight * 0.04;
     this.mesh.scale.set(containScale, containScale, 1);
     this.hitArea.scale.set(containScale, containScale, 1);
@@ -302,6 +315,8 @@ export class InteractiveParticlesEngine {
 
   private disposePoints() {
     if (this.mesh) {
+      const uniforms = (this.mesh.material as THREE.RawShaderMaterial).uniforms;
+      for (const uniform of Object.values(uniforms)) gsap.killTweensOf(uniform);
       this.particlesRoot.remove(this.mesh);
       this.mesh.geometry.dispose();
       (this.mesh.material as THREE.Material).dispose();

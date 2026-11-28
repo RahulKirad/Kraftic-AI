@@ -30,3 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 - Treat particles.js registry entries as `{ pJS }` and cancel their animation frames before detaching canvases; this keeps resize and navigation from breaking subsequent backgrounds.
+- The capabilities section dynamically imports the adapted interactive-particles WebGL engine after mounting; keeping browser graphics out of SSR also permits scoped resize and disposal handling.

@@ -1,5 +1,5 @@
 /** GLSL for Codrops interactive-particles (snoise replaced with procedural noise). */
-export const particleVertexShader = /* glsl */ `#version 300 es
+export const particleVertexShader = /* glsl */ `
 precision highp float;
 
 in vec3 position;
@@ -60,7 +60,7 @@ void main() {
 }
 `;
 
-export const particleFragmentShader = /* glsl */ `#version 300 es
+export const particleFragmentShader = /* glsl */ `
 precision highp float;
 
 uniform sampler2D uTexture;

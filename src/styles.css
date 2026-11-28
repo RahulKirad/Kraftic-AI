@@ -4463,6 +4463,7 @@ html:not(.dark) .hero-banner-subtext {
   bottom: clamp(3.25rem, 10vw, 5.5rem);
 }
 .interactive-particles-section {
+  --particle-tint: #62e8ff;
   isolation: isolate;
   background: var(--background);
   border-bottom: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
@@ -4470,16 +4471,17 @@ html:not(.dark) .hero-banner-subtext {
 .interactive-particles-section__bg {
   position: absolute;
   inset: 0;
+  height: min(100%, 56rem);
   z-index: 0;
   pointer-events: none;
-  opacity: 1;
+  opacity: 0.48;
   -webkit-mask-image: none;
   mask-image: none;
   transition: opacity 0.4s ease;
 }
 .interactive-particles-section:hover .interactive-particles-section__bg,
 .interactive-particles-section:focus-within .interactive-particles-section__bg {
-  opacity: 1;
+  opacity: 0.6;
 }
 .interactive-particles-section__bg canvas {
   display: block;
