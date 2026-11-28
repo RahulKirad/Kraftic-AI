@@ -1,10 +1,13 @@
-import type { getHeroParticlesConfig } from "@/lib/hero-particles-config";
+import type { getCapabilitiesSectionParticlesConfig, getHeroParticlesConfig } from "@/lib/hero-particles-config";
 
-type ParticlesConfig = ReturnType<typeof getHeroParticlesConfig>;
+type ParticlesConfig = ReturnType<typeof getHeroParticlesConfig> | ReturnType<typeof getCapabilitiesSectionParticlesConfig>;
 
 export type ParticlesInstance = {
-  fn: { vendors: { destroypJS: () => void } };
-  canvas: { el: HTMLCanvasElement };
+  pJS: {
+    fn: { drawAnimFrame?: number };
+    tmp: { checkAnimFrame?: number };
+    canvas: { el: HTMLCanvasElement };
+  };
 };
 
 declare global {
@@ -43,14 +46,22 @@ export function loadParticlesScript(): Promise<void> {
 export function destroyParticlesInstance(containerId: string) {
   if (typeof window === "undefined") return;
 
-  const root = document.getElementById(containerId);
-  root?.querySelector(".particles-js-canvas-el")?.remove();
-
   ensureParticlesRegistry();
-  const index = window.pJSDom!.findIndex((p) => p.canvas.el.parentElement?.id === containerId);
-  if (index >= 0) {
-    window.pJSDom!.splice(index, 1);
+  const registry = window.pJSDom;
+  if (!registry) return;
+  for (let index = registry.length - 1; index >= 0; index -= 1) {
+    const instance = registry[index]?.pJS;
+    if (!instance || instance.canvas.el.parentElement?.id !== containerId) continue;
+    if (instance.fn.drawAnimFrame !== undefined) {
+      window.cancelAnimationFrame(instance.fn.drawAnimFrame);
+    }
+    if (instance.tmp.checkAnimFrame !== undefined) {
+      window.cancelAnimationFrame(instance.tmp.checkAnimFrame);
+    }
+    instance.canvas.el.remove();
+    registry.splice(index, 1);
   }
+  document.getElementById(containerId)?.querySelector(".particles-js-canvas-el")?.remove();
 }
 
 export function initHeroParticles(containerId: string, config: ParticlesConfig) {

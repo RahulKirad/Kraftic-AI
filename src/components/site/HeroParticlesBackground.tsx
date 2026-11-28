@@ -19,7 +19,7 @@ export function HeroParticlesBackground({
   getConfig = getHeroParticlesConfig,
 }: HeroParticlesBackgroundProps = {}) {
   const reactId = useId();
-  const containerId = `${idPrefix}-${reactId.replace(/:/g, "")}`;
+  const containerId = `${idPrefix}-${reactId.replace(/[^a-zA-Z0-9_-]/g, "")}`;
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -68,7 +68,7 @@ export function HeroParticlesBackground({
       themeObserver.disconnect();
       destroyParticlesInstance(containerId);
     };
-  }, [containerId]);
+  }, [containerId, getConfig]);
 
   return <div id={containerId} className={cn("av-hero__particles", className)} aria-hidden />;
 }

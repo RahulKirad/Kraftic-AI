@@ -4472,14 +4472,14 @@ html:not(.dark) .hero-banner-subtext {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  opacity: 0.7;
+  opacity: 1;
   -webkit-mask-image: none;
   mask-image: none;
   transition: opacity 0.4s ease;
 }
 .interactive-particles-section:hover .interactive-particles-section__bg,
 .interactive-particles-section:focus-within .interactive-particles-section__bg {
-  opacity: 0.95;
+  opacity: 1;
 }
 .interactive-particles-section__bg canvas {
   display: block;
@@ -4498,36 +4498,18 @@ html:not(.dark) .hero-banner-subtext {
   background:
     linear-gradient(
       90deg,
-      color-mix(in oklab, var(--background) 94%, transparent) 0%,
-      color-mix(in oklab, var(--background) 72%, transparent) 28%,
-      color-mix(in oklab, var(--background) 58%, transparent) 52%,
-      color-mix(in oklab, var(--background) 55%, transparent) 78%,
-      color-mix(in oklab, var(--background) 90%, transparent) 100%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--background) 88%, transparent) 0%,
-      color-mix(in oklab, var(--background) 62%, transparent) 40%,
-      color-mix(in oklab, var(--background) 62%, transparent) 72%,
-      color-mix(in oklab, var(--background) 88%, transparent) 100%
+      color-mix(in oklab, var(--background) 32%, transparent),
+      color-mix(in oklab, var(--background) 8%, transparent) 65%,
+      color-mix(in oklab, var(--background) 20%, transparent)
     );
 }
 html:not(.dark) .interactive-particles-section__veil {
   background:
     linear-gradient(
       90deg,
-      color-mix(in oklab, var(--background) 96%, transparent) 0%,
-      color-mix(in oklab, var(--background) 76%, transparent) 30%,
-      color-mix(in oklab, var(--background) 62%, transparent) 54%,
-      color-mix(in oklab, var(--background) 70%, transparent) 80%,
-      color-mix(in oklab, var(--background) 94%, transparent) 100%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--background) 92%, transparent) 0%,
-      color-mix(in oklab, var(--background) 68%, transparent) 45%,
-      color-mix(in oklab, var(--background) 68%, transparent) 75%,
-      color-mix(in oklab, var(--background) 92%, transparent) 100%
+      color-mix(in oklab, var(--background) 32%, transparent),
+      color-mix(in oklab, var(--background) 8%, transparent) 65%,
+      color-mix(in oklab, var(--background) 20%, transparent)
     );
 }
 .interactive-particles-section__content {
