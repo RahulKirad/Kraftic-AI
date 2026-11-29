@@ -52,39 +52,51 @@ function ServiceDetailPage() {
           </div>
         </div>
 
-        {/* Detailed capability group cards */}
-        <div className="mt-6 space-y-5 sm:mt-8 sm:space-y-6">
+        {/* Detailed capability group cards — 2 side by side when multiple practice areas exist */}
+        <div
+          className={
+            service.groups.length > 1
+              ? "mt-6 grid grid-cols-1 gap-4 sm:mt-8 md:grid-cols-2 lg:gap-6"
+              : "mt-6 space-y-5 sm:mt-8"
+          }
+        >
           {service.groups.map((g, i) => {
             const GroupIcon = getGroupIcon(g.name, service.slug);
             return (
-              <Reveal key={g.name} delay={i * 45} className="frost-card p-5 sm:p-7 lg:p-9">
-                <div className="flex items-start gap-3 sm:gap-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 text-accent sm:h-12 sm:w-12 sm:rounded-2xl">
-                    <GroupIcon className="h-5 w-5 sm:h-6 sm:w-6" strokeWidth={1.75} />
+              <Reveal key={g.name} delay={i * 45} className="frost-card flex h-full flex-col p-4 sm:p-6 lg:p-7">
+                <div className="flex items-start gap-3 sm:gap-3.5">
+                  <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 text-accent sm:h-11 sm:w-11 sm:rounded-2xl">
+                    <GroupIcon className="h-4.5 w-4.5 sm:h-5 sm:w-5" strokeWidth={1.75} />
                   </div>
                   <div className="min-w-0">
-                    <p className="label-mono text-[0.6rem] text-accent sm:text-[0.68rem]">
+                    <p className="label-mono text-[0.58rem] text-accent sm:text-[0.65rem]">
                       0{i + 1} · Practice Area
                     </p>
-                    <h2 className="font-display mt-1 text-base text-foreground uppercase sm:text-xl lg:text-2xl">
+                    <h2 className="font-display mt-1 text-sm text-foreground uppercase sm:text-lg lg:text-xl">
                       {g.name}
                     </h2>
                     {g.text && (
-                      <p className="mt-2 max-w-3xl text-xs leading-relaxed text-muted-foreground sm:text-sm lg:text-base">
+                      <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground sm:text-sm">
                         {g.text}
                       </p>
                     )}
                   </div>
                 </div>
 
-                <ul className="mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                <ul
+                  className={
+                    service.groups.length > 1
+                      ? "mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2"
+                      : "mt-5 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3"
+                  }
+                >
                   {g.items.map((item) => (
                     <li
                       key={item}
-                      className="flex items-center gap-2.5 rounded-xl border border-border/60 bg-background/45 px-3 py-2 text-xs text-foreground/90 transition-colors hover:border-accent/45 sm:px-3.5 sm:py-2.5 sm:text-sm"
+                      className="flex items-center gap-2 rounded-xl border border-border/60 bg-background/45 px-2.5 py-2 text-xs text-foreground/90 transition-colors hover:border-accent/45 sm:px-3 sm:py-2"
                     >
-                      <CheckCircle2 className="h-4 w-4 shrink-0 text-accent" />
-                      <span>{item}</span>
+                      <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-accent" />
+                      <span className="leading-snug">{item}</span>
                     </li>
                   ))}
                 </ul>
