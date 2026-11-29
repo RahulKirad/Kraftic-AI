@@ -39,7 +39,7 @@ const heroSlides: HeroSlide[] = [
       { value: "24/7", label: "Production-ready ops" },
     ],
     primaryCta: { to: "/contact", label: "Start a Project" },
-    secondaryCta: { to: "/technology", label: "Explore Stack" },
+    secondaryCta: { to: "/portfolio", label: "Explore Work" },
     signal: "model.train() → deploy.k8s() → monitor.otlp() · Ship intelligence, not prototypes.",
   },
   {
@@ -70,8 +70,11 @@ const SWIPE_THRESHOLD_PX = 48;
 export function HomeFrostHero() {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(true);
   const slide = heroSlides[index]!;
   const BadgeIcon = slide.badgeIcon;
+  const sectionRef = useRef<HTMLElement>(null);
+  const videoRefs = useRef<Array<HTMLVideoElement | null>>([]);
   const swipeStart = useRef<{ x: number; y: number; pointerId?: number } | null>(null);
   const resumeTimer = useRef<number | null>(null);
 
@@ -135,12 +138,34 @@ export function HomeFrostHero() {
   }, []);
 
   useEffect(() => {
-    if (paused) return;
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setInView(Boolean(entry?.isIntersecting)),
+      { threshold: 0.05 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    videoRefs.current.forEach((video, i) => {
+      if (!video) return;
+      if (inView && i === index) {
+        void video.play().catch(() => {});
+      } else {
+        video.pause();
+      }
+    });
+  }, [index, inView]);
+
+  useEffect(() => {
+    if (paused || !inView) return;
     const id = window.setInterval(() => {
       setIndex((current) => (current + 1) % heroSlides.length);
     }, SLIDE_MS);
     return () => window.clearInterval(id);
-  }, [paused]);
+  }, [paused, inView]);
 
   useEffect(
     () => () => {
@@ -151,6 +176,7 @@ export function HomeFrostHero() {
 
   return (
     <section
+      ref={sectionRef}
       className="frost-hero frost-hero--swipe"
       aria-roledescription="carousel"
       aria-label="Hero highlights"
@@ -166,7 +192,10 @@ export function HomeFrostHero() {
         {heroSlides.map((s, i) => (
           <video
             key={s.id}
-            autoPlay
+            ref={(el) => {
+              videoRefs.current[i] = el;
+            }}
+            autoPlay={i === 0}
             loop
             muted
             playsInline

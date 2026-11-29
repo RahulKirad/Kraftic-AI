@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="72%">
+      <stop offset="0%" stop-color="#0d2f4a"/>
+      <stop offset="55%" stop-color="#061526"/>
+      <stop offset="100%" stop-color="#050b13"/>
+    </radialGradient>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#3b82f6"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0.06"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#22d3ee" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#dots)"/>
+  <circle cx="300" cy="290" r="190" fill="#22d3ee" fill-opacity="0.14" filter="url(#soft)"/>
+  
+  <g filter="url(#glow)">
+    <polygon points="350.2,251.0 350.2,309.0 300.0,338.0 249.8,309.0 249.8,251.0 300.0,222.0" fill="url(#glass)" stroke="#22d3ee" stroke-width="1.8"/><polygon points="239.8,199.0 239.8,245.0 200.0,268.0 160.2,245.0 160.2,199.0 200.0,176.0" fill="url(#glass)" stroke="#22d3ee" stroke-width="1.8"/><polygon points="439.8,199.0 439.8,245.0 400.0,268.0 360.2,245.0 360.2,199.0 400.0,176.0" fill="url(#glass)" stroke="#22d3ee" stroke-width="1.8"/><polygon points="239.8,315.0 239.8,361.0 200.0,384.0 160.2,361.0 160.2,315.0 200.0,292.0" fill="url(#glass)" stroke="#22d3ee" stroke-width="1.8"/><polygon points="439.8,315.0 439.8,361.0 400.0,384.0 360.2,361.0 360.2,315.0 400.0,292.0" fill="url(#glass)" stroke="#22d3ee" stroke-width="1.8"/><polygon points="336.4,143.0 336.4,185.0 300.0,206.0 263.6,185.0 263.6,143.0 300.0,122.0" fill="url(#glass)" stroke="#22d3ee" stroke-width="1.8"/><polygon points="336.4,375.0 336.4,417.0 300.0,438.0 263.6,417.0 263.6,375.0 300.0,354.0" fill="url(#glass)" stroke="#22d3ee" stroke-width="1.8"/>
+    <circle cx="300" cy="280" r="16" fill="#22d3ee"/>
+    <line x1="300" y1="280" x2="200" y2="222" stroke="#67e8f9" stroke-opacity="0.55" stroke-width="1.5"/><circle cx="200" cy="222" r="6" fill="#67e8f9"/><line x1="300" y1="280" x2="400" y2="222" stroke="#67e8f9" stroke-opacity="0.55" stroke-width="1.5"/><circle cx="400" cy="222" r="6" fill="#67e8f9"/><line x1="300" y1="280" x2="200" y2="338" stroke="#67e8f9" stroke-opacity="0.55" stroke-width="1.5"/><circle cx="200" cy="338" r="6" fill="#67e8f9"/><line x1="300" y1="280" x2="400" y2="338" stroke="#67e8f9" stroke-opacity="0.55" stroke-width="1.5"/><circle cx="400" cy="338" r="6" fill="#67e8f9"/><line x1="300" y1="280" x2="300" y2="164" stroke="#67e8f9" stroke-opacity="0.55" stroke-width="1.5"/><circle cx="300" cy="164" r="6" fill="#67e8f9"/><line x1="300" y1="280" x2="300" y2="396" stroke="#67e8f9" stroke-opacity="0.55" stroke-width="1.5"/><circle cx="300" cy="396" r="6" fill="#67e8f9"/>
+  </g>
+
+</svg>

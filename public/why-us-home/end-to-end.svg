@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="72%">
+      <stop offset="0%" stop-color="#0f334a"/>
+      <stop offset="55%" stop-color="#081726"/>
+      <stop offset="100%" stop-color="#050b13"/>
+    </radialGradient>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4cc9ec"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4cc9ec" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#2563eb" stop-opacity="0.06"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#4cc9ec" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#dots)"/>
+  <circle cx="300" cy="290" r="190" fill="#4cc9ec" fill-opacity="0.14" filter="url(#soft)"/>
+  
+  <ellipse cx="300" cy="300" rx="205" ry="96" stroke="url(#g1)" stroke-width="2" stroke-opacity="0.45" transform="rotate(-18 300 300)"/>
+  <ellipse cx="300" cy="300" rx="150" ry="70" stroke="#4cc9ec" stroke-width="1.5" stroke-dasharray="6 8" stroke-opacity="0.65" transform="rotate(22 300 300)"/>
+  <path d="M120 355 C200 180, 400 420, 485 235" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" filter="url(#glow)"/>
+  <g filter="url(#glow)">
+    <polygon points="300,195 365,245 365,335 300,385 235,335 235,245" fill="url(#glass)" stroke="#4cc9ec" stroke-width="2"/>
+    <polygon points="300,235 335,265 335,315 300,345 265,315 265,265" fill="#4cc9ec" fill-opacity="0.18" stroke="#93e7ff" stroke-width="1.5"/>
+    <circle cx="120" cy="355" r="14" fill="#061220" stroke="#4cc9ec" stroke-width="3"/>
+    <circle cx="242" cy="285" r="10" fill="#4cc9ec"/>
+    <circle cx="362" cy="312" r="10" fill="#38bdf8"/>
+    <circle cx="485" cy="235" r="16" fill="#4cc9ec"/>
+  </g>
+
+</svg>

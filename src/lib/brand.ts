@@ -10,7 +10,7 @@ export const HERO_BANNER_VIDEO_SRC = "/hero-holographic-banner.mp4";
 export const HERO_BRAIN_VIDEO_SRC = "/hero-brain-banner.mp4";
 export const HERO_FIGURE_SRC = "/hero-figure.png";
 export const HERO_FLOAT_AVATAR_SRC = "/hero-float-avatar.png";
-export const PAGE_HERO_BG_SRC = "/page-hero-neon-city.png";
+export const PAGE_HERO_BG_SRC = "/page-hero-bg.mp4";
 export const INTERACTIVE_PARTICLES_PROFILE_SRC = "/interactive-particles/holographic-profile.png";
 export const INTERACTIVE_PARTICLES_PORTRAIT_SRC = "/interactive-particles/cyborg-portrait.png";
 

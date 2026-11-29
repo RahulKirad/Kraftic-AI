@@ -10,7 +10,6 @@ const exploreLinks = [
   ["/about", "About Us"],
   ["/services", "Services"],
   ["/portfolio", "Our Work"],
-  ["/technology", "Technology"],
   ["/contact", "Contact"],
 ] as const;
 
@@ -78,8 +77,17 @@ export function Footer() {
         <div>
           <p className={colLabel}>Connect</p>
           <ul className={colList}>
-            <li>hello@kraftic-ai.com</li>
-            <li>Germany · Remote worldwide</li>
+            <li>
+              <a href="mailto:rahulkirad2@gmail.com" className="transition-colors hover:text-foreground">
+                rahulkirad2@gmail.com
+              </a>
+            </li>
+            <li>
+              <a href="tel:+919028560335" className="transition-colors hover:text-foreground">
+                9028560335
+              </a>
+            </li>
+            <li>Ganga Millennia, near The Bishop&apos;s School, Kad Nagar, Undri, Pune, Maharashtra 411060, India</li>
             <li>LinkedIn</li>
             <li>GitHub</li>
           </ul>

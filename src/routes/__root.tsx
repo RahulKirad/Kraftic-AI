@@ -16,6 +16,7 @@ import { AmbientMesh } from "@/components/site/AmbientMesh";
 import { Header } from "@/components/site/Header";
 import { SideRail } from "@/components/site/SideRail";
 import { Footer } from "@/components/site/Footer";
+import { AiChatbot } from "@/components/site/AiChatbot";
 import { ThemeProvider } from "@/lib/theme";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -149,6 +150,7 @@ function RootComponent() {
           </main>
           <Footer />
         </div>
+        <AiChatbot />
         <Toaster />
       </ThemeProvider>
     </QueryClientProvider>

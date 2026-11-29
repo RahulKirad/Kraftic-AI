@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Briefcase, Cpu, Layers, SlidersHorizontal, Terminal } from "lucide-react";
+import { Briefcase, Cpu, Layers, SlidersHorizontal } from "lucide-react";
 import { KMarkHomeLink } from "@/components/site/KMarkHomeLink";
 import { cn } from "@/lib/utils";
 
@@ -7,7 +7,6 @@ const railItems = [
   { to: "/", label: "Overview", icon: Cpu, exact: true },
   { to: "/services", label: "Services", icon: Layers, exact: false },
   { to: "/portfolio", label: "Projects", icon: Briefcase, exact: false },
-  { to: "/technology", label: "Technology", icon: Terminal, exact: false },
 ] as const;
 
 export function BrandEmblem({ className }: { className?: string }) {

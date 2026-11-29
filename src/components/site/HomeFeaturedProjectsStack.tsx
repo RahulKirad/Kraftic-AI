@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { SiteContainer } from "@/components/site/SiteContainer";
@@ -7,8 +7,26 @@ import { cn } from "@/lib/utils";
 
 export function HomeFeaturedProjectsStack() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [loadPreview, setLoadPreview] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const count = projects.length;
   const active = projects[activeIndex] ?? projects[0];
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setLoadPreview(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "350px 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const goNext = useCallback(() => setActiveIndex((prev) => (prev + 1) % count), [count]);
   const goPrev = useCallback(() => setActiveIndex((prev) => (prev - 1 + count) % count), [count]);
@@ -16,7 +34,7 @@ export function HomeFeaturedProjectsStack() {
   if (!active) return null;
 
   return (
-    <section className="featured-projects relative border-y border-border/60 bg-surface/35 py-12 sm:py-16 lg:py-28">
+    <section ref={sectionRef} className="featured-projects relative border-y border-border/60 bg-surface/35 py-12 sm:py-16 lg:py-28">
       <SiteContainer className="max-w-6xl">
         <div className="flex flex-wrap items-end justify-between gap-3 lg:gap-6">
           <div>
@@ -86,14 +104,16 @@ export function HomeFeaturedProjectsStack() {
 
           <div className="min-w-0">
             <div className="frost-preview-bezel">
-              <iframe
-                key={active.slug}
-                src={active.url}
-                title={`${active.name} live preview`}
-                className="frost-preview-iframe"
-                loading="lazy"
-                tabIndex={-1}
-              />
+              {loadPreview && (
+                <iframe
+                  key={active.slug}
+                  src={active.url}
+                  title={`${active.name} live preview`}
+                  className="frost-preview-iframe"
+                  loading="lazy"
+                  tabIndex={-1}
+                />
+              )}
             </div>
             <div className="mt-2 flex items-center justify-between gap-1 lg:mt-4">
               <span className="label-mono min-w-0 truncate text-[0.55rem] text-muted-foreground lg:text-[0.7rem]">

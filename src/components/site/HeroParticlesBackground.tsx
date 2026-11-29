@@ -34,6 +34,9 @@ export function HeroParticlesBackground({
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let cancelled = false;
+    let started = false;
+    let resizeTimer: number | undefined;
+    let themeObserver: MutationObserver | undefined;
 
     const boot = () => {
       if (cancelled || !document.getElementById(containerId)) return;
@@ -45,13 +48,6 @@ export function HeroParticlesBackground({
       }
     };
 
-    void loadParticlesScript()
-      .then(boot)
-      .catch(() => {
-        /* decorative layer — fail silently */
-      });
-
-    let resizeTimer: number | undefined;
     const onResize = () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
@@ -59,21 +55,44 @@ export function HeroParticlesBackground({
       }, 200);
     };
 
-    const themeObserver = new MutationObserver(() => {
-      window.requestAnimationFrame(boot);
-    });
-    themeObserver.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class", "data-theme"],
-    });
+    const startParticles = () => {
+      if (started || cancelled) return;
+      started = true;
+      void loadParticlesScript()
+        .then(boot)
+        .catch(() => {
+          /* decorative layer — fail silently */
+        });
 
-    window.addEventListener("resize", onResize);
+      themeObserver = new MutationObserver(() => {
+        window.requestAnimationFrame(boot);
+      });
+      themeObserver.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ["class", "data-theme"],
+      });
+      window.addEventListener("resize", onResize);
+    };
+
+    const host = document.getElementById(containerId);
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          startParticles();
+          io.disconnect();
+        }
+      },
+      { rootMargin: "250px 0px" },
+    );
+    if (host) io.observe(host);
+    else startParticles();
 
     return () => {
       cancelled = true;
+      io.disconnect();
       window.clearTimeout(resizeTimer);
       window.removeEventListener("resize", onResize);
-      themeObserver.disconnect();
+      themeObserver?.disconnect();
       destroyParticlesInstance(containerId);
     };
   }, [containerId, getConfig]);

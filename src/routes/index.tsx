@@ -7,7 +7,8 @@ import { Reveal, SectionHead } from "@/components/site/Reveal";
 import { HomeFeaturedProjectsStack } from "@/components/site/HomeFeaturedProjectsStack";
 import { SiteContainer } from "@/components/site/SiteContainer";
 import { DeliveryProcess } from "@/components/site/DeliveryProcess";
-import { whatWeDo, whyUs, industries } from "@/lib/content";
+import { WhyUsCoverflowSlider } from "@/components/site/WhyUsCoverflowSlider";
+import { whatWeDo, industries } from "@/lib/content";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -91,17 +92,9 @@ function Home() {
 
       <HomeFeaturedProjectsStack />
 
-      <SiteContainer as="section" className="py-12 sm:py-16 lg:py-28">
-        <SectionHead modest label="Why KRAFTIC-AI" italic="One Partner." title="Full-Stack Precision." />
-        <div className="mt-6 grid gap-2.5 sm:gap-3 md:grid-cols-2 lg:mt-12 lg:grid-cols-3 lg:gap-4">
-          {whyUs.map(([title, desc], i) => (
-            <Reveal key={title} delay={i * 50} className="frost-card p-4 sm:p-5 lg:p-7">
-              <p className="label-mono text-[0.62rem] text-accent lg:text-[0.7rem]">0{i + 1}</p>
-              <h3 className="font-display mt-2 text-sm text-foreground uppercase sm:text-base lg:mt-4 lg:text-lg">{title}</h3>
-              <p className="mt-1.5 text-xs leading-snug text-muted-foreground sm:text-sm lg:mt-2.5 lg:leading-relaxed">{desc}</p>
-            </Reveal>
-          ))}
-        </div>
+      <SiteContainer as="section" className="max-w-7xl py-12 sm:py-16 lg:py-28">
+        <SectionHead center modest label="Why KRAFTIC-AI" italic="One Partner." title="Full-Stack Precision." />
+        <WhyUsCoverflowSlider />
       </SiteContainer>
 
       <SiteContainer as="section" className="border-t border-border/60 py-12 sm:py-16 lg:py-28">

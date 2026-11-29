@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800" fill="none">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="35%" r="72%">
+      <stop offset="0%" stop-color="#1c2454"/>
+      <stop offset="55%" stop-color="#091226"/>
+      <stop offset="100%" stop-color="#050b13"/>
+    </radialGradient>
+    <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.06"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="10" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#60a5fa" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <rect width="600" height="800" fill="url(#dots)"/>
+  <circle cx="300" cy="290" r="190" fill="#60a5fa" fill-opacity="0.14" filter="url(#soft)"/>
+  
+  <g filter="url(#glow)">
+    
+  <polygon points="300,208 388,234 300,260 212,234" fill="#4cc9ec" fill-opacity="0.34" stroke="#7dd3fc" stroke-width="1.5"/>
+  <polygon points="212,234 300,260 300,334 212,308" fill="#1e3a8a" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.5"/>
+  <polygon points="388,234 300,260 300,334 388,308" fill="#0c2640" fill-opacity="0.7" stroke="#6366f1" stroke-width="1.5"/>
+
+    
+  <polygon points="205,288 277,309 205,330 133,309" fill="#4cc9ec" fill-opacity="0.24" stroke="#7dd3fc" stroke-width="1.5"/>
+  <polygon points="133,309 205,330 205,392 133,371" fill="#1e3a8a" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.5"/>
+  <polygon points="277,309 205,330 205,392 277,371" fill="#0c2640" fill-opacity="0.7" stroke="#6366f1" stroke-width="1.5"/>
+
+    
+  <polygon points="395,288 467,309 395,330 323,309" fill="#4cc9ec" fill-opacity="0.24" stroke="#7dd3fc" stroke-width="1.5"/>
+  <polygon points="323,309 395,330 395,392 323,371" fill="#1e3a8a" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.5"/>
+  <polygon points="467,309 395,330 395,392 467,371" fill="#0c2640" fill-opacity="0.7" stroke="#6366f1" stroke-width="1.5"/>
+
+    
+  <polygon points="300,337 384,361 300,385 216,361" fill="#4cc9ec" fill-opacity="0.38" stroke="#7dd3fc" stroke-width="1.5"/>
+  <polygon points="216,361 300,385 300,453 216,429" fill="#1e3a8a" fill-opacity="0.45" stroke="#38bdf8" stroke-width="1.5"/>
+  <polygon points="384,361 300,385 300,453 384,429" fill="#0c2640" fill-opacity="0.7" stroke="#6366f1" stroke-width="1.5"/>
+
+  </g>
+  <line x1="300" y1="150" x2="300" y2="205" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="4 5"/>
+  <circle cx="300" cy="145" r="7" fill="#7dd3fc" filter="url(#glow)"/>
+
+</svg>

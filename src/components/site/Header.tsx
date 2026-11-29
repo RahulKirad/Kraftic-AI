@@ -9,7 +9,6 @@ import { cn } from "@/lib/utils";
 const topNavLinks = [
   { to: "/services", label: "Services" },
   { to: "/portfolio", label: "Projects" },
-  { to: "/technology", label: "Technology" },
   { to: "/about", label: "About" },
 ] as const;
 
