@@ -1,5 +1,14 @@
 import { createServerFn } from "@tanstack/react-start";
-import { faqs, industries, process as deliveryProcess, projects, services, stack, values, whyUs } from "@/lib/content";
+import {
+  faqs,
+  industries,
+  process as deliveryProcess,
+  projects,
+  services,
+  stack,
+  values,
+  whyUs,
+} from "@/lib/content";
 
 export type ChatRole = "user" | "model";
 
@@ -22,20 +31,76 @@ export type ChatMessage = {
 };
 
 export const APP_ROUTES = [
-  { to: "/", label: "Home", desc: "Landing page, overview, featured projects, and 7-step delivery process" },
-  { to: "/services", label: "All Services", desc: "Interactive overview of all 6 KRAFTIC-AI service practices" },
-  { to: "/services/ai-development", label: "AI Solutions", desc: "Generative AI, chatbots, RAG, AI automation, local LLMs" },
-  { to: "/services/software-development", label: "Software Engineering", desc: "Full-stack web, MERN, enterprise apps, APIs, databases" },
-  { to: "/services/saas-development", label: "SaaS Platforms", desc: "Subscription platforms, multi-user systems, business dashboards" },
-  { to: "/services/ui-ux-design", label: "UI/UX Design", desc: "User research, wireframes, prototypes, design systems" },
-  { to: "/services/ecommerce-development", label: "E-commerce", desc: "B2B/B2C marketplaces, catalogues, inventory, checkout" },
-  { to: "/services/cloud-deployment", label: "Cloud & Deployment", desc: "VPS/cloud servers, Linux, SSL, DNS, monitoring" },
-  { to: "/portfolio", label: "Our Work", desc: "Interactive project showcase with live website previews" },
-  { to: "/portfolio/flux-corporation", label: "Flux Corporation", desc: "Corporate website & digital experience case study" },
-  { to: "/portfolio/cottonunique", label: "Cottonunique", desc: "Sustainable e-commerce & product platform case study" },
-  { to: "/portfolio/kalkata-jewels", label: "Kalkata Jewels", desc: "B2B jewellery sourcing platform case study" },
-  { to: "/about", label: "About KRAFTIC-AI", desc: "Company mission, engineering values, and approach" },
-  { to: "/contact", label: "Start a Project", desc: "Contact form and email to start a project or request a quote" },
+  {
+    to: "/",
+    label: "Home",
+    desc: "Landing page, overview, featured projects, and 7-step delivery process",
+  },
+  {
+    to: "/services",
+    label: "All Services",
+    desc: "Interactive overview of all 6 KRAFTIC-AI service practices",
+  },
+  {
+    to: "/services/ai-development",
+    label: "AI Solutions",
+    desc: "Generative AI, chatbots, RAG, AI automation, local LLMs",
+  },
+  {
+    to: "/services/software-development",
+    label: "Software Engineering",
+    desc: "Full-stack web, MERN, enterprise apps, APIs, databases",
+  },
+  {
+    to: "/services/saas-development",
+    label: "SaaS Platforms",
+    desc: "Subscription platforms, multi-user systems, business dashboards",
+  },
+  {
+    to: "/services/ui-ux-design",
+    label: "UI/UX Design",
+    desc: "User research, wireframes, prototypes, design systems",
+  },
+  {
+    to: "/services/ecommerce-development",
+    label: "E-commerce",
+    desc: "B2B/B2C marketplaces, catalogues, inventory, checkout",
+  },
+  {
+    to: "/services/cloud-deployment",
+    label: "Cloud & Deployment",
+    desc: "VPS/cloud servers, Linux, SSL, DNS, monitoring",
+  },
+  {
+    to: "/portfolio",
+    label: "Our Work",
+    desc: "Interactive project showcase with live website previews",
+  },
+  {
+    to: "/portfolio/flux-corporation",
+    label: "Flux Corporation",
+    desc: "Corporate website & digital experience case study",
+  },
+  {
+    to: "/portfolio/cottonunique",
+    label: "Cottonunique",
+    desc: "Sustainable e-commerce & product platform case study",
+  },
+  {
+    to: "/portfolio/kalkata-jewels",
+    label: "Kalkata Jewels",
+    desc: "B2B jewellery sourcing platform case study",
+  },
+  {
+    to: "/about",
+    label: "About KRAFTIC-AI",
+    desc: "Company mission, engineering values, and approach",
+  },
+  {
+    to: "/contact",
+    label: "Start a Project",
+    desc: "Contact form and email to start a project or request a quote",
+  },
 ] as const;
 
 export type AppRoute = (typeof APP_ROUTES)[number]["to"];
@@ -58,7 +123,9 @@ function buildSystemInstruction(): string {
     .map(
       (s) =>
         `- ${s.title} (${s.short}, route: /services/${s.slug}): ${s.intro} Practice areas: ${s.groups
-          .map((g) => `${g.name}${g.text ? ` — ${g.text}` : ""} [Deliverables: ${g.items.join(", ")}]`)
+          .map(
+            (g) => `${g.name}${g.text ? ` — ${g.text}` : ""} [Deliverables: ${g.items.join(", ")}]`,
+          )
           .join(" | ")}.`,
     )
     .join("\n");
@@ -145,7 +212,10 @@ function sanitizeActions(raw: unknown): NavAction[] {
     const routeMeta = APP_ROUTES.find((r) => r.to === to);
     valid.push({
       to: to as AppRoute,
-      label: typeof label === "string" && label.trim() ? label.trim().slice(0, 32) : (routeMeta?.label ?? "Explore"),
+      label:
+        typeof label === "string" && label.trim()
+          ? label.trim().slice(0, 32)
+          : (routeMeta?.label ?? "Explore"),
     });
     if (valid.length >= 3) break;
   }
@@ -170,14 +240,23 @@ function sanitizePoints(raw: unknown): ChatPoint[] {
   return valid;
 }
 
-function parseStructuredReply(rawText: string): { text: string; points: ChatPoint[]; actions: NavAction[] } {
+function parseStructuredReply(rawText: string): {
+  text: string;
+  points: ChatPoint[];
+  actions: NavAction[];
+} {
   const cleaned = rawText
     .trim()
     .replace(/^```(?:json)?\s*/i, "")
     .replace(/\s*```$/, "");
 
   try {
-    const parsed = JSON.parse(cleaned) as { summary?: unknown; reply?: unknown; points?: unknown; actions?: unknown };
+    const parsed = JSON.parse(cleaned) as {
+      summary?: unknown;
+      reply?: unknown;
+      points?: unknown;
+      actions?: unknown;
+    };
     const summary =
       typeof parsed.summary === "string" && parsed.summary.trim()
         ? parsed.summary.trim()
@@ -207,16 +286,35 @@ function parseStructuredReply(rawText: string): { text: string; points: ChatPoin
  * Built-in grounded KRAFTIC-AI responder used automatically if no LLM API key is configured
  * in the hosting environment, so the chatbot never shows a broken error screen.
  */
-function buildLocalKnowledgeReply(question: string): { text: string; points: ChatPoint[]; actions: NavAction[] } {
+function buildLocalKnowledgeReply(question: string): {
+  text: string;
+  points: ChatPoint[];
+  actions: NavAction[];
+} {
   const q = question.toLowerCase();
 
-  if (/(contact|email|phone|call|address|location|quote|hire|start a project|price|cost|pricing)/.test(q)) {
+  if (
+    /(contact|email|phone|call|address|location|quote|hire|start a project|price|cost|pricing)/.test(
+      q,
+    )
+  ) {
     return {
       text: "You can reach the KRAFTIC-AI team directly to discuss your project requirements, architecture, and timeline:",
       points: [
-        { title: "Email", detail: "Send your project brief to rahulkirad2@gmail.com for an architecture-first plan." },
-        { title: "Phone", detail: "Call us directly at 9028560335 to discuss your goals and scope." },
-        { title: "Office Address", detail: "Ganga Millennia, near The Bishop's School, Kad Nagar, Undri, Pune, Maharashtra 411060, India (serving clients remotely worldwide)." },
+        {
+          title: "Email",
+          detail:
+            "Send your project brief to rahulkirad2@gmail.com for an architecture-first plan.",
+        },
+        {
+          title: "Phone",
+          detail: "Call us directly at 9028560335 to discuss your goals and scope.",
+        },
+        {
+          title: "Office Address",
+          detail:
+            "Ganga Millennia, near The Bishop's School, Kad Nagar, Undri, Pune, Maharashtra 411060, India (serving clients remotely worldwide).",
+        },
       ],
       actions: [
         { label: "Start a Project", to: "/contact" },
@@ -270,7 +368,11 @@ function buildLocalKnowledgeReply(question: string): { text: string; points: Cha
     };
   }
 
-  if (/(service|offer|build|develop|software|saas|ui|ux|design|ecommerce|commerce|cloud|deploy|mern|stack)/.test(q)) {
+  if (
+    /(service|offer|build|develop|software|saas|ui|ux|design|ecommerce|commerce|cloud|deploy|mern|stack)/.test(
+      q,
+    )
+  ) {
     return {
       text: "KRAFTIC-AI delivers end-to-end engineering across 6 core service practices:",
       points: services.map((s) => ({
@@ -303,9 +405,20 @@ function buildLocalKnowledgeReply(question: string): { text: string; points: Cha
   return {
     text: "I can only help with questions about KRAFTIC-AI — our services, featured projects, delivery process, and how to work with us:",
     points: [
-      { title: "AI & Software Services", detail: "Explore Generative AI, RAG, chatbots, MERN full-stack engineering, SaaS, UI/UX, e-commerce, and cloud deployment." },
-      { title: "Featured Client Work", detail: "Inspect live website previews and case studies for Flux Corporation, Cottonunique, and Kalkata Jewels." },
-      { title: "Start a Project", detail: "Reach us at rahulkirad2@gmail.com or 9028560335 to plan your next build." },
+      {
+        title: "AI & Software Services",
+        detail:
+          "Explore Generative AI, RAG, chatbots, MERN full-stack engineering, SaaS, UI/UX, e-commerce, and cloud deployment.",
+      },
+      {
+        title: "Featured Client Work",
+        detail:
+          "Inspect live website previews and case studies for Flux Corporation, Cottonunique, and Kalkata Jewels.",
+      },
+      {
+        title: "Start a Project",
+        detail: "Reach us at rahulkirad2@gmail.com or 9028560335 to plan your next build.",
+      },
     ],
     actions: DEFAULT_ACTIONS,
   };
@@ -333,7 +446,9 @@ const geminiChatServerFn = createServerFn({ method: "POST" })
       return buildLocalKnowledgeReply(lastUserMessage);
     }
 
-    const baseUrl = (process.env["GOOGLE_GEMINI_BASE_URL"] ?? DEFAULT_GEMINI_BASE).trim().replace(/\/$/, "");
+    const baseUrl = (process.env["GOOGLE_GEMINI_BASE_URL"] ?? DEFAULT_GEMINI_BASE)
+      .trim()
+      .replace(/\/$/, "");
 
     const contents = data.history.map((msg) => {
       const serialized =
