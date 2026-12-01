@@ -1,3 +1,4 @@
+import { createServerFn } from "@tanstack/react-start";
 import { faqs, industries, process as deliveryProcess, projects, services, stack, values, whyUs } from "@/lib/content";
 
 export type ChatRole = "user" | "model";
@@ -129,11 +130,6 @@ function buildSystemInstruction(): string {
 
 const SYSTEM_INSTRUCTION = buildSystemInstruction();
 
-export function getGeminiApiKey(): string {
-  const key = import.meta.env["VITE_GEMINI_API_KEY"];
-  return typeof key === "string" ? key.trim() : "";
-}
-
 function sanitizeActions(raw: unknown): NavAction[] {
   if (!Array.isArray(raw)) return DEFAULT_ACTIONS.slice(0, 2);
 
@@ -207,100 +203,118 @@ function parseStructuredReply(rawText: string): { text: string; points: ChatPoin
   };
 }
 
+/**
+ * Server function that proxies Gemini chat requests on Netlify, Vercel, and local dev.
+ * Reads GEMINI_API_KEY (or VITE_GEMINI_API_KEY) purely on the server so the key is never
+ * shipped in client JS bundles or flagged by Netlify Secret Scanning.
+ */
+const geminiChatServerFn = createServerFn({ method: "POST" })
+  .inputValidator((data: { history: ChatMessage[] }) => data)
+  .handler(async ({ data }) => {
+    const apiKey = (
+      process.env["GEMINI_API_KEY"] ??
+      process.env["VITE_GEMINI_API_KEY"] ??
+      ""
+    ).trim();
+
+    if (!apiKey) {
+      throw new Error(
+        "Gemini API key is not configured on the server. Add GEMINI_API_KEY in your Netlify or Vercel Environment Variables and redeploy.",
+      );
+    }
+
+    const contents = data.history.map((msg) => {
+      const serialized =
+        msg.points && msg.points.length > 0
+          ? `${msg.text}\n${msg.points.map((p) => `- ${p.title}: ${p.detail}`).join("\n")}`
+          : msg.text;
+      return {
+        role: msg.role,
+        parts: [{ text: serialized }],
+      };
+    });
+
+    const body = JSON.stringify({
+      systemInstruction: {
+        parts: [{ text: SYSTEM_INSTRUCTION }],
+      },
+      contents,
+      generationConfig: {
+        temperature: 0.35,
+        maxOutputTokens: 900,
+        responseMimeType: "application/json",
+        responseSchema: {
+          type: "OBJECT",
+          properties: {
+            summary: { type: "STRING" },
+            points: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  title: { type: "STRING" },
+                  detail: { type: "STRING" },
+                },
+                required: ["title", "detail"],
+              },
+            },
+            actions: {
+              type: "ARRAY",
+              items: {
+                type: "OBJECT",
+                properties: {
+                  label: { type: "STRING" },
+                  to: { type: "STRING", enum: APP_ROUTES.map((r) => r.to) },
+                },
+                required: ["label", "to"],
+              },
+            },
+          },
+          required: ["summary", "points", "actions"],
+        },
+      },
+    });
+
+    let lastError = "Could not reach Gemini right now. Please try again in a moment.";
+
+    for (const model of GEMINI_MODELS) {
+      const response = await fetch(`${GEMINI_BASE_URL}/${model}:generateContent`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
+        body,
+      });
+
+      if (response.ok) {
+        const payload = (await response.json()) as {
+          candidates?: Array<{
+            content?: { parts?: Array<{ text?: string }> };
+          }>;
+        };
+        const raw = payload.candidates?.[0]?.content?.parts
+          ?.map((p) => p.text ?? "")
+          .join("")
+          .trim();
+
+        if (raw) return parseStructuredReply(raw);
+        throw new Error("Received an empty response from Gemini.");
+      }
+
+      const errPayload = await response.text().catch(() => "");
+      lastError = `Gemini API error (${response.status})${errPayload ? `: ${errPayload.slice(0, 180)}` : ""}`;
+
+      if (response.status !== 404 && response.status !== 503) {
+        break;
+      }
+    }
+
+    throw new Error(lastError);
+  });
+
 export async function sendGeminiChatMessage(
   history: ChatMessage[],
 ): Promise<{ text: string; points: ChatPoint[]; actions: NavAction[] }> {
-  const apiKey = getGeminiApiKey();
-  if (!apiKey) {
-    throw new Error("Gemini API key is not configured. Set VITE_GEMINI_API_KEY in your environment.");
-  }
-
-  const contents = history.map((msg) => {
-    const serialized =
-      msg.points && msg.points.length > 0
-        ? `${msg.text}\n${msg.points.map((p) => `- ${p.title}: ${p.detail}`).join("\n")}`
-        : msg.text;
-    return {
-      role: msg.role,
-      parts: [{ text: serialized }],
-    };
-  });
-
-  const body = JSON.stringify({
-    systemInstruction: {
-      parts: [{ text: SYSTEM_INSTRUCTION }],
-    },
-    contents,
-    generationConfig: {
-      temperature: 0.35,
-      maxOutputTokens: 900,
-      responseMimeType: "application/json",
-      responseSchema: {
-        type: "OBJECT",
-        properties: {
-          summary: { type: "STRING" },
-          points: {
-            type: "ARRAY",
-            items: {
-              type: "OBJECT",
-              properties: {
-                title: { type: "STRING" },
-                detail: { type: "STRING" },
-              },
-              required: ["title", "detail"],
-            },
-          },
-          actions: {
-            type: "ARRAY",
-            items: {
-              type: "OBJECT",
-              properties: {
-                label: { type: "STRING" },
-                to: { type: "STRING", enum: APP_ROUTES.map((r) => r.to) },
-              },
-              required: ["label", "to"],
-            },
-          },
-        },
-        required: ["summary", "points", "actions"],
-      },
-    },
-  });
-
-  let lastError = "Could not reach Gemini right now. Please try again in a moment.";
-
-  for (const model of GEMINI_MODELS) {
-    const response = await fetch(`${GEMINI_BASE_URL}/${model}:generateContent`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey,
-      },
-      body,
-    });
-
-    if (response.ok) {
-      const data = (await response.json()) as {
-        candidates?: Array<{
-          content?: { parts?: Array<{ text?: string }> };
-        }>;
-      };
-      const raw = data.candidates?.[0]?.content?.parts
-        ?.map((p) => p.text ?? "")
-        .join("")
-        .trim();
-
-      if (raw) return parseStructuredReply(raw);
-      throw new Error("Received an empty response from Gemini.");
-    }
-
-    const errPayload = await response.text().catch(() => "");
-    lastError = `Gemini API error (${response.status})${errPayload ? `: ${errPayload.slice(0, 180)}` : ""}`;
-
-    if (response.status !== 404 && response.status !== 503) {
-      break;
-    }
-  }
-
-  throw new Error(lastError);
+  return geminiChatServerFn({ data: { history } });
 }
