@@ -4,12 +4,12 @@ import { whyUs } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
 const WHY_US_VISUALS: readonly { src: string; kind: "image" | "video" }[] = [
-  { src: "/why-us-home/end-to-end.mp4", kind: "video" },
-  { src: "/why-us-home/ai-first.mp4", kind: "video" },
-  { src: "/why-us-home/custom-built.mp4", kind: "video" },
-  { src: "/why-us-home/modern-tech.mp4", kind: "video" },
-  { src: "/why-us-home/business-engineering.mp4", kind: "video" },
-  { src: "/why-us-home/scalable-architecture.mp4", kind: "video" },
+  { src: "/why-us-home/end-to-end.mp4?v=2", kind: "video" },
+  { src: "/why-us-home/ai-first.mp4?v=2", kind: "video" },
+  { src: "/why-us-home/custom-built.mp4?v=2", kind: "video" },
+  { src: "/why-us-home/modern-tech.mp4?v=2", kind: "video" },
+  { src: "/why-us-home/business-engineering.mp4?v=2", kind: "video" },
+  { src: "/why-us-home/scalable-architecture.mp4?v=2", kind: "video" },
 ];
 
 const SWIPE_THRESHOLD = 42;
@@ -38,13 +38,13 @@ function CoverCardVideo({
   useEffect(() => {
     const video = ref.current;
     if (!video) return;
-    if (isCenter && inView) {
+    if (isCenter && inView && shouldLoad) {
       video.currentTime = 0;
       void video.play().catch(() => {});
     } else {
       video.pause();
     }
-  }, [isCenter, inView]);
+  }, [isCenter, inView, shouldLoad]);
 
   return (
     <video
